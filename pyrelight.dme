@@ -14,6 +14,26 @@
 // END_PREFERENCES
 
 // BEGIN_INCLUDE
-#include "world.dm"
+#include "code\_define.dm"
+#include "code\logging.dm"
+#include "code\world.dm"
+#include "code\atom\_atom.dm"
+#include "code\datum\_datum.dm"
+#include "code\datum\repositories\_repository.dm"
+#include "code\datum\repositories\atoms.dm"
+#include "code\datum\repositories\singletons.dm"
+#include "code\mobs\_mob.dm"
+#include "code\mobs\bodytypes\_bodytype.dm"
+#include "code\mobs\bodytypes\androgyne.dm"
+#include "code\mobs\bodytypes\feminine.dm"
+#include "code\mobs\bodytypes\masculine.dm"
+#include "code\mobs\creatures\_creature.dm"
+#include "code\mobs\pronouns\_pronouns.dm"
+#include "code\mobs\pronouns\female.dm"
+#include "code\mobs\pronouns\male.dm"
+#include "code\mobs\pronouns\neuter.dm"
+#include "code\mobs\pronouns\plural.dm"
+#include "code\mobs\sprite_accessories\_accessory.dm"
+#include "code\mobs\sprite_accessories\eyes.dm"
+#include "code\mobs\sprite_accessories\hair.dm"
 // END_INCLUDE
-

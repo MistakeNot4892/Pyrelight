@@ -1,0 +1,4 @@
+- Macros: UPPERCASE()
+- Global procs: snake_case()
+- Member procs: TitleCase()
+- Constants: UPPERCASE
