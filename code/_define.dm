@@ -14,3 +14,9 @@
 #define BITFLAG(N) (1 << N)
 
 #define REPO_NO_INIT BITFLAG(0)
+
+#define COLOR_WHITE "#ffffff"
+
+#define NONUNIT_CEILING(x, y) (ceil((x) / (y)) * (y))
+
+#define SECOND *10

@@ -1,2 +1,18 @@
 /sing/sprite_accessory/eyes
 	abstract_type = /sing/sprite_accessory/eyes
+	icon_key = /sing/bodytype::BT_ICON_EYES
+	overlay_layer = 2
+
+/sing/sprite_accessory/eyes/GetOverlays(mob/_owner, _state, _color = "#ffffff")
+	var/list/ret = ..()
+	if(!length(ret))
+		return null
+	var/image/pupils = ret[1]
+	var/image/whites = image(icon = pupils.icon, icon_state = "[pupils.icon_state]_whites", layer = layer)
+	whites.plane = plane
+	whites.appearance_flags |= RESET_COLOR
+	ret.Insert(1, whites)
+	return ret
+
+/sing/sprite_accessory/eyes/default
+	name = "eyes"

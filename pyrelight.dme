@@ -18,6 +18,7 @@
 #include "code\logging.dm"
 #include "code\world.dm"
 #include "code\atom\_atom.dm"
+#include "code\atom\_atom_movable.dm"
 #include "code\datum\_datum.dm"
 #include "code\datum\repositories\_repository.dm"
 #include "code\datum\repositories\atoms.dm"
@@ -35,5 +36,7 @@
 #include "code\mobs\pronouns\plural.dm"
 #include "code\mobs\sprite_accessories\_accessory.dm"
 #include "code\mobs\sprite_accessories\eyes.dm"
-#include "code\mobs\sprite_accessories\hair.dm"
+#include "code\mobs\sprite_accessories\head.dm"
+#include "code\turfs\_turf.dm"
+#include "maps\test.dmm"
 // END_INCLUDE
