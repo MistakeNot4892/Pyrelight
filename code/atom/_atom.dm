@@ -2,17 +2,33 @@
 	var/initialised = FALSE
 	var/sing/pronouns/pronouns = /sing/pronouns/neuter
 	var/alist/current_overlays
+	var/alist/current_underlays
 
 /atom/New()
 	..()
 	repo_atoms.Queue(src, args)
 
-/atom/proc/Initialise()
+/atom/movable/proc/SetScreenLoc(_tx, _ty, _px, _py)
+	animate(src, screen_loc = "[_tx]:[_px],[_ty]:[_py]", time = 5)
+
+/atom/proc/Initialise(atom/_loc)
 	initialised = TRUE
 	return INIT_GOOD
 
 /atom/proc/UpdateOverlays(_regenerate = FALSE)
-	return
+	if(_regenerate)
+		RegenerateOverlays()
+	var/list/apply_overlays = list()
+	for(var/overlay_key,overlay_value in current_overlays)
+		for(var/image/overlay_image as anything in overlay_value)
+			apply_overlays |= overlay_image
+	overlays = apply_overlays
+
+	var/list/apply_underlays = list()
+	for(var/underlay_key,underlay_value in current_underlays)
+		for(var/image/underlay_image as anything in underlay_value)
+			apply_underlays |= underlay_image
+	underlays = apply_underlays
 
 /atom/proc/GetPronouns()
 	if(ispath(pronouns))
@@ -37,22 +53,13 @@
 	if(_overlay)
 		LAZYSETALIST(current_overlays, _overlay_layer, _overlay)
 	else
-		LAZYREMOVEALIST(current_overlays, _overlay_layer)
+		LAZYREMOVE(current_overlays, _overlay_layer)
 	if(!_skip_update)
 		UpdateOverlays(_regenerate = TRUE)
 
-/atom/proc/UpdateIcon(_update_overlays = TRUE)
-	if(_update_overlays)
-		UpdateOverlays()
+/atom/proc/UpdateIcon(_update_overlays = TRUE, _regenerate_overlays = FALSE)
+	if(_update_overlays || _regenerate_overlays)
+		UpdateOverlays(_regenerate_overlays)
 
 /atom/proc/RegenerateOverlays()
 	return
-
-/atom/UpdateOverlays(_regenerate = FALSE)
-	if(_regenerate)
-		RegenerateOverlays()
-	var/list/apply_overlays = list()
-	for(var/overlay_key,overlay_value in current_overlays)
-		for(var/image/overlay_image as anything in overlay_value)
-			apply_overlays |= overlay_image
-	overlays = apply_overlays

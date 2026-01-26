@@ -1,0 +1,27 @@
+/obj/screen/button
+	icon = 'icons/screen/buttons.dmi'
+	var/icon_idle
+	var/icon_over
+	var/icon_down
+
+/obj/screen/button/Initialise(atom/_loc, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
+	icon_idle = icon_state
+	icon_over = "[icon_state]_over"
+	icon_down = "[icon_state]_down"
+	. = ..()
+
+/obj/screen/button/MouseEntered(location, control, params)
+	. = ..()
+	icon_state = icon_over
+
+/obj/screen/button/MouseExited(location, control, params)
+	. = ..()
+	icon_state = icon_idle
+
+/obj/screen/button/MouseDown(location, control, params)
+	. = ..()
+	icon_state = icon_down
+
+/obj/screen/button/MouseUp(location, control, params)
+	. = ..()
+	icon_state = icon_idle

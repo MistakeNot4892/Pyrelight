@@ -6,6 +6,9 @@
 /mob/creature/Initialise()
 	. = ..()
 	color = "#795a3d"
+
+	ShowScreenElement(new /obj/screen/window(null, src, null, "Test Panel", 160, 80))
+
 	SetBodytype(bodytype, _skip_update = TRUE)
 	UpdateIcon(_update_overlays = FALSE)
 	AddSpriteAccessory(pick(repo_singletons.GetSingletonsOfType(/sing/sprite_accessory/eyes)), "#ff0000", _skip_update = TRUE)
@@ -26,7 +29,7 @@
 				new_overlays[acc.overlay_layer] |= overlays
 	current_overlays = new_overlays
 
-/mob/creature/UpdateIcon(_update_overlays = TRUE)
+/mob/creature/UpdateIcon(_update_overlays = TRUE, _regenerate_overlays = FALSE)
 	var/sing/bodytype/body = GetBodytype()
 	if(istype(body))
 		icon       = body.icons[/sing/bodytype::BT_ICON_BODY]
