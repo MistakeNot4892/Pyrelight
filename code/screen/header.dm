@@ -12,8 +12,7 @@
 	if(_closable)
 		vis_contents.Add(new /obj/screen/button/close(null, owner, parent))
 
-/obj/screen/header/Click(location, control, params)
-	. = ..()
+/obj/screen/header/OnClick(params)
 	dragging = 0
 
 /obj/screen/header/MouseDown(location, control, params)
@@ -24,7 +23,7 @@
 
 /obj/screen/header/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
 	. = ..()
-	if(draggable && parent && islist(drag_params) && world.time - dragging > MIN_DRAG_TIME)
+	if(draggable && parent && islist(drag_params) && (world.time - dragging) > MIN_DRAG_TIME)
 
 		try
 

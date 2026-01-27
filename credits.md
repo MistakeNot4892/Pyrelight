@@ -1,0 +1,1 @@
+Base human icons adapted from: https://opengameart.org/content/js-actors-aeon-warriors-field-battle-sprites

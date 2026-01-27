@@ -9,7 +9,8 @@
 	repo_atoms.Queue(src, args)
 
 /atom/movable/proc/SetScreenLoc(_tx, _ty, _px, _py)
-	animate(src, screen_loc = "[_tx]:[_px],[_ty]:[_py]", time = 5)
+	//TODO: clamp to within map bounds.
+	screen_loc = "[_tx]:[_px],[_ty]:[_py]"
 
 /atom/proc/Initialise(atom/_loc)
 	initialised = TRUE

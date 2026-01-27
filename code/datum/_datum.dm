@@ -1,3 +1,36 @@
 /datum
 	var/abstract_type
+	var/__uid
+	var/__serde_payload
 
+/datum/proc/GetSortValue()
+	return "\ref[src]"
+
+/datum/proc/Deserialize()
+	if(!__serde_payload)
+		return
+	try
+		PreloadFromSerdePayload()
+	catch(var/exception/E)
+		to_log("Got exception during Deserialize(): [E]")
+
+/datum/proc/PreloadFromSerdePayload()
+	var/static/list/skip_serde = list(
+		nameof(/datum::type) // type cannot be set post-creation (afaik)
+	)
+	for(var/varname in __serde_payload)
+		if(varname in skip_serde)
+			continue
+		if(varname in vars)
+			vars[varname] = __serde_payload[varname]
+
+/datum/proc/Serialize()
+	return list((nameof(/datum::type)) = GetSerializedType())
+
+/datum/proc/GetSerializedType()
+	return type
+
+/datum/proc/GetUID()
+	if(isnull(__uid))
+		__uid = "\ref[src]"
+	return __uid

@@ -8,3 +8,11 @@
 	var/const/BT_ICON_EYES           = 2
 	var/const/BT_ICON_HAIR           = 3
 	var/const/BT_ICON_HAIR_ACCESSORY = 4
+	var/alist/default_sprite_accessories = alist(
+		/sing/sprite_accessory/eyes/default::uid             = "#ff0000",
+		/sing/sprite_accessory/head/hair/bald::uid           = "#00ff00",
+		/sing/sprite_accessory/head/hair_accessory/none::uid = "#0000ff"
+	)
+
+/sing/bodytype/proc/GetDefaultSpriteAccessories()
+	return default_sprite_accessories.Copy()

@@ -43,6 +43,15 @@
 	UpdateIcon(_regenerate_overlays = TRUE)
 	UpdateMaptext(_label)
 
+/obj/screen/proc/OnClick(params)
+	return
+
+/obj/screen/Click(location, control, params)
+	. = ..()
+	OnClick(params)
+	if(parent && parent != src)
+		parent.Click(location, control, params)
+
 /obj/screen/proc/UpdateMaptext(_label)
 	maptext_width  = (screen_width * CELL_SIZE) - 8
 	maptext_height = (screen_height * CELL_SIZE) - 8
@@ -51,3 +60,6 @@
 /obj/screen/proc/UpdateScreenBounds(_width, _height)
 	screen_width  = ceil(_width/CELL_SIZE)
 	screen_height = ceil(_height/CELL_SIZE)
+
+/obj/screen/proc/SetUIData(_id, _function)
+	return

@@ -6,7 +6,8 @@
 
 /world/New()
 	..()
-	for(var/datum/repository/repo as anything in repositories)
+	sort_instance_list(global.repositories)
+	for(var/datum/repository/repo as anything in global.repositories)
 		if(repo.repo_flags & REPO_NO_INIT)
 			continue
 		repo.Initialise()

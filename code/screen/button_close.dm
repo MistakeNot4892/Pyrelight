@@ -2,8 +2,7 @@
 	name = "Close"
 	icon_state = "close"
 
-/obj/screen/button/close/Click(location, control, params)
-	. = ..()
+/obj/screen/button/close/OnClick(params)
 	owner?.HideScreenElement(parent)
 
 /obj/screen/button/close/UpdateScreenBounds(_width, _height)

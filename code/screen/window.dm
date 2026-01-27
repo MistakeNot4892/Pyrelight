@@ -8,6 +8,14 @@
 	var/obj/screen/header/header = new(null, _owner, src, header_label, _width, _height, _draggable, _closable)
 	vis_contents.Add(header)
 
+/obj/screen/window/OnClick(params)
+	// Give the window focus, layer it on top somehow
+/*
+	if(src in owner?.client?.screen)
+		owner.client.screen -= src
+		owner.client.screen.Insert(1, src)
+*/
+
 /obj/screen/window/RegenerateOverlays()
 	var/list/segments = list()
 	for(var/cx = 1 to screen_width)

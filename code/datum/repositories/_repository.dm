@@ -4,6 +4,10 @@ var/global/list/repositories = list()
 	var/name
 	var/initialised = FALSE
 	var/repo_flags
+	var/init_priority = 0
+
+/datum/repository/GetSortValue()
+	return init_priority
 
 /datum/repository/New()
 	repositories += src

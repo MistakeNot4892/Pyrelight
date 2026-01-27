@@ -2,6 +2,7 @@ var/global/datum/repository/atoms/repo_atoms = new
 
 /datum/repository/atoms
 	name = "Atoms"
+	init_priority = 2
 	var/alist/atoms_to_initialise = alist()
 
 /datum/repository/atoms/proc/Queue(atom/_atom, list/_args)

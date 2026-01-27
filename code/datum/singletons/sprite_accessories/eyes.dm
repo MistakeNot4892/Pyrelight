@@ -16,3 +16,4 @@
 
 /sing/sprite_accessory/eyes/default
 	name = "eyes"
+	uid = "sp_ac_eyes_default"

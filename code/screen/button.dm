@@ -10,6 +10,8 @@
 	icon_down = "[icon_state]_down"
 	. = ..()
 
+/obj/screen/button/SetUIData(_id, _function)
+
 /obj/screen/button/MouseEntered(location, control, params)
 	. = ..()
 	icon_state = icon_over
