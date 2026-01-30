@@ -13,7 +13,7 @@
 	for(var/acc_key,acc_value in sprite_accessories)
 		for(var/spr_key,spr_value in acc_value)
 			var/sing/sprite_accessory/acc = spr_key
-			new_overlays[acc.icon_key] ||= list()
+			new_overlays[acc.overlay_layer] ||= list()
 			var/overlays = acc.GetOverlays(src, icon_state, _color = spr_value)
 			if(length(overlays))
 				if(!new_overlays[acc.overlay_layer])
@@ -24,7 +24,7 @@
 /mob/creature/UpdateIcon(_update_overlays = TRUE, _regenerate_overlays = FALSE)
 	var/sing/bodytype/body = GetBodytype()
 	if(istype(body))
-		icon       = body.icons[/sing/bodytype::BT_ICON_BODY]
+		icon       = body.icons[/sing/sprite_accessory_category/skin]
 		icon_state = "walk"
 	else
 		icon       = initial(icon)

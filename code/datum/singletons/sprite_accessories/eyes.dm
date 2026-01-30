@@ -1,7 +1,12 @@
+/sing/sprite_accessory_category/eyes
+	name                   = "Eyes"
+	accessory_root_type    = /sing/sprite_accessory/eyes
+	default_accessory_type = /sing/sprite_accessory/eyes/default
+
 /sing/sprite_accessory/eyes
 	abstract_type = /sing/sprite_accessory/eyes
-	icon_key = /sing/bodytype::BT_ICON_EYES
 	overlay_layer = 2
+	accessory_category = /sing/sprite_accessory_category/eyes
 
 /sing/sprite_accessory/eyes/GetOverlays(mob/_owner, _state, _color = "#ffffff")
 	var/list/ret = ..()

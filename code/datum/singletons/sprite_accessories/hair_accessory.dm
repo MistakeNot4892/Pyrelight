@@ -1,0 +1,18 @@
+/sing/sprite_accessory_category/hair_accessory
+	name                   = "Hair Accessory"
+	accessory_root_type    = /sing/sprite_accessory/head/hair_accessory
+	default_accessory_type = /sing/sprite_accessory/head/hair_accessory/none
+
+/sing/sprite_accessory/head/hair_accessory
+	abstract_type = /sing/sprite_accessory/head/hair_accessory
+	overlay_layer = 3.1
+	accessory_category = /sing/sprite_accessory_category/hair_accessory
+
+/sing/sprite_accessory/head/hair_accessory/none
+	name = "none"
+	uid = "sp_ac_hair_ac_none"
+
+/sing/sprite_accessory/head/hair_accessory/sticks
+	name = "chopsticks"
+	icon_state = "sticks"
+	uid = "sp_ac_hair_ac_sticks"
