@@ -1,3 +1,4 @@
+#define UNIT_TEST
 /world
 	fps = 25
 	icon_size = 32
@@ -11,3 +12,7 @@
 		if(repo.repo_flags & REPO_NO_INIT)
 			continue
 		repo.Initialise()
+
+#ifdef UNIT_TEST
+	start_unit_tests()
+#endif

@@ -14,5 +14,14 @@
 		/sing/sprite_accessory/head/hair_accessory/none::uid = "#0000ff"
 	)
 
+/sing/bodytype/Validate()
+	. = ..()
+	if(!name)
+		. += "No name set."
+	if(!islist(default_sprite_accessories))
+		. += "Null or malformed default_sprite_accessories."
+	if(!length(icons))
+		. += "Null or empty iconsl alist."
+
 /sing/bodytype/proc/GetDefaultSpriteAccessories()
 	return default_sprite_accessories.Copy()

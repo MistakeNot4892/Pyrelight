@@ -8,6 +8,9 @@
 /sing/GetSortValue()
 	return uid
 
+/sing/proc/Validate()
+	return list()
+
 // TODO: non-shit sort proc
 /proc/sort_instance_list(list/_list)
 

@@ -1,0 +1,10 @@
+/proc/start_unit_tests()
+	to_log("UNIT TESTING: Unit testing enabled - world will terminate after testing.")
+	// TODO: async/parallel testing
+	for(var/sing/unit_test/test in repo_singletons.GetSingletonsOfType(/sing/unit_test))
+		var/res = test.run_test()
+		if(!res)
+			test.fail_test("Test runtimed or aborted.")
+	to_log("UNIT TESTING: Unit testing finished, terminating world!")
+	sleep(1 SECOND)
+	del(world)

@@ -1,0 +1,1 @@
+- Hold alt to show names of all nearby atoms of interest (colour based on type)
