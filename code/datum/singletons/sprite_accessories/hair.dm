@@ -1,7 +1,8 @@
 /sing/sprite_accessory_category/hair
-	name                   = "Eyes"
-	accessory_root_type    = /sing/sprite_accessory/head/hair
-	default_accessory_type = /sing/sprite_accessory/head/hair/bald
+	name                      = "Eyes"
+	accessory_root_type       = /sing/sprite_accessory/head/hair
+	default_accessory_type    = /sing/sprite_accessory/head/hair/bald
+	default_layering_priority = 2
 
 /sing/sprite_accessory/head/hair
 	abstract_type = /sing/sprite_accessory/head/hair

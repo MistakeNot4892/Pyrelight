@@ -30,11 +30,12 @@ var/global/datum/repository/singletons/repo_singletons = new
 		return sing
 
 /datum/repository/singletons/proc/GetSingletonsOfType(_sing)
-	. = singletons_by_type[_sing]
-	if(!.)
-		. = list()
+	var/list/ret = singletons_by_type[_sing]
+	if(!ret)
+		ret = list()
 		for(var/singtype in typesof(_sing))
 			var/sing/sing = GetSingleton(singtype)
 			if(istype(sing))
 				LAZYADD(., sing)
-		singletons_by_type[_sing] = .
+		singletons_by_type[_sing] = sort_instance_list(ret)
+	return ret.Copy() // Do not mutate the record

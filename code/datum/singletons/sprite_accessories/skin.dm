@@ -1,8 +1,9 @@
 // Dummy type for icon indexing, not actually used.
 /sing/sprite_accessory_category/skin
-	name = "Skin"
-	accessory_root_type = /sing/sprite_accessory/skin
+	name                   = "Skin"
+	accessory_root_type    = /sing/sprite_accessory/skin
 	default_accessory_type = /sing/sprite_accessory/skin/default
+	render_on_character    = FALSE
 
 /sing/sprite_accessory/skin
 	abstract_type = /sing/sprite_accessory/skin

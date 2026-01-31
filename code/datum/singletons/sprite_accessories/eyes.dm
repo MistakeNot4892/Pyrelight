@@ -1,11 +1,11 @@
 /sing/sprite_accessory_category/eyes
-	name                   = "Eyes"
-	accessory_root_type    = /sing/sprite_accessory/eyes
-	default_accessory_type = /sing/sprite_accessory/eyes/default
+	name                      = "Eyes"
+	accessory_root_type       = /sing/sprite_accessory/eyes
+	default_accessory_type    = /sing/sprite_accessory/eyes/default
+	default_layering_priority = 1
 
 /sing/sprite_accessory/eyes
 	abstract_type = /sing/sprite_accessory/eyes
-	overlay_layer = 2
 	accessory_category = /sing/sprite_accessory_category/eyes
 
 /sing/sprite_accessory/eyes/GetOverlays(mob/_owner, _state, _color = "#ffffff")

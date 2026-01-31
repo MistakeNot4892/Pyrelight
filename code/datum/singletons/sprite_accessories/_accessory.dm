@@ -3,7 +3,6 @@
 	var/name
 	var/layer = FLOAT_LAYER
 	var/plane = FLOAT_PLANE
-	var/overlay_layer = 1
 	var/use_flags = RESET_COLOR | RESET_TRANSFORM
 	var/accessory_category
 
