@@ -1,8 +1,8 @@
 /sing/sprite_accessory
 	abstract_type = /sing/sprite_accessory
 	var/name
-	var/layer = FLOAT_LAYER
-	var/plane = FLOAT_PLANE
+	var/layer     = FLOAT_LAYER
+	var/plane     = FLOAT_PLANE
 	var/use_flags = RESET_COLOR | RESET_TRANSFORM
 	var/accessory_category
 
@@ -20,3 +20,7 @@
 	if(_color && _color != COLOR_WHITE)
 		overlay.color = _color
 	return list(overlay)
+
+// Currently unused - possibly useful for stuff that needs to have direction-based layering (wings, asymmetrical hair, etc)
+/sing/sprite_accessory/proc/GetUnderlays(mob/_owner, _state, _color = COLOR_WHITE)
+	return

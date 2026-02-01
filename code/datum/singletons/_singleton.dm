@@ -12,7 +12,7 @@
 	return list()
 
 // TODO: non-shit sort proc
-/proc/sort_instance_list(list/_list)
+/proc/sort_instance_list(list/_list, _varname)
 
 	if(!islist(_list) || !length(_list))
 		return _list
@@ -21,7 +21,7 @@
 	_list.Cut()
 
 	for(var/datum/thing in to_sort)
-		var/thing_val = thing.GetSortValue()
+		var/thing_val = _varname ? thing.vars[_varname] : thing.GetSortValue()
 		var/inserted = FALSE
 		for(var/i = 1 to length(_list))
 			var/datum/other_thing = _list[i]

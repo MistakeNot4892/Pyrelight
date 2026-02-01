@@ -6,7 +6,7 @@
 
 /atom/New()
 	..()
-	repo_atoms.Queue(src, args)
+	sys_atoms.Queue(src, args)
 
 /atom/movable/proc/SetScreenLoc(_tx, _ty, _px, _py)
 	//TODO: clamp to within map bounds.
@@ -37,9 +37,9 @@
 	return pronouns
 
 /atom/proc/SetPronouns(_pronouns)
-	var/sing/pronouns/new_pronouns = ispath(_pronouns) ? repo_singletons.GetSingleton(_pronouns) : _pronouns
+	var/sing/pronouns/new_pronouns = ispath(_pronouns) ? sys_singletons.GetSingleton(_pronouns) : _pronouns
 	if(!istype(new_pronouns))
-		new_pronouns = repo_singletons.GetSingleton(initial(pronouns) || /sing/pronouns/neuter)
+		new_pronouns = sys_singletons.GetSingleton(initial(pronouns) || /sing/pronouns/neuter)
 	if(pronouns != new_pronouns)
 		pronouns = new_pronouns
 		return TRUE

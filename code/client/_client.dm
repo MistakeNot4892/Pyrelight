@@ -22,7 +22,7 @@
 		to_log("Created default player data for [ckey].")
 		SavePrefs()
 
-	if(repo_players.initialised)
+	if(sys_players.initialised)
 		player_data.Setup()
 
 /client/proc/SavePrefs()

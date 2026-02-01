@@ -1,4 +1,4 @@
-#define UNIT_TEST
+// #define UNIT_TEST
 /world
 	fps = 25
 	icon_size = 32
@@ -7,11 +7,15 @@
 
 /world/New()
 	..()
-	sort_instance_list(global.repositories)
-	for(var/datum/repository/repo as anything in global.repositories)
-		if(repo.repo_flags & REPO_NO_INIT)
+	sort_instance_list(global._all_game_systems)
+	var/start_init = world.time
+	for(var/datum/game_system/sys as anything in global._all_game_systems)
+		if(sys.sys_flags & SYSTEM_NO_INIT)
 			continue
-		repo.Initialise()
+		sys.Initialise()
+	to_log("Initialised game systems in [world.time - start_init] second\s.")
+	to_log("Starting ticker.")
+	sys_ticker.BeginLoop()
 
 #ifdef UNIT_TEST
 	start_unit_tests()

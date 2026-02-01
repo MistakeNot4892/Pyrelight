@@ -2,4 +2,5 @@
 #define INIT_GOOD 1
 #define INIT_DEFER 2
 
-#define REPO_NO_INIT BITFLAG(0)
+#define SYSTEM_NO_INIT BITFLAG(0)
+#define SYSTEM_NO_TICK BITFLAG(1)

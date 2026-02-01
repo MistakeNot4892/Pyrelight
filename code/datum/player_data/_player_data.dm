@@ -10,15 +10,15 @@
 
 /datum/player_data/New(client/_owner)
 	owner = _owner
-	if(!repo_players.initialised)
-		repo_players.player_data_to_setup += src
+	if(!sys_players.initialised)
+		sys_players.player_data_to_setup += src
 	..()
 
 // Called after pref load on /client
 /datum/player_data/proc/Setup()
 	to_log("Setting up player data for [owner.key]")
 	if(isnull(sprite_accessories))
-		var/sing/bodytype/body = repo_singletons.GetSingletonByUid(bodytype)
+		var/sing/bodytype/body = sys_singletons.GetSingletonByUid(bodytype)
 		sprite_accessories = body.GetDefaultSpriteAccessories()
 	Validate()
 	if(istype(owner.mob, /mob/creature))
@@ -31,11 +31,11 @@
 	_player.name = name
 	_player.desc = brief_desc
 	_player.color = body_color
-	_player.SetBodytype(repo_singletons.GetSingletonByUid(bodytype), _skip_update = TRUE)
+	_player.SetBodytype(sys_singletons.GetSingletonByUid(bodytype), _skip_update = TRUE)
 	_player.UpdateIcon(_update_overlays = FALSE) // Done prior to setting accessories as it modifies icon/state used.
 	_player.ClearSpriteAccessories(_skip_update = TRUE)
 	for(var/sprite_acc in sprite_accessories)
-		var/sing/sprite_accessory/acc = repo_singletons.GetSingletonByUid(sprite_acc)
+		var/sing/sprite_accessory/acc = sys_singletons.GetSingletonByUid(sprite_acc)
 		if(istype(acc)) 
 			_player.AddSpriteAccessory(acc, sprite_accessories[sprite_acc], _skip_update = TRUE)
 	_player.UpdateOverlays(_regenerate = TRUE)
