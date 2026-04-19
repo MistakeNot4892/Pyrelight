@@ -1,0 +1,39 @@
+macro "macro"
+	elem 
+		name = "A"
+	elem 
+		name = "Any"
+		command = "KeyDown [[*]] "
+	elem 
+		name = "Any+UP"
+		command = "KeyUp [[*]]"
+
+
+window "default"
+	elem "default"
+		type = MAIN
+		pos = 528,115
+		size = 800x600
+		anchor1 = -1,-1
+		anchor2 = -1,-1
+		background-color = none
+		is-default = true
+		saved-params = "pos;size;is-minimized;is-maximized"
+		macro = "macro"
+		menu = "menu"
+		outer-size = 816x678
+		outer-pos = 528,115
+		inner-size = 800x600
+		inner-pos = 8,51
+		screen-size = 1920x1040
+	elem "default_map"
+		type = MAP
+		pos = 0,0
+		size = 800x600
+		anchor1 = 0,0
+		anchor2 = 100,100
+		saved-params = "zoom;letterbox;zoom-mode"
+		on-size = "OnResize"
+		on-show = "OnResize"
+		on-hide = "OnResize"
+

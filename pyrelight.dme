@@ -24,6 +24,7 @@
 #include "code\atom\_atom.dm"
 #include "code\atom\_atom_movable.dm"
 #include "code\client\_client.dm"
+#include "code\client\input.dm"
 #include "code\client\movement.dm"
 #include "code\datum\_datum.dm"
 #include "code\datum\game_systems\_game_system.dm"
@@ -65,5 +66,6 @@
 #include "code\unit_tests\tests\singletons.dm"
 #include "code\~game\logging.dm"
 #include "code\~game\world.dm"
+#include "interface\skin.dmf"
 #include "maps\test.dmm"
 // END_INCLUDE
