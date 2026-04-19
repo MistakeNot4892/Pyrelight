@@ -20,3 +20,10 @@
 #ifdef UNIT_TEST
 	start_unit_tests()
 #endif
+
+/world/Del()
+	. = ..()
+	for(var/datum/game_system/sys as anything in global._all_game_systems)
+		if(sys.sys_flags & SYSTEM_NO_SHUTDOWN)
+			continue
+		sys.Shutdown()

@@ -32,3 +32,6 @@ var/global/list/_ticking_game_systems = list()
 
 /datum/game_system/proc/Setup()
 	return
+
+/datum/game_system/proc/Shutdown()
+	to_log("Shutting down [name]...")

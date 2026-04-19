@@ -1,6 +1,7 @@
-#define INIT_FAIL null
-#define INIT_GOOD 1
+#define INIT_FAIL  null
+#define INIT_GOOD  1
 #define INIT_DEFER 2
 
-#define SYSTEM_NO_INIT BITFLAG(0)
-#define SYSTEM_NO_TICK BITFLAG(1)
+#define SYSTEM_NO_INIT     BITFLAG(0)
+#define SYSTEM_NO_TICK     BITFLAG(1)
+#define SYSTEM_NO_SHUTDOWN BITFLAG(2)

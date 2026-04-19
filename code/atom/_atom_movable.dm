@@ -33,7 +33,7 @@
 				_loc.loc.Entered(src, origin)
 	return TRUE
 
-/atom/movable/proc/TryMove(_dir, atom/movable/_mover)
+/atom/movable/TryMove(_dir, atom/_mover)
 	if(!dir || world.time < next_move || !isturf(loc))
 		return FALSE
 	var/atom/current = loc
@@ -42,10 +42,11 @@
 		step(src, _dir)
 	if(loc == current)
 		return FALSE
-	if(!_mover)
+	if(!_mover || _mover == src)
 		var/delay = GetMovementDelay()
 		next_move = world.time + delay
 		glide_size = (NONUNIT_CEILING((world.icon_size / max((delay), world.tick_lag) * world.tick_lag) - world.tick_lag, 1))
-	else if(istype(_mover))
-		glide_size = _mover.glide_size
+	else if(istype(_mover, /atom/movable))
+		var/atom/movable/movable = _mover
+		glide_size = movable.glide_size
 	return TRUE

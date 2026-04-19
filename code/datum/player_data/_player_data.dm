@@ -14,12 +14,15 @@
 		sys_players.player_data_to_setup += src
 	..()
 
+/datum/player_data/proc/CreateNewPlayer()
+	body_color = pick("#473422", "#503b28", "#795a3d", "#9c7550", "#ca9e74", "#ebc49f", "#f5dac0")
+	bodytype = pick(/sing/bodytype/androgyne::uid, /sing/bodytype/masculine::uid, /sing/bodytype/feminine::uid)
+	var/sing/bodytype/body = sys_singletons.GetSingletonByUid(bodytype)
+	sprite_accessories = body.GetDefaultSpriteAccessories()
+
 // Called after pref load on /client
 /datum/player_data/proc/Setup()
 	to_log("Setting up player data for [owner.key]")
-	if(isnull(sprite_accessories))
-		var/sing/bodytype/body = sys_singletons.GetSingletonByUid(bodytype)
-		sprite_accessories = body.GetDefaultSpriteAccessories()
 	Validate()
 	if(istype(owner.mob, /mob/creature))
 		ApplyToMob(owner.mob)

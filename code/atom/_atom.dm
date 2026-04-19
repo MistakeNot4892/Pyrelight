@@ -64,3 +64,6 @@
 
 /atom/proc/RegenerateOverlays()
 	return
+
+/atom/proc/TryMove(_dir, atom/_mover)
+	return FALSE // Non-movables can't move!

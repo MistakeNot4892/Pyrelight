@@ -13,7 +13,7 @@ var/global/datum/game_system/ticker/sys_ticker = new
 	running = TRUE
 	global._ticking_game_systems = sort_instance_list(global._ticking_game_systems, "tick_priority")
 	while(running)
-		TickSystems()
+		Tick()
 		sleep(world.tick_lag)
 	running = FALSE
 	return TRUE
@@ -23,7 +23,7 @@ var/global/datum/game_system/ticker/sys_ticker = new
 		return FALSE
 	running = FALSE
 
-/datum/game_system/ticker/proc/TickSystems()
+/datum/game_system/ticker/Tick()
 
 	if(!length(processing_systems))
 		processing_systems = global._ticking_game_systems.Copy()
@@ -33,7 +33,11 @@ var/global/datum/game_system/ticker/sys_ticker = new
 		index++
 		var/datum/game_system/sys = processing_systems[index]
 		sys.Tick()
-		// TODO: time dilation tracking
+		// TODO: overtime/time dilation tracking
 		if(world.tick_usage >= 75)
 			break
 	processing_systems.Cut(1, index+1)
+
+/datum/game_system/ticker/Shutdown()
+	EndLoop()
+	..()
