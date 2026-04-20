@@ -1,0 +1,4 @@
+#define MSG_LOG_DEFAULT BITFLAG(0)
+#define MSG_LOG_DEBUG   BITFLAG(1)
+
+#define TO_OUTPUT(TARGET, MSG, PARAMS) (TARGET) << output((MSG), (PARAMS))

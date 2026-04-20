@@ -1,7 +1,5 @@
 macro "macro"
 	elem 
-		name = "A"
-	elem 
 		name = "Any"
 		command = "KeyDown [[*]] "
 	elem 
@@ -9,31 +7,142 @@ macro "macro"
 		command = "KeyUp [[*]]"
 
 
-window "default"
-	elem "default"
+window "devwindow"
+	elem "devwindow"
 		type = MAIN
-		pos = 528,115
-		size = 800x600
-		anchor1 = -1,-1
-		anchor2 = -1,-1
+		pos = 7,46
+		size = 350x700
+		anchor1 = none
+		anchor2 = none
+		background-color = none
+		is-visible = false
+		saved-params = "pos;size;is-minimized;is-maximized"
+		title = "Dev Tools"
+		macro = "macro"
+		menu = "menu"
+	elem "info"
+		type = INFO
+		pos = 0,0
+		size = 350x248
+		anchor1 = 0,0
+		anchor2 = 100,0
+		is-default = true
+		saved-params = ""
+		tab-background-color = none
+	elem "output"
+		type = OUTPUT
+		pos = 0,248
+		size = 350x409
+		anchor1 = 0,0
+		anchor2 = 100,100
+		is-default = true
+		border = line
+		saved-params = "max-lines"
+		max-lines = 0
+	elem "devinput"
+		type = INPUT
+		pos = 0,657
+		size = 350x46
+		anchor1 = 0,100
+		anchor2 = 100,100
+		border = line
+		saved-params = ""
+
+window "mainwindow"
+	elem "mainwindow"
+		type = MAIN
+		pos = 374,40
+		size = 1280x720
+		anchor1 = none
+		anchor2 = none
 		background-color = none
 		is-default = true
 		saved-params = "pos;size;is-minimized;is-maximized"
+		on-size = "OnResize"
+		statusbar = false
 		macro = "macro"
-		menu = "menu"
-		outer-size = 816x678
-		outer-pos = 528,115
-		inner-size = 800x600
-		inner-pos = 8,51
-		screen-size = 1920x1040
-	elem "default_map"
+	elem "map"
 		type = MAP
 		pos = 0,0
-		size = 800x600
+		size = 1280x720
 		anchor1 = 0,0
 		anchor2 = 100,100
+		is-default = true
 		saved-params = "zoom;letterbox;zoom-mode"
-		on-size = "OnResize"
-		on-show = "OnResize"
-		on-hide = "OnResize"
+		icon-size = 64
+		zoom = 2
+	elem "input"
+		type = INPUT
+		pos = 972,688
+		size = 300x24
+		anchor1 = 100,100
+		anchor2 = none
+		text-color = #d4d4d4
+		background-color = #1f1f1f
+		is-default = true
+		border = line
+		saved-params = ""
+		command = "Say"
+	elem "chatoutput"
+		type = OUTPUT
+		pos = 972,328
+		size = 300x350
+		anchor1 = 100,100
+		anchor2 = none
+		text-color = #d4d4d4
+		background-color = #1f1f1f
+		border = line
+		saved-params = "max-lines"
+		max-lines = 0
+
+window "varswindow"
+	elem "varswindow"
+		type = MAIN
+		pos = 281,0
+		size = 400x600
+		anchor1 = none
+		anchor2 = none
+		is-visible = false
+		saved-params = "pos;size;is-minimized;is-maximized"
+		title = "View Vars"
+		statusbar = false
+		macro = "macro"
+	elem "varselected"
+		type = GRID
+		pos = 0,24
+		size = 400x40
+		anchor1 = 0,0
+		anchor2 = 100,0
+		border = line
+		drop-zone = false
+		right-click = true
+		saved-params = ""
+		cells = 1x1
+		current-cell = 1,1
+		show-lines = none
+		highlight-color = #000000
+	elem "varsrefresh"
+		type = BUTTON
+		pos = 0,0
+		size = 400x24
+		anchor1 = 0,0
+		anchor2 = 100,0
+		border = line
+		saved-params = "is-checked"
+		text = "Auto-refresh"
+		command = ""
+		button-type = checkbox
+	elem "varsgrid"
+		type = GRID
+		pos = 0,64
+		size = 400x536
+		anchor1 = 0,0
+		anchor2 = 100,100
+		border = line
+		drop-zone = false
+		right-click = true
+		saved-params = ""
+		cells = 2x1
+		small-icons = true
+		highlight-color = #000000
 

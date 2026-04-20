@@ -7,7 +7,7 @@
 
 /world/New()
 	..()
-	sort_instance_list(global._all_game_systems)
+	sort_list(global._all_game_systems)
 	var/start_init = world.time
 	for(var/datum/game_system/sys as anything in global._all_game_systems)
 		if(sys.sys_flags & SYSTEM_NO_INIT)
