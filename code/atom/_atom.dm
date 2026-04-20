@@ -67,3 +67,16 @@
 
 /atom/proc/TryMove(_dir, atom/_mover)
 	return FALSE // Non-movables can't move!
+
+/atom/proc/ClickedOn(list/_params)
+	return
+
+/atom/proc/ShowMessage(_msg, _msg_type = MESSAGE_VISIBLE)
+	to_chat(src, _msg)
+
+/atom/proc/ShowNearby(_msg, _msg_type = MESSAGE_VISIBLE)
+	for(var/mob/viewer in viewers(world.view, get_turf(src)))
+		viewer.ShowMessage(_msg, _msg_type)
+
+/atom/proc/GetVisibleName()
+	return name

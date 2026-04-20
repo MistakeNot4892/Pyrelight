@@ -35,24 +35,25 @@
 	input_handler = new(src) // Replaces the VV handler.
 
 /client/proc/UpdateViewVars(object, win_ref)
-	set waitfor = 0
-	set background = 1
+	set waitfor = FALSE
+	set background = TRUE
 
-	var/datum/O = object
-	if(!istype(O))
+	var/datum/data = object
+	if(!istype(data))
 		if(win_ref)
 			winset(src, win_ref, "title=\"View Vars: (Deleted)\"")
 		return
 
-	var/window_ref = "vars-\ref[O]"
-	var/list/keylist = sort_list(O.vars)
+	var/window_ref = "vars-\ref[data]"
+	var/list/datum_vars = data.GetVars()
+	var/list/keylist = sort_list(datum_vars)
 
 	var/first_run = TRUE
-	while(O && winexists(src, window_ref) && (winget(src, "[window_ref].varsrefresh", "is-checked") == "true" || first_run))
+	while(data && winexists(src, window_ref) && (winget(src, "[window_ref].varsrefresh", "is-checked") == "true" || first_run))
 		var/i = 2
 		for(var/k in keylist)
-			TO_OUTPUT(src, "<a href='?function=varedit;var=[k];ref=\ref[O]'>[k]</a>" , "[window_ref].varsgrid:1,[i]")
-			var/value = O.vars[k]
+			TO_OUTPUT(src, "<a href='?function=varedit;var=[k];ref=\ref[data]'>[k]</a>" , "[window_ref].varsgrid:1,[i]")
+			var/value = datum_vars[k]
 			if(isnull(value))
 				TO_OUTPUT(src, "null", "[window_ref].varsgrid:2,[i++]")
 			else if(istype(value, /list))
@@ -70,7 +71,7 @@
 			else if(k == "appearance")
 				TO_OUTPUT(src, "/appearance", "[window_ref].varsgrid:2,[i++]")
 			else if(k == "blend_mode")
-				TO_OUTPUT(src, "mode: [__blend_mode_flags["[value]"]]", "[window_ref].varsgrid:2,[i++]")
+				TO_OUTPUT(src, "mode: [global.blend_mode_flags["[value]"]]", "[window_ref].varsgrid:2,[i++]")
 			else if(isnum(value) && k in list("flags", "sight", "appearance_flags"))
 				TO_OUTPUT(src, FlagsToBits(value, k), "[window_ref].varsgrid:2,[i++]")
 			else
@@ -78,18 +79,18 @@
 		first_run = FALSE
 		sleep(1 SECOND)
 
-	if(!O)
+	if(!data)
 		winset(src, window_ref, "title=\"View Vars: (Deleted)\"")
 
 /proc/FlagsToBits(flags, _var_name)
 	var/list/flag_lookup
 	switch(_var_name)
 		if("sight")
-			flag_lookup = __sight_flags
+			flag_lookup = global.sight_flags
 		if("appearance_flags")
-			flag_lookup = __appearance_flags
+			flag_lookup = global.appearance_flags
 		else
-			flag_lookup = __default_flags
+			flag_lookup = global.default_flags
 	var/flag_list = "bitflags: [flags]"
 	var/bit = 1
 	for(var/i = 1 to 16)
@@ -102,12 +103,12 @@
 	return flag_list
 
 /client/proc/ToggleVarsRefresh(string as text)
-	set hidden = 1
+	set hidden = TRUE
 	var/datum/data = locate(copytext(string, 6))
 	UpdateViewVars(data, string)
 
 /client/proc/CloseVarsWindow(string as text)
-	set hidden = 1
+	set hidden = TRUE
 	winset(src, string, "parent=none")
 
 //Var editing madness below
@@ -123,11 +124,12 @@
 	if(!istype(data))
 		return
 	var/var_name  = _href_list["var"]
-	var/var_value =  (var_name in data.vars) && data.vars[var_name]
+	var/list/datum_vars = data.GetVars()
+	var/var_value =  (var_name in datum_vars) && datum_vars[var_name]
 	if(var_name in list("type", "parent_type", "vars") || istype(data, /atom) && (var_name in list("locs")))
 		to_chat(_client, "Variable \"[var_name]\" is read-only", MSG_LOG_DEBUG)
 	else
-		data.vars[var_name] = change_var(_client, var_value, var_name)
+		data.SetVar(var_name, change_var(_client, var_value, var_name))
 
 //yes, this is a badass recursive-capable var editing proc
 /proc/change_var(client/_client, _var_value = null, _var_name = null)
@@ -174,17 +176,17 @@
 		if("null")
 			return null
 		if("blend_mode")
-			var/choice = input(_client, "Select blend mode to switch to:", "Var Edit") in __blend_mode_flag_names
-			return __blend_mode_flag_names[choice]
+			var/choice = input(_client, "Select blend mode to switch to:", "Var Edit") in global.blend_mode_flag_names
+			return global.blend_mode_flag_names[choice]
 		if("bitfield")
 			var/list/flag_lookup
 			switch(_var_name)
 				if("sight")
-					flag_lookup = __sight_flag_names
+					flag_lookup = global.sight_flag_names
 				if("appearance_flags")
-					flag_lookup = __appearance_flag_names
+					flag_lookup = global.appearance_flag_names
 				else
-					flag_lookup = __default_flags
+					flag_lookup = global.default_flags
 			var/choice = input(_client, "Select bitflag to toggle:", "Var Edit") in flag_lookup
 			if(_var_value & flag_lookup[choice])
 				_var_value &= ~flag_lookup[choice]

@@ -23,7 +23,8 @@
 /proc/get_sort_value(_thing, _sort_var)
 	if(istype(_thing, /datum))
 		var/datum/data = _thing
-		return (_sort_var && (_sort_var in data.vars) && data.vars[_sort_var]) || data.GetSortValue()
+		var/list/datum_vars = data.GetVars()
+		return (_sort_var && (_sort_var in datum_vars) && datum_vars[_sort_var]) || data.GetSortValue()
 	return _thing
 
 /proc/shuffle(var/list/shuffling)

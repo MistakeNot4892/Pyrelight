@@ -3,6 +3,17 @@
 	var/alist/keys_down_at = alist()
 	var/alist/keybinds     = alist()
 
+	var/next_click
+	var/list/last_click
+
+	var/datum/input_handler/input_handler
+
+/client/Click(object,location,control,params)
+	last_click = params2list(params)
+	if(world.time > next_click)
+		next_click = world.time + 1
+		input_handler.OnClick(object, location, control, params)
+
 /client/proc/SetupKeybinds()
 	for(var/sing/keybind/key in sys_singletons.GetSingletonsOfType(/sing/keybind))
 		for(var/key_to_bind in key.associated_keys) // TODO: save keybind/mapping to client and insert here.
@@ -18,8 +29,6 @@
 	set hidden = TRUE
 	keys_down[_key] = KEY_STATE_RELEASING
 
-/client/verb/OnResize()
-	set hidden = TRUE
 
 /client/proc/CheckInputs()
 

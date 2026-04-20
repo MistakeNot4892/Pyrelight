@@ -22,7 +22,6 @@
 
 // Called after pref load on /client
 /datum/player_data/proc/Setup()
-	to_log("Setting up player data for [owner.key]")
 	Validate()
 	if(istype(owner.mob, /mob/creature))
 		ApplyToMob(owner.mob)

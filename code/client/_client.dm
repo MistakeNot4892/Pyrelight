@@ -1,44 +1,57 @@
 /client
 	parent_type = /datum
 	show_popup_menus = 0 // So that right-click is passed to Click() properly.
-	var/next_click
-	var/list/last_click
+
+	var/view_x = 0
+	var/view_y = 0
 	var/datum/player_data/player_data
 	var/const/PLAYER_DATA_LOC = "data/player_data/"
-	var/datum/input_handler/input_handler
+	var/sing/serde_handler/serde_handler = /sing/serde_handler/json
 
 /client/New()
 	..()
-	LoadPrefs()
-	SetupKeybinds()
+	serde_handler = sys_singletons.GetSingleton(serde_handler)
 	input_handler = new(src)
+	LoadPrefs()
 	fps = player_data.fps
+	SetupKeybinds()
+	OnResize() // Forces the view to fit the window.
+	global.clients += src
 
+/client/Del()
+	. = ..()
+	global.clients -= src
+	
 /client/proc/GetPlayerDataLocation()
 	return "[PLAYER_DATA_LOC][ckey || "default"].json"
 
 /client/proc/LoadPrefs()
 	player_data = new(src)
 
-	var/loaded_data = safe_file_to_text(GetPlayerDataLocation())
+	var/loaded_data = serde_handler.LoadData(GetPlayerDataLocation())
 	if(loaded_data)
-		player_data.__serde_payload = json_decode(loaded_data)
+		player_data.__serde_payload = loaded_data
 		player_data.Deserialize()
-		to_log("Loaded player data for [ckey]: [json_encode(player_data.__serde_payload)]")
 	else
-		to_log("Saving new player data for [ckey].")
 		player_data.CreateNewPlayer()
 		SavePrefs()
 
 	if(sys_players.initialised)
-		to_log("initialising player data")
 		player_data.Setup()
 
 /client/proc/SavePrefs()
-	text2file(json_encode(player_data.Serialize()), GetPlayerDataLocation())
+	serde_handler.SaveData(player_data.Serialize(), GetPlayerDataLocation())
 
-/client/Click(object,location,control,params)
-	last_click = params2list(params)
-	if(world.time > next_click)
-		next_click = world.time + 1
-		input_handler.OnClick(object, location, control, params)
+/client/verb/OnResize()
+	set hidden = TRUE
+	var/string = winget(src, "map", "size")
+	view_x = ceil(text2num(string) / 64)
+	view_y = ceil(text2num(copytext(string,findtext(string,"x")+1,0)) / 64)
+	view = "[view_x]x[view_y]"
+	mob?.OnWindowResize()
+	// Workaround for a strange bug
+	perspective = MOB_PERSPECTIVE
+	eye = mob
+
+/client/proc/ShowMessage(_msg, _msg_type = MESSAGE_VISIBLE)
+	to_chat(src, _msg)

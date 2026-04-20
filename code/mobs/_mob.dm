@@ -9,3 +9,6 @@
 
 /mob/proc/GetBodytype()
 	return null
+
+/mob/proc/OnWindowResize()
+	return

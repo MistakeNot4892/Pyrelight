@@ -11,7 +11,7 @@ var/global/datum/game_system/ticker/sys_ticker = new
 	if(running)
 		return FALSE
 	running = TRUE
-	global._ticking_game_systems = sort_list(global._ticking_game_systems, "tick_priority")
+	global.ticking_game_systems = sort_list(global.ticking_game_systems, "tick_priority")
 	while(running)
 		Tick()
 		sleep(world.tick_lag)
@@ -26,7 +26,7 @@ var/global/datum/game_system/ticker/sys_ticker = new
 /datum/game_system/ticker/Tick()
 
 	if(!length(processing_systems))
-		processing_systems = global._ticking_game_systems.Copy()
+		processing_systems = global.ticking_game_systems.Copy()
 
 	var/index = 0
 	while(index < length(processing_systems))

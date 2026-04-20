@@ -3,7 +3,6 @@
 	var/move_dir
 
 /sing/keybind/movement/Invoke(mob/_invoker, _key_state, _key_down_at)
-	to_log("moving - [name] - [_key_state]")
 	_invoker.TryMove(move_dir, _invoker)
 
 /sing/keybind/movement/up

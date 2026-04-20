@@ -27,7 +27,6 @@
 	current_underlays = alist()
 
 	var/list/category_layers = GetSpriteAccessoryCategories()
-	to_log(json_encode(category_layers))
 	for(var/acc_key,acc_value in sprite_accessories)
 		for(var/spr_key,spr_value in acc_value)
 

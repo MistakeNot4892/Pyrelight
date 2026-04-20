@@ -1,8 +1,8 @@
-/mob/proc/LeftClickOn(var/atom/thing, var/ctrl, var/alt)
+/mob/proc/LeftClickOn(var/atom/thing, list/_params)
+	thing?.ClickedOn(_params)
+
+/mob/proc/RightClickOn(atom/_thing, list/_params)
 	return
 
-/mob/proc/RightClickOn(var/atom/thing, var/ctrl, var/alt)
-	return
-
-/mob/proc/MiddleClickOn(var/atom/thing, var/ctrl, var/alt)
+/mob/proc/MiddleClickOn(atom/_thing, list/_params)
 	return

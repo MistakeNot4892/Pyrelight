@@ -4,7 +4,7 @@
 	var/check_perms = PERMISSIONS_DEBUG
 
 /sing/keybind/admin/Invoke(mob/_invoker, _key_state, _key_down_at)
-	return _invoker.client?.CheckAdminPermission(check_perms)
+	return _key_state == KEY_STATE_RELEASING && _invoker.client?.CheckAdminPermission(check_perms)
 
 /sing/keybind/admin/dev_panel
 	name = "Developer Panel"

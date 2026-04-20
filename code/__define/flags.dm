@@ -1,4 +1,4 @@
-var/list/__default_flags = list(
+var/global/list/default_flags = list(
     "1" =       1,
     "2" =       2,
     "4" =       4,
@@ -17,7 +17,7 @@ var/list/__default_flags = list(
     "32768" =   32768
 )
 
-var/list/__sight_flags = list(
+var/global/list/sight_flags = list(
     "[SEE_INFRA]" =         "SEE_INFRA",
     "[SEE_SELF]" =          "SEE_SELF",
     "[SEE_MOBS]" =          "SEE_MOBS",
@@ -29,7 +29,7 @@ var/list/__sight_flags = list(
     "[BLIND]" =             "BLIND"
 )
 
-var/list/__sight_flag_names = list(
+var/global/list/sight_flag_names = list(
     "SEE_INFRA" =           SEE_INFRA,
     "SEE_SELF" =            SEE_SELF,
     "SEE_MOBS" =            SEE_MOBS,
@@ -41,7 +41,7 @@ var/list/__sight_flag_names = list(
     "BLIND" =               BLIND
 )
 
-var/list/__blend_mode_flags = list(
+var/global/list/blend_mode_flags = list(
     "[BLEND_DEFAULT]" =     "BLEND_DEFAULT",
     "[BLEND_OVERLAY]" =     "BLEND_OVERLAY",
     "[BLEND_ADD]" =         "BLEND_ADD",
@@ -49,7 +49,7 @@ var/list/__blend_mode_flags = list(
     "[BLEND_MULTIPLY]" =    "BLEND_MULTIPLY"
 )
 
-var/list/__blend_mode_flag_names = list(
+var/global/list/blend_mode_flag_names = list(
     "BLEND_DEFAULT" =       BLEND_DEFAULT,
     "BLEND_OVERLAY" =       BLEND_OVERLAY,
     "BLEND_ADD" =           BLEND_ADD,
@@ -57,7 +57,7 @@ var/list/__blend_mode_flag_names = list(
     "BLEND_MULTIPLY" =      BLEND_MULTIPLY
 )
 
-var/list/__appearance_flags = list(
+var/global/list/appearance_flags = list(
     "[LONG_GLIDE]" =        "LONG_GLIDE",
     "[RESET_COLOR]" =       "RESET_COLOR",
     "[RESET_ALPHA]" =       "RESET_ALPHA",
@@ -70,7 +70,7 @@ var/list/__appearance_flags = list(
     "[PIXEL_SCALE]" =       "PIXEL_SCALE"
 )
 
-var/list/__appearance_flag_names = list(
+var/global/list/appearance_flag_names = list(
     "LONG_GLIDE" =          LONG_GLIDE,
     "RESET_COLOR" =         RESET_COLOR,
     "RESET_ALPHA" =         RESET_ALPHA,

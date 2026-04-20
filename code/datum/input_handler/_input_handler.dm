@@ -11,8 +11,8 @@
 		return
 	var/modifiers = params2list(_params)
 	if(modifiers["middle"])
-		owner.mob.MiddleClickOn(_object, modifiers["ctrl"], modifiers["alt"])
+		owner.mob.MiddleClickOn(_object, modifiers)
 	else if(modifiers["left"])
-		owner.mob.LeftClickOn(_object, modifiers["ctrl"], modifiers["alt"])
+		owner.mob.LeftClickOn(_object, modifiers)
 	else if(modifiers["right"])
-		owner.mob.RightClickOn(_object, modifiers["ctrl"], modifiers["alt"])
+		owner.mob.RightClickOn(_object, modifiers)

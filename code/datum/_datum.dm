@@ -11,8 +11,8 @@
 		return
 	try
 		PreloadFromSerdePayload()
-	catch(var/exception/E)
-		to_log("Got exception during Deserialize(): [E]")
+	catch(var/exception/_error)
+		to_log("Got exception during Deserialize(): [_error]")
 
 /datum/proc/PreloadFromSerdePayload()
 	var/static/list/skip_serde = list(
@@ -34,3 +34,9 @@
 	if(isnull(__uid))
 		__uid = "\ref[src]"
 	return __uid
+
+/datum/proc/GetVars()
+	return vars
+
+/datum/proc/SetVar(_var_name, _var_value)
+	vars[_var_name] = _var_value

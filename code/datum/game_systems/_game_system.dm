@@ -1,5 +1,5 @@
-var/global/list/_all_game_systems = list()
-var/global/list/_ticking_game_systems = list()
+var/global/list/all_game_systems = list()
+var/global/list/ticking_game_systems = list()
 
 /datum/game_system
 	var/name
@@ -14,9 +14,9 @@ var/global/list/_ticking_game_systems = list()
 	return init_priority
 
 /datum/game_system/New()
-	global._all_game_systems += src
+	global.all_game_systems += src
 	if(!(sys_flags & SYSTEM_NO_TICK))
-		global._ticking_game_systems += src
+		global.ticking_game_systems += src
 
 /datum/game_system/proc/Tick()
 	if(world.time >= next_run) 
