@@ -4,13 +4,14 @@
 	var/icon_over
 	var/icon_down
 
-/obj/screen/button/Initialise(atom/_loc, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
+/obj/screen/button/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
 	icon_idle = icon_state
 	icon_over = "[icon_state]_over"
 	icon_down = "[icon_state]_down"
 	. = ..()
 
 /obj/screen/button/SetUIData(_id, _function)
+	return
 
 /obj/screen/button/MouseEntered(location, control, params)
 	. = ..()

@@ -6,11 +6,11 @@
 	var/last_drag_x = -1
 	var/last_drag_y = -1
 
-/obj/screen/header/Initialise(atom/_loc, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
+/obj/screen/header/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
 	. = ..()
 	draggable = _draggable
 	if(_closable)
-		vis_contents.Add(new /obj/screen/button/close(null, owner, parent))
+		vis_contents.Add(new /obj/screen/button/close(null, null, owner, parent))
 
 /obj/screen/header/OnClick(params)
 	dragging = 0

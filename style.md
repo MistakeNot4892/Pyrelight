@@ -1,5 +1,8 @@
+## Code
 - Absolute pathing/no relative pathing
-- Main definitions in .dm file prefixed with _
+- Root definitions (sets abstract_type) go in a .dm file prefixed with `_` (ie. `_foo.dm`)
+- `length(foo)` not `foo.len`
+- No use of `:`, use `.` so compile time checks happen.
 
 ## Style
 - Default to BYOND reference style.

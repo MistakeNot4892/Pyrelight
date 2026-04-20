@@ -33,10 +33,10 @@
 	var/obj/screen/parent
 	var/list/children
 
-/obj/screen/Initialise(atom/_loc, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
-	. = ..()
+/obj/screen/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
+	. = ..(_loc, _mat)
 	owner = _owner
-	if(_parent)
+	if(istype(_parent))
 		parent = _parent
 		LAZYDISTINCTADD(_parent.children, src)
 	UpdateScreenBounds(_width, _height)

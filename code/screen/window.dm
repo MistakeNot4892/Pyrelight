@@ -1,11 +1,11 @@
 /obj/screen/window
 	screen_loc = "0:0,0:0"
 
-/obj/screen/window/Initialise(atom/_loc, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
+/obj/screen/window/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
 	var/header_label = _label
 	_label = null // This is passed to the header instead of applied to the window.
 	. = ..()
-	var/obj/screen/header/header = new(null, _owner, src, header_label, _width, _height, _draggable, _closable)
+	var/obj/screen/header/header = new(null, null, _owner, src, header_label, _width, _height, _draggable, _closable)
 	vis_contents.Add(header)
 
 /obj/screen/window/OnClick(params)

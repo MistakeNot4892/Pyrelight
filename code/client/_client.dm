@@ -2,6 +2,7 @@
 	parent_type = /datum
 	show_popup_menus = 0 // So that right-click is passed to Click() properly.
 
+	var/zoom_level = 2
 	var/view_x = 0
 	var/view_y = 0
 	var/datum/player_data/player_data
@@ -45,8 +46,8 @@
 /client/verb/OnResize()
 	set hidden = TRUE
 	var/string = winget(src, "map", "size")
-	view_x = ceil(text2num(string) / 64)
-	view_y = ceil(text2num(copytext(string,findtext(string,"x")+1,0)) / 64)
+	view_x = ceil(text2num(string) / (world.icon_size * zoom_level))+1
+	view_y = ceil(text2num(copytext(string,findtext(string,"x")+1,0)) / (world.icon_size * zoom_level))
 	view = "[view_x]x[view_y]"
 	mob?.OnWindowResize()
 	// Workaround for a strange bug

@@ -16,10 +16,10 @@
 			_accessory_order += cat
 	return _accessory_order
 
-/mob/creature/Initialise()
+/mob/creature/Initialise(atom/_loc, _mat)
 	. = ..()
-	ShowScreenElement(new /obj/screen/window(null, src, null, "Test Panel 1", 160, 80))
-	ShowScreenElement(new /obj/screen/window(null, src, null, "Test Panel 2", 160, 80))
+	ShowScreenElement(new /obj/screen/window(null, null, src, null, "Test Panel 1", 160, 80))
+	ShowScreenElement(new /obj/screen/window(null, null, src, null, "Test Panel 2", 160, 80))
 
 /mob/creature/RegenerateOverlays()
 
