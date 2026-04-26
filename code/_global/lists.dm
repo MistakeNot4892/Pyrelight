@@ -31,3 +31,28 @@ var/static/alist/directional_offsets = alist(
 	(SOUTHEAST) = list( 32, -32),
 	(SOUTHWEST) = list(-32, -32)
 )
+
+/proc/assoc_list_to_linear(list/_list)
+	. = list()
+	for(var/key in _list)
+		. += _list[key]
+
+/proc/next_in_list(_elem, list/_list, _assoc = FALSE)
+	if(_assoc)
+		_list = assoc_list_to_linear(_list)
+	var/pos = _list.Find(_elem)
+	if(pos == 0)
+		return null
+	if(pos == length(_list))
+		return _list[1]
+	return _list[pos+1]
+
+/proc/prev_in_list(_elem, list/_list, _assoc = FALSE)
+	if(_assoc)
+		_list = assoc_list_to_linear(_list)
+	var/pos = _list.Find(_elem)
+	if(pos == 0)
+		return null
+	if(pos == 1)
+		return _list[length(_list)]
+	return _list[pos-1]

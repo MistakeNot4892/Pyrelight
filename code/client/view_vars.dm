@@ -56,7 +56,7 @@
 			var/value = datum_vars[k]
 			if(isnull(value))
 				TO_OUTPUT(src, "null", "[window_ref].varsgrid:2,[i++]")
-			else if(istype(value, /list))
+			else if(islist(value))
 				var/list/olist = value
 				var/list_string = "/list = [olist.len]"
 				if(k != "vars" && olist.len < 20) // grid elements wont scroll down a long cell
@@ -73,7 +73,7 @@
 			else if(k == "blend_mode")
 				TO_OUTPUT(src, "mode: [global.blend_mode_flags["[value]"]]", "[window_ref].varsgrid:2,[i++]")
 			else if(isnum(value) && k in list("flags", "sight", "appearance_flags"))
-				TO_OUTPUT(src, FlagsToBits(value, k), "[window_ref].varsgrid:2,[i++]")
+				TO_OUTPUT(src, flags_to_bits(value, k), "[window_ref].varsgrid:2,[i++]")
 			else
 				TO_OUTPUT(src, "[value]", "[window_ref].varsgrid:2,[i++]")
 		first_run = FALSE
@@ -82,7 +82,7 @@
 	if(!data)
 		winset(src, window_ref, "title=\"View Vars: (Deleted)\"")
 
-/proc/FlagsToBits(flags, _var_name)
+/proc/flags_to_bits(flags, _var_name)
 	var/list/flag_lookup
 	switch(_var_name)
 		if("sight")
@@ -151,8 +151,10 @@
 		var_type = "path"
 	else if(isfile(_var_value))
 		var_type = "file"
-	else if(istype(_var_value, /list))
+	else if(islist(_var_value))
 		var_type = "list"
+	else if(istype(_var_value, /alist))
+		var_type = "alist"
 	else if(istype(_var_value, /matrix))
 		var_type = "matrix"
 	else if(_var_name == "appearance") // appearances are special snowflakes
@@ -219,9 +221,9 @@
 					if("No")
 						return _var_value
 			return new_file
-		if("list")
+		if("list", "alist")
 			var/list/return_list = list()
-			if(istype(_var_value, /list))
+			if(islist(_var_value))
 				return_list = _var_value
 			var/list_entity = input(_client, "Select list entity:", "List Edit") in return_list + list(" + new entry", "    wipe list", "    cancel")
 			if(list_entity == " + new entry")

@@ -1,3 +1,7 @@
+/mob/creature
+	color = "#966d4c"
+	var/sing/bodytype/bodytype = /sing/bodytype/androgyne
+	
 /mob/creature/GetBodytype()
 	if(!istype(bodytype))
 		SetBodytype(bodytype)

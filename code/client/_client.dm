@@ -30,7 +30,7 @@
 	player_data = new(src)
 
 	var/loaded_data = serde_handler.LoadData(GetPlayerDataLocation())
-	if(loaded_data)
+	if(length(loaded_data))
 		player_data.__serde_payload = loaded_data
 		player_data.Deserialize()
 	else

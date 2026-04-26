@@ -1,25 +1,5 @@
 /mob/creature
 	color = "#966d4c"
-	var/sing/bodytype/bodytype = /sing/bodytype/androgyne
-	var/alist/sprite_accessories = alist()
-	var/list/sprite_accessory_order
-
-/mob/creature/proc/GetSpriteAccessoryCategories()
-	if(sprite_accessory_order)
-		return sprite_accessory_order
-	var/static/list/_accessory_order
-	if(!_accessory_order)
-		_accessory_order = list()
-		for(var/sing/sprite_accessory_category/cat as anything in sys_singletons.GetSingletonsOfType(/sing/sprite_accessory_category))
-			if(!cat.render_on_character)
-				continue
-			_accessory_order += cat
-	return _accessory_order
-
-/mob/creature/Initialise(atom/_loc, _mat)
-	. = ..()
-	ShowScreenElement(new /obj/screen/window(null, null, src, null, "Test Panel 1", 160, 80))
-	ShowScreenElement(new /obj/screen/window(null, null, src, null, "Test Panel 2", 160, 80))
 
 /mob/creature/RegenerateOverlays()
 

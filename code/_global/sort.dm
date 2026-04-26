@@ -28,7 +28,7 @@
 	return _thing
 
 /proc/shuffle(var/list/shuffling)
-	if(istype(shuffling, /list) || !shuffling.len)
+	if(!islist(shuffling) || !shuffling.len)
 		return shuffling
 	shuffling = shuffling.Copy()
 	for(var/i=1;i<shuffling.len;i++)

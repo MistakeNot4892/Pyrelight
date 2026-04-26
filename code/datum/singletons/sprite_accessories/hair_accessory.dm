@@ -1,5 +1,6 @@
 /sing/sprite_accessory_category/hair_accessory
 	name                      = "Hair Accessory"
+	desc                      = "hair accessories"
 	accessory_root_type       = /sing/sprite_accessory/head/hair_accessory
 	default_accessory_type    = /sing/sprite_accessory/head/hair_accessory/none
 	default_layering_priority = 3
@@ -16,3 +17,4 @@
 	name = "chopsticks"
 	icon_state = "sticks"
 	uid = "sp_ac_hair_ac_sticks"
+	suggested_colours = list("#ac2823")
