@@ -2,6 +2,11 @@
 	var/list/screen_elements
 	var/list/hidden_screen_elements
 
+/mob/Dispose()
+	. = ..()
+	DISPOSE_LIST(screen_elements)
+	DISPOSE_LIST(hidden_screen_elements)
+
 /mob/proc/RefreshScreenElements()
 	if(client && length(screen_elements))
 		client.screen = screen_elements

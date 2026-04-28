@@ -36,3 +36,6 @@
 		icon       = initial(icon)
 		icon_state = initial(icon_state)
 	return ..()
+
+/mob/creature/proc/GetInitiativeScore()
+	return 1
