@@ -1,8 +1,9 @@
 /atom/movable
+	appearance_flags = LONG_GLIDE
 	var/next_move = 0
 
 /atom/movable/proc/GetMovementDelay()
-	return 3 // ds
+	return 4 // ds // 3 causes jitter
 
 /atom/movable/proc/ForceMove(atom/_loc)
 
@@ -42,11 +43,14 @@
 		step(src, _dir)
 	if(loc == current)
 		return FALSE
+
 	if(!_mover || _mover == src)
 		var/delay = GetMovementDelay()
 		next_move = world.time + delay
 		glide_size = (NONUNIT_CEILING((world.icon_size / max((delay), world.tick_lag) * world.tick_lag) - world.tick_lag, 1))
+
 	else if(istype(_mover, /atom/movable))
 		var/atom/movable/movable = _mover
 		glide_size = movable.glide_size
+
 	return TRUE

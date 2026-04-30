@@ -5,7 +5,7 @@
 	var/verbose_desc
 	var/body_color = "#795a3d"
 	var/bodytype = /sing/bodytype/androgyne::uid
-	var/fps = 60
+	var/fps = 40 // 60 // Set to 40 until iso jitter is fixed
 	var/alist/sprite_accessories
 
 /datum/player_data/New(client/_owner)

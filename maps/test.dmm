@@ -1,70 +1,61 @@
-"a" = (/turf/floor/water,/area)
-"b" = (/turf/floor/dirt,/area)
-"c" = (/turf/wall/stone,/area)
-"d" = (/turf/wall/dirt,/area)
-"e" = (/turf/floor/root,/area)
-"f" = (/turf/wall/brick,/area)
-"g" = (/turf/floor/brick,/area)
-"h" = (/turf/wall/wood,/area)
-"i" = (/turf/wall/cobble,/area)
-"j" = (/turf/floor/cobble,/area)
-"k" = (/turf/wall/tile,/area)
-"l" = (/turf/floor/tile,/area)
-"m" = (/turf/floor/grass,/area)
-"n" = (/turf/floor/stone,/area)
-"o" = (/turf/floor/wood,/area)
-"p" = (/turf/floor/plain_carpet,/area)
-"q" = (/turf/floor/fancy_carpet,/area)
+"a" = (/turf,/turf/floor,/turf/floor/brick,/turf/floor/dirt,/area)
+"b" = (/turf,/turf/floor/brick,/area)
+"c" = (/turf,/turf/floor/brick,/turf/floor/brick,/area)
+"d" = (/turf,/turf/floor,/turf/floor/brick,/area)
+"e" = (/turf,/turf/floor,/turf/floor,/turf/floor/brick,/turf/floor/dirt,/area)
+"f" = (/turf,/turf/floor/brick,/turf/floor/dirt,/area)
+"g" = (/turf,/turf/floor,/turf/floor/brick,/turf/floor/dirt,/turf/floor/dirt,/area)
+"h" = (/turf,/turf/floor/brick,/turf/floor/dirt,/turf/floor/dirt,/area)
 
 (1,1,1) = {"
-aaaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeemmmmmmmmmmmmmmm
-aaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeemmmmmmmmmmmmmmmmm
-aaaaaaaaaaaaaaaaaeeeeeeeeeemmmmmmmmmmmmmmmmmmmmmmm
-aaaaaaaaaaaaaaeeeeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmm
-aaaaaaaaaaaaaeeeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaaaaaaaaaaeeeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaaaaaaaaeeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaaaaaaaeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaaaaaaeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaaeeeeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaeeeeeeeeeemmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-aaeeeeeeeeeemmmmmmmbbbbbbbbmmmmmmmmmmmmmmmmmmmmmmm
-aeeeeeeeeeemmmmmmmbbbbbbbbbbbmmmmmmmmmmmmmmmmmmmmm
-eeeeeeeemmmmmmmmmbbbbnnnnnbbbbbmmmmmmmmmmmmmmmmmmm
-eeeeeeeemmmmmmmbbbbnnnnnnnnnbbbbmmmmmmmmmmmmmmmmmm
-eeeeeeeemmmmmmbbbbnnnnccnnnnnnbbbmmmmmmmmmmmmmmmmm
-eeeeeeemmmmmmbbbbnnncccccccnnnnbbmmmmmmmmmmmmmmmmm
-eemmmeemmmmmbbbbnncccccccccccnnbbbmmmmmmmmmmmmmmmm
-mmmmmmeemmmmbbbddddcccccccccccnnbbmmmmmmmmmmmmmmmm
-mmmmmmmemmmbbbddddddcccccccccccnbbbmmmmmmmmmmmmmmm
-mmmmmmmmmmmbbbddddddcccccccccccnnbbmmmmmmmmmmmmmmm
-mmmmmmmmmmmbbddddddddccccccccccnnbbbmmmmmmmmmmmmmm
-mmmmmmmmmmmbbdddddddddcccccccccnnbbbmmmmmmmmmmmmmm
-mmmmmmmmmmmbbddddddddddcccccccdnbbbbbmmmmmmmmmmmmm
-mmmmmmmmmmmbbbddddddddddddcccdddbbbbbmmmmmmmmmmmmm
-mmmmmmmmmmmbbbbdddddddddddddddddddbbbmmmmmmmmmmmmm
-mmmbbmmmmmmmbbbddddddddddddddddddddbbbmmmmmmmmmmmm
-mmmbbbbbbbmmbbbbbddddccdddddddddddddbbmmmmmmmmmmmm
-mmbbfffffbbmmbbbbbddcccccccdddddddddbbmmmmmmmmmmmm
-mmbbfgggfbmmmmmbbbbdcccccnnddddddddddbbmmmmmmmmmmm
-mmbbfggggbmmmmmmmbbnccccnnnnnbdddddddbbmmmmmmmmmmm
-mmbbfgggfbbmmmmbbbbnnccnnnnnbbbbddddbbbbmmmmmmmmmm
-mmbbfffffbbbbbbbbbbbnnnnnbbbbbbbbbddbbbbmmmmmmmmmm
-mmmbbbbbbbbbbhhhhhbbbbbbbbbbbbbbbbbbbbbbbmmmmmmmmm
-mmmmmmbbbbbbbhopphbbbbbbbbbbmmmmbbbbbbbbbbbmmmmmmm
-mmmmmmmmmbbbboopphbbbbbbmmmmmmmmmmbbbbbbbbbbmmmmmm
-mmmmmbbbbbbbbhooohbbbbbbbmmmmmmmmmmbbbiiiiibmmmmmm
-mmmbbbbbbbbbbhhhhhbbbbbbbbbbmmmmmmmmbbijjjibbmmmmm
-mmmbhhhhhbbmbbbbbbbmmmbbbbbbbbmmmmmmbbjjjjibbmmmmm
-mmbbhooohbbmmmbbbmmmmmmbkklkkbbmmmmmbbijjjibbmmmmm
-mmbbhoooobbbmmmmmmmmmmbbklllkbbmmmmmmbiiiiibbmmmmm
-mmbbhooohbmmmmmmmmmmmmbbkqqlkbbmmmmmmbbbbbbbbmmmmm
-mmbbhhhhhbmmmmmmmmmmmmbbkqqlkbbmmmmmmmbbbbbbmmmmmm
-mmbbbbbbbbmmmmmmmmmmmmmbkkkkkbbmmmmmmmmmbbbmmmmmmm
-mmmmbbbbmmmmmmmmmmmmmmmbbbbbbbmmmmmmmmmmmmmmmmmmmm
-mmmmmmmmmmmmmmmmmmmmmmmmbbbbbmmmmmmmmmmmmmmmmmmmmm
-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+cccccccccccccccccccccccccccccccccccccccccccccccccc
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbccccccccccccccbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbabdbbbhfffhbbbfbbbffbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbaddbbbfbbbfbbbfbbbfabbbbbbbbbbbbbbbbbbbbbb
+bbbbbbffhffbbbfbbbfbbbfbbbfabbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbfbbbbbfbbbfbbbfbddaeddbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbfbbbbbffffhbbbfbbbfabbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbdbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbdbbbbbbbbbbbbbdbbbbbbffffffbbbbbbbbbbbbbbbbbb
+bbbbbbbbfbbbbbgahbbdbfaadddbbbbbbbbbbbbbbbbbbbbbbb
+bbbbfbbfhfbbbbadfbbdbfffbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbfbbbbbffhbbdbfffbbbfffffbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbfffffbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 "}

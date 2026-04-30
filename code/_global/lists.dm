@@ -20,16 +20,23 @@ var/global/list/corner_directions = list(
 	SOUTHWEST
 )
 
+// Not offsets are doubled on the X-axis for some fucking reason
+var/global/alist/directional_offsets = alist(
+	(ISO_NORTH)     = list(   0,  16),
+	(ISO_SOUTH)     = list(   0, -16),
+	(ISO_EAST)      = list(  32,   0),
+	(ISO_WEST)      = list( -32,   0),
+	(ISO_NORTHEAST) = list(  16,   8),
+	(ISO_NORTHWEST) = list( -16,   8),
+	(ISO_SOUTHEAST) = list(  16,  -8),
+	(ISO_SOUTHWEST) = list( -16,  -8)
+)
 
-var/static/alist/directional_offsets = alist(
-	(NORTH)     = list(  0,  32),
-	(SOUTH)     = list(  0, -32),
-	(EAST)      = list( 32,   0),
-	(WEST)      = list(-32,   0),
-	(NORTHEAST) = list( 32,  32),
-	(NORTHWEST) = list(-32,  32),
-	(SOUTHEAST) = list( 32, -32),
-	(SOUTHWEST) = list(-32, -32)
+var/global/list/reverse_dir = list(
+	2,  1,  3,  8, 10,  9, 11,  4,  6,  5,  7, 12, 14, 13, 15,
+	32, 34, 33, 35, 40, 42,	41, 43, 36, 38, 37, 39, 44, 46, 45, 47,
+	16, 18, 17, 19, 24, 26, 25, 27, 20, 22, 21,	23, 28, 30, 29, 31,
+	48, 50, 49, 51, 56, 58, 57, 59, 52, 54, 53, 55, 60, 62, 61, 63
 )
 
 /proc/assoc_list_to_linear(list/_list)

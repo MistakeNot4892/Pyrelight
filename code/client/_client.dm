@@ -14,7 +14,7 @@
 	serde_handler = sys_singletons.GetSingleton(serde_handler)
 	input_handler = new(src)
 	LoadPrefs()
-	fps = player_data.fps
+	//fps = player_data.fps
 	SetupKeybinds()
 	OnResize() // Forces the view to fit the window.
 	global.clients += src

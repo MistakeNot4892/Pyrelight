@@ -6,6 +6,9 @@
 	combatant = _combatant
 	initiative_score = _init
 
+/datum/battle_profile/GetSortValue()
+	return initiative_score
+
 /datum/battle_profile/proc/TurnStarted(datum/battle/_battle)
 	return
 

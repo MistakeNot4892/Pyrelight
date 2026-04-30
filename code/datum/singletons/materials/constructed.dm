@@ -7,7 +7,7 @@
 /sing/material/brick
 	wall_icon  = 'icons/turfs/brick_wall.dmi'
 	floor_icon = 'icons/turfs/brick_floor.dmi'
-	floor_states = 4
+	floor_states = 1
 	floor_layer = 0.02
 
 /sing/material/tile
