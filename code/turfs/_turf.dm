@@ -109,3 +109,6 @@
 		UpdateFloorOverlays()
 	else
 		current_overlays = alist()
+
+/turf/GetImmediateTurf()
+	return src

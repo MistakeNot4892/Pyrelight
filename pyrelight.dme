@@ -93,6 +93,7 @@
 #include "code\mobs\creatures\bodytype.dm"
 #include "code\mobs\creatures\sprite_accessories.dm"
 #include "code\mobs\creatures\stats.dm"
+#include "code\objs\items\_items.dm"
 #include "code\screen\_screen.dm"
 #include "code\screen\button.dm"
 #include "code\screen\button_close.dm"

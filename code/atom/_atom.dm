@@ -44,8 +44,29 @@
 /atom/proc/TryMove(_dir, atom/_mover, _sprinting)
 	return FALSE // Non-movables can't move!
 
-/atom/proc/ClickedOn(list/_params)
-	return
+/atom/proc/ClickedOn(mob/_clicker, list/_params)
+	if(_params["shift"])
+		ExaminedBy(_clicker)
+	else if(AdjacentTo(_clicker))
+		InteractedWith(_clicker)
+	else
+		RemoteInteractedWith(_clicker)
+
+/atom/proc/GetExaminedStrings(mob/_viewer, _distance)
+	if(_viewer == src)
+		LAZYADD(., STYLE_NOTICE("You're [GetName()]!"))
+	else
+		LAZYADD(., STYLE_NOTICE("That's [GetName()]!"))
+
+/atom/proc/ExaminedBy(mob/_user)
+	var/list/examined_strings = GetExaminedStrings(_user, get_dist(get_turf(_user), get_turf(src)))
+	to_chat(_user, jointext(examined_strings, "<br/>"))
+
+/atom/proc/InteractedWith(mob/_user)
+	return FALSE
+
+/atom/proc/RemoteInteractedWith(mob/_user)
+	return FALSE
 
 /atom/proc/ShowMessage(_msg, _msg_type = MESSAGE_VISIBLE)
 	to_chat(src, _msg)
@@ -67,3 +88,19 @@
 	. = dir != _dir
 	if(.)
 		dir = _dir
+
+/atom/proc/GetImmediateTurf()
+	if(isturf(loc))
+		return loc
+	return null
+
+/atom/proc/AdjacentTo(atom/_other)
+	// We are in each other's inventory (or the atom is in our contents)
+	if(loc == _other || _other.loc == src)
+		return TRUE
+	// Check if our turfs are adjacent (not get_turf() so deeply nested atoms are inaccessible)
+	var/turf/my_turf = GetImmediateTurf()
+	var/turf/other_turf = _other.GetImmediateTurf()
+	if(!istype(my_turf) || !istype(other_turf))
+		return FALSE
+	return get_dist(my_turf, other_turf) <= 1

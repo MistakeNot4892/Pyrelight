@@ -8,7 +8,7 @@
 	var/mob/creature/hotbar_owner = _invoker
 	for(var/obj/screen/hotbar/hotbar in hotbar_owner.hotbar?.hotbar_boxes)
 		if(hotbar.index == hotbar_index)
-			hotbar.ClickedOn()
+			hotbar.ClickedOn(_invoker)
 			return
 
 /sing/keybind/hotbar/one

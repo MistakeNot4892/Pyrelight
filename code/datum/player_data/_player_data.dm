@@ -1,6 +1,6 @@
 /datum/player_data
 	var/tmp/client/owner
-	var/name = "Unknown Adventurer"
+	var/name = "David Hasselhoff" // "Unknown Adventurer"
 	var/brief_desc
 	var/verbose_desc
 	var/body_color = "#795a3d"
