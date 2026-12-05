@@ -7,6 +7,7 @@ var/global/list/all_chat_commands
 	return global.all_chat_commands
 
 /sing/chat_command
+	abstract_type = /sing/chat_command
 	var/prefix
 	var/usage
 	var/description
@@ -19,5 +20,26 @@ var/global/list/all_chat_commands
 		return FALSE
 	return TRUE
 
-/sing/chat_command/proc/Invoke(var/mob/invoker, var/text)
+/sing/chat_command/proc/InvokeCommand(var/mob/invoker, var/text)
 	return
+
+/sing/chat_command/help
+	prefix = "help"
+	usage = "/help"
+
+/sing/chat_command/help/InvokeCommand(mob/invoker, text)
+	. = ..()
+	to_chat(invoker, STYLE_NOTICE("Command list:"))
+	for(var/sing/chat_command/cmd as anything in sys_singletons.GetSingletonsOfType(/sing/chat_command))
+		if(cmd == src)
+			continue
+		to_chat(invoker, STYLE_NOTICE("[cmd.usage]: [cmd.description]"))
+
+/sing/chat_command/stats
+	prefix = "stats"
+	usage = "/stats"
+	description = "List your current stats."
+
+/sing/chat_command/stats/InvokeCommand(mob/invoker, text)
+	. = ..()
+	invoker.ShowStats(invoker)

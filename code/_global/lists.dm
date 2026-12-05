@@ -20,18 +20,6 @@ var/global/list/corner_directions = list(
 	SOUTHWEST
 )
 
-// Not offsets are doubled on the X-axis for some fucking reason
-var/global/alist/directional_offsets = alist(
-	(ISO_NORTH)     = list(   0,  16),
-	(ISO_SOUTH)     = list(   0, -16),
-	(ISO_EAST)      = list(  32,   0),
-	(ISO_WEST)      = list( -32,   0),
-	(ISO_NORTHEAST) = list(  16,   8),
-	(ISO_NORTHWEST) = list( -16,   8),
-	(ISO_SOUTHEAST) = list(  16,  -8),
-	(ISO_SOUTHWEST) = list( -16,  -8)
-)
-
 var/global/list/reverse_dir = list(
 	2,  1,  3,  8, 10,  9, 11,  4,  6,  5,  7, 12, 14, 13, 15,
 	32, 34, 33, 35, 40, 42,	41, 43, 36, 38, 37, 39, 44, 46, 45, 47,

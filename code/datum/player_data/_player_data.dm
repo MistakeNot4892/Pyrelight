@@ -5,7 +5,7 @@
 	var/verbose_desc
 	var/body_color = "#795a3d"
 	var/bodytype = /sing/bodytype/androgyne::uid
-	var/fps = 40 // 60 // Set to 40 until iso jitter is fixed
+	var/fps = 60 // Note that isometric requires 40 until jitter is fixed in BYOND
 	var/alist/sprite_accessories
 
 /datum/player_data/New(client/_owner)

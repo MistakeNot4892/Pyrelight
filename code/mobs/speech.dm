@@ -39,7 +39,7 @@
 		if(prefix && chat_commands[prefix])
 			var/sing/chat_command/command = chat_commands[prefix]
 			if(command.CanInvoke(src))
-				command.Invoke(src, jointext(words, " "))
+				command.InvokeCommand(src, jointext(words, " "))
 				return
 		to_chat(src, "Unknown command '[prefix]'. Try /help to see available commands.")
 		return

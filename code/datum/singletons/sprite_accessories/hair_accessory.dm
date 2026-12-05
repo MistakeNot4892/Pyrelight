@@ -15,6 +15,6 @@
 
 /sing/sprite_accessory/head/hair_accessory/sticks
 	name = "chopsticks"
-	icon_state = "sticks"
+	icon = 'icons/mobs/androgyne/hair_sticks.dmi'
 	uid = "sp_ac_hair_ac_sticks"
 	suggested_colours = list("#ac2823")

@@ -1,9 +1,11 @@
 /sing/keybind/movement
 	abstract_type = /sing/keybind/movement
+	modifier_ctrl = FALSE
+	required_key_state = KEY_STATE_DOWN
 	var/move_dir
 
-/sing/keybind/movement/Invoke(mob/_invoker, _key_state, _key_down_at)
-	_invoker.TryMove(move_dir, _invoker)
+/sing/keybind/movement/InvokeBind(mob/_invoker, _key_state, _key_down_at, _ctrl_down, _alt_down, _shift_down)
+	_invoker.TryMove(move_dir, _invoker, _shift_down)
 
 /sing/keybind/movement/up
 	name = "Move Up"

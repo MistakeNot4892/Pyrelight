@@ -1,6 +1,6 @@
 // #define UNIT_TEST
 /world
-	fps = 40
+	fps = 60
 	icon_size = 32
 	view = 7
 	mob = /mob/creature

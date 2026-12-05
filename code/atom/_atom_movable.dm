@@ -2,8 +2,8 @@
 	appearance_flags = LONG_GLIDE
 	var/next_move = 0
 
-/atom/movable/proc/GetMovementDelay()
-	return 4 // ds // 3 causes jitter
+/atom/movable/proc/GetMovementDelay(_sprinting)
+	return _sprinting ? 2 : 5 
 
 /atom/movable/proc/ForceMove(atom/_loc)
 
@@ -34,7 +34,7 @@
 				_loc.loc.Entered(src, origin)
 	return TRUE
 
-/atom/movable/TryMove(_dir, atom/_mover)
+/atom/movable/TryMove(_dir, atom/_mover, _sprinting)
 	if(!dir || world.time < next_move || !isturf(loc))
 		return FALSE
 	var/atom/current = loc
@@ -45,7 +45,7 @@
 		return FALSE
 
 	if(!_mover || _mover == src)
-		var/delay = GetMovementDelay()
+		var/delay = GetMovementDelay(_sprinting)
 		next_move = world.time + delay
 		glide_size = (NONUNIT_CEILING((world.icon_size / max((delay), world.tick_lag) * world.tick_lag) - world.tick_lag, 1))
 

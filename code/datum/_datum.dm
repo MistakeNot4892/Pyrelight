@@ -40,3 +40,6 @@
 
 /datum/proc/SetVar(_var_name, _var_value)
 	vars[_var_name] = _var_value
+
+/datum/proc/GetName(mob/viewing)
+	return "[src]"

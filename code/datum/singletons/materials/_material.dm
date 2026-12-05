@@ -10,6 +10,7 @@
 /sing/material/Initialise()
 	. = ..()
 	floor_has_edges = check_state_in_icon("edges", floor_icon)
+	floor_states = length(icon_states(floor_icon) - list("edges", "map", "gleam"))
 
 /sing/material/Validate()
 	. = ..()

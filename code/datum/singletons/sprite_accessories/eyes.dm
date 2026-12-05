@@ -6,6 +6,7 @@
 	default_layering_priority = 1
 
 /sing/sprite_accessory/eyes
+	icon = 'icons/mobs/androgyne/eyes_pupils.dmi'
 	abstract_type = /sing/sprite_accessory/eyes
 	accessory_category = /sing/sprite_accessory_category/eyes
 	suggested_colours = list(
@@ -14,13 +15,13 @@
 		"#494e2b",
 		"#3b2908"
 	)
+	var/whites_icon = 'icons/mobs/androgyne/eyes_whites.dmi'
 
 /sing/sprite_accessory/eyes/GetOverlays(mob/_owner, _state, _color = "#ffffff")
 	var/list/ret = ..()
 	if(!length(ret))
 		return null
-	var/image/pupils = ret[1]
-	var/image/whites = image(icon = pupils.icon, icon_state = "[pupils.icon_state]_whites", layer = layer)
+	var/image/whites = image(icon = whites_icon, icon_state = _state, layer = layer)
 	whites.plane = plane
 	whites.appearance_flags |= RESET_COLOR
 	ret.Insert(1, whites)

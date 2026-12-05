@@ -12,3 +12,6 @@
 
 /mob/proc/OnWindowResize()
 	return
+
+/mob/proc/ShowStats(mob/show_to)
+	to_chat(show_to, STYLE_WARNING("This mob doesn't have stats!"))

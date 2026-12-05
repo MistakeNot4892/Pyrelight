@@ -1,5 +1,15 @@
 /mob/creature
 	color = "#966d4c"
+	var/obj/abstract/hotbar/hotbar
+
+/mob/creature/Initialise(atom/_loc, _mat)
+	hotbar = new(null, null, src)
+	LAZYDISTINCTADD(screen_elements, hotbar)
+	. = ..()
+
+/mob/creature/Dispose()
+	DISPOSE_NULL(hotbar)
+	return ..()
 
 /mob/creature/RegenerateOverlays()
 
@@ -30,7 +40,7 @@
 /mob/creature/UpdateIcon(_update_overlays = TRUE, _regenerate_overlays = FALSE)
 	var/sing/bodytype/body = GetBodytype()
 	if(istype(body))
-		icon       = body.icons[/sing/sprite_accessory_category/skin]
+		icon       = body.body_icon
 		icon_state = "walk"
 	else
 		icon       = initial(icon)
@@ -39,3 +49,8 @@
 
 /mob/creature/proc/GetInitiativeScore()
 	return 1
+
+/mob/creature/ShowStats(mob/show_to)
+	to_chat(show_to, STYLE_NOTICE("Current stats for \the [GetName(show_to)]"))
+	for(var/sing/mob_stat/stat as anything in sys_singletons.GetSingletonsOfType(/sing/mob_stat))
+		to_chat(show_to, STYLE_NOTICE("[stat.name]: [GetStat(stat)]"))

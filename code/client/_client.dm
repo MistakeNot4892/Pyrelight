@@ -50,6 +50,7 @@
 	view_y = ceil(text2num(copytext(string,findtext(string,"x")+1,0)) / (world.icon_size * zoom_level))
 	view = "[view_x]x[view_y]"
 	mob?.OnWindowResize()
+	to_chat(mob, "Resized view is: [view]")
 	// Workaround for a strange bug
 	perspective = MOB_PERSPECTIVE
 	eye = mob

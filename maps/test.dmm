@@ -1,5 +1,11 @@
 "a" = (/turf,/area)
 "b" = (/turf/floor/brick,/area)
+"c" = (/turf/floor/stone,/area)
+"d" = (/turf/floor/water,/area)
+"e" = (/turf/floor/brick,/turf/floor/dirt,/area)
+"f" = (/turf/floor/brick,/turf/floor/dirt,/turf/floor/dirt,/area)
+"g" = (/turf/floor/sand,/area)
+"h" = (/turf/floor/grass,/area)
 
 (1,1,1) = {"
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -26,16 +32,16 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaabbbbbbbbaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaabaaaabaaaaaabaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaabaaaaaabaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaabaaaaaabaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaabbbaaabaaaaaabaaabbbbbbbbbaaaaaaaaaaaa
-aaaaaaaaaaaabbbaaabaaaaaabaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaabbbaaabaaaaaabaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaabbbbbbbbaaaaaaabaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaacccccccccccccccccaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaacdddddddeeeeeeefcaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacdggggggehhhhhhecaabbbbbbbbbaaaaaaaaaaaa
+aaaaaaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacdddddddfeeeeeefcaaaaaabaaaaaaaaaaaaaaaa
+aaaaaaaaaacccccccccccccccccaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

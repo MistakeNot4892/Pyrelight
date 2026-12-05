@@ -1,19 +1,23 @@
 /sing/sprite_accessory
 	abstract_type = /sing/sprite_accessory
 	var/name
+	var/icon
 	var/layer                  = FLOAT_LAYER
 	var/plane                  = FLOAT_PLANE
 	var/use_flags              = RESET_COLOR | RESET_TRANSFORM
 	var/accessory_category
 	var/list/suggested_colours = list(COLOR_WHITE)
 
+/sing/sprite_accessory/proc/GetBodytypeIcon(sing/bodytype/_bodytype)
+	return icon
+
 /sing/sprite_accessory/proc/GetOverlays(mob/_owner, _state, _color = COLOR_WHITE)
 	if(!accessory_category)
 		return null
-	var/sing/bodytype/bodytype = _owner?.GetBodytype()
-	if(!istype(bodytype) || !(accessory_category in bodytype.icons))
+	var/use_icon = GetBodytypeIcon(_owner?.GetBodytype())
+	if(!use_icon)
 		return null
-	var/image/overlay = image(icon = bodytype.icons[accessory_category], icon_state = _state, layer = layer)
+	var/image/overlay = image(icon = use_icon, icon_state = _state, layer = layer)
 	if(plane != FLOAT_PLANE)
 		overlay.plane = plane
 	if(use_flags)

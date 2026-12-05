@@ -3,3 +3,6 @@
 
 #define MESSAGE_VISIBLE 1
 #define MESSAGE_AUDIBLE 2
+
+#define STYLE_WARNING(X) ("<span style='warning'>" + (X) + "</span>")
+#define STYLE_NOTICE(X)  ("<span style='notice'>"  + (X) + "</span>")

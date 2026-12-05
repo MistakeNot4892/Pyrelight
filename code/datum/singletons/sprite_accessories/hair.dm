@@ -27,15 +27,15 @@
 
 /sing/sprite_accessory/head/hair/short
 	name = "short"
-	icon_state = "short"
+	icon = 'icons/mobs/androgyne/hair_short.dmi'
 	uid = "sp_ac_hair_short"
 
 /sing/sprite_accessory/head/hair/long
 	name = "long"
-	icon_state = "long"
+	icon = 'icons/mobs/androgyne/hair_long.dmi'
 	uid = "sp_ac_hair_long"
 
 /sing/sprite_accessory/head/hair/long/styled
 	name = "long, styled"
-	icon_state = "long_styled"
+	icon = 'icons/mobs/androgyne/hair_long_styled.dmi'
 	uid = "sp_ac_hair_long_styled"

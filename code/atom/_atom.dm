@@ -24,6 +24,9 @@
 /atom/proc/LateInitialise()
 	return INIT_GOOD
 
+/atom/GetName(mob/viewing)
+	return name
+
 /atom/proc/GetPronouns()
 	if(ispath(pronouns))
 		SetPronouns(pronouns)
@@ -38,7 +41,7 @@
 		return TRUE
 	return FALSE
 
-/atom/proc/TryMove(_dir, atom/_mover)
+/atom/proc/TryMove(_dir, atom/_mover, _sprinting)
 	return FALSE // Non-movables can't move!
 
 /atom/proc/ClickedOn(list/_params)
@@ -59,3 +62,8 @@
 		layer = _layer
 		return TRUE
 	return FALSE
+
+/atom/proc/SetDir(_dir)
+	. = dir != _dir
+	if(.)
+		dir = _dir
