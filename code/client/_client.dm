@@ -2,7 +2,7 @@
 	parent_type = /datum
 	show_popup_menus = 0 // So that right-click is passed to Click() properly.
 
-	var/zoom_level = 2
+	var/zoom_level = 1
 	var/view_x = 0
 	var/view_y = 0
 	var/datum/player_data/player_data

@@ -46,11 +46,11 @@
 /obj/screen/proc/OnClick(params)
 	return
 
-/obj/screen/ClickedOn(mob/_clicker, list/_params)
+/obj/screen/LeftClickedOn(mob/_clicker, list/_params)
 	. = ..()
 	OnClick(_params)
 	if(parent && parent != src)
-		parent.ClickedOn(_clicker, _params)
+		parent.LeftClickedOn(_clicker, _params)
 
 /obj/screen/proc/UpdateMaptext(_label)
 	maptext_width  = (screen_width * CELL_SIZE) - 8

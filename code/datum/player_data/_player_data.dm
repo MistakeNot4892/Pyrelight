@@ -32,6 +32,7 @@
 /datum/player_data/proc/ApplyToMob(mob/creature/_player)
 	_player.name = name
 	_player.desc = brief_desc
+	_player.verbose_desc = verbose_desc
 	_player.color = body_color
 	_player.SetBodytype(sys_singletons.GetSingletonByUid(bodytype), _skip_update = TRUE)
 	_player.UpdateIcon(_update_overlays = FALSE) // Done prior to setting accessories as it modifies icon/state used.

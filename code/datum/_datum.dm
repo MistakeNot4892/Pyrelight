@@ -41,5 +41,7 @@
 /datum/proc/SetVar(_var_name, _var_value)
 	vars[_var_name] = _var_value
 
-/datum/proc/GetName(mob/viewing)
-	return "[src]"
+/datum/proc/GetName(mob/_viewing, _skip_article = FALSE)
+	if(_skip_article)
+		return "[src]"
+	return "\a [src]"

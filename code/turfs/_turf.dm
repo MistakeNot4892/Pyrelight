@@ -112,3 +112,9 @@
 
 /turf/GetImmediateTurf()
 	return src
+
+/turf/ReceiveDropInto(atom/movable/_dropping)
+	_dropping.ForceMove(src)
+
+/turf/GetName(mob/_viewing, _skip_article = FALSE)
+	return name

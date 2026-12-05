@@ -6,7 +6,8 @@
 "f" = (/turf/floor/brick,/turf/floor/dirt,/turf/floor/dirt,/area)
 "g" = (/turf/floor/sand,/area)
 "h" = (/turf/floor/grass,/area)
-"i" = (/obj/item/mysterious_cube,/turf,/area)
+"i" = (/obj/item/debug,/turf,/area)
+"j" = (/obj/item/stack/debug,/turf,/area)
 
 (1,1,1) = {"
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -38,17 +39,17 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaacccccccccccccccccaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaacdddddddeeeeeeefcaaaaaabaaaaaaaaaaaaaaaaaaaa
-aaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaaaaaa
-aaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaajaajaaaaaaajaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaajaaaaaaaajaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaajaaajaaaaajajaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaiaaaaaaaaajaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaiaaaaaaaajaaajjaajaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaajaaaaaajaaajaaaajaajaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaajaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaacccccccccccccccccajaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaacdddddddeeeeeeefcaaajaabaaaaaaaaaaaaaaaaaaaa
+aaaaaacdggggggehhhhhhecaajaaabaaaaaaaaaaaaaaaaaaaa
+aaaaaacdggggggehhhhhhecaaajaabaaaaaaaaaaaaaaaaaaaa
 aaiaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaaaaaa
 aaaaaacdggggggehhhhhhecaabbbbbbbbbaaaaaaaaaaaaaaaa
 aaaaaacdggggggehhhhhhecaaaaaabaaaaaaaaaaaaaaaaaaaa

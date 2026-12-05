@@ -24,8 +24,10 @@
 /atom/proc/LateInitialise()
 	return INIT_GOOD
 
-/atom/GetName(mob/viewing)
-	return name
+/atom/GetName(mob/_viewing, _skip_article = FALSE)
+	if(_skip_article)
+		return name
+	return "\a [name]"
 
 /atom/proc/GetPronouns()
 	if(ispath(pronouns))
@@ -41,10 +43,10 @@
 		return TRUE
 	return FALSE
 
-/atom/proc/TryMove(_dir, atom/_mover, _sprinting)
+/atom/proc/TryMove(_dir, atom/_mover, _sprinting, _ignore_next_move, _override_delay)
 	return FALSE // Non-movables can't move!
 
-/atom/proc/ClickedOn(mob/_clicker, list/_params)
+/atom/proc/LeftClickedOn(mob/_clicker, list/_params)
 	if(_params["shift"])
 		ExaminedBy(_clicker)
 	else if(AdjacentTo(_clicker))
@@ -52,11 +54,19 @@
 	else
 		RemoteInteractedWith(_clicker)
 
+/atom/proc/MiddleClickedOn(mob/_clicker, list/_params)
+	return FALSE
+
+/atom/proc/RightClickedOn(mob/_clicker, list/_params)
+	return FALSE
+
 /atom/proc/GetExaminedStrings(mob/_viewer, _distance)
 	if(_viewer == src)
-		LAZYADD(., STYLE_NOTICE("You're [GetName()]!"))
+		LAZYADD(., STYLE_NOTICE("You're [GetName(_skip_article = TRUE)]!"))
 	else
 		LAZYADD(., STYLE_NOTICE("That's [GetName()]!"))
+	if(desc)
+		LAZYADD(., STYLE_NOTICE(desc))
 
 /atom/proc/ExaminedBy(mob/_user)
 	var/list/examined_strings = GetExaminedStrings(_user, get_dist(get_turf(_user), get_turf(src)))
@@ -104,3 +114,16 @@
 	if(!istype(my_turf) || !istype(other_turf))
 		return FALSE
 	return get_dist(my_turf, other_turf) <= 1
+
+/atom/proc/ReceiveDropInto(atom/movable/_dropping)
+	if(loc)
+		loc.ReceiveDropInto(_dropping)
+	else
+		_dropping.ForceMove(src)
+
+// TODO: Sort . by interaction priority
+/atom/proc/GetInteractiveContents()
+	for(var/atom/thing in contents)
+		if(INSTANCE_IS_ABSTRACT(thing))
+			continue
+		LAZYADD(., thing)

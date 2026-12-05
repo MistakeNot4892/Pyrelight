@@ -1,3 +1,6 @@
+// NOTE THAT DRAGGABLE ELEMENTS -MUST- HAVE A SCREEN LOC IN THE FORM OF "X1:X2,Y1:Y2" even if it is "0:0,0:0".
+// Otherwise the dragging behavior does not work.
+
 /obj/screen/header
 	var/draggable = TRUE
 	var/const/MIN_DRAG_TIME = 2
@@ -37,6 +40,8 @@
 			var/list/current_screen_coords = splittext(parent.screen_loc, ",")
 			var/list/current_screen_x      = splittext(LAZYACCESS(current_screen_coords, 1), ":")
 			var/list/current_screen_y      = splittext(LAZYACCESS(current_screen_coords, 2), ":")
+
+			to_world("[json_encode(current_screen_x)] [json_encode(current_screen_y)]")
 			var/current_x                  = (text2num(LAZYACCESS(current_screen_x, 1)) * world.icon_size) + text2num(LAZYACCESS(current_screen_x, 2))
 			var/current_y                  = (text2num(LAZYACCESS(current_screen_y, 1)) * world.icon_size) + text2num(LAZYACCESS(current_screen_y, 2))
 

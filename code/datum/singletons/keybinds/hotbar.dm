@@ -6,9 +6,9 @@
 	if(!istype(_invoker, /mob/creature))
 		return
 	var/mob/creature/hotbar_owner = _invoker
-	for(var/obj/screen/hotbar/hotbar in hotbar_owner.hotbar?.hotbar_boxes)
+	for(var/obj/screen/hotbar_cell/hotbar in hotbar_owner.hotbar?.hotbar_boxes)
 		if(hotbar.index == hotbar_index)
-			hotbar.ClickedOn(_invoker)
+			hotbar.LeftClickedOn(_invoker)
 			return
 
 /sing/keybind/hotbar/one

@@ -2,8 +2,19 @@
 	appearance_flags = LONG_GLIDE
 	var/next_move = 0
 
+/atom/movable/Dispose()
+	ForceMove(null)
+	return ..()
+
 /atom/movable/proc/GetMovementDelay(_sprinting)
 	return _sprinting ? 2 : 5 
+
+/atom/movable/proc/DelayedForceMove(atom/_loc, _delay)
+	set waitfor = FALSE
+	sleep(_delay)
+	if(DISPOSED(src) || DISPOSED(_loc))
+		return
+	ForceMove(_loc)
 
 /atom/movable/proc/ForceMove(atom/_loc)
 
@@ -34,8 +45,8 @@
 				_loc.loc.Entered(src, origin)
 	return TRUE
 
-/atom/movable/TryMove(_dir, atom/_mover, _sprinting)
-	if(!dir || world.time < next_move || !isturf(loc))
+/atom/movable/TryMove(_dir, atom/_mover, _sprinting, _ignore_next_move, _override_delay)
+	if(!dir || (!_ignore_next_move && world.time < next_move) || !isturf(loc))
 		return FALSE
 	var/atom/current = loc
 	var/turf/turf = get_step(loc, _dir)
@@ -45,7 +56,7 @@
 		return FALSE
 
 	if(!_mover || _mover == src)
-		var/delay = GetMovementDelay(_sprinting)
+		var/delay = isnull(_override_delay) ? GetMovementDelay(_sprinting) : _override_delay
 		next_move = world.time + delay
 		glide_size = (NONUNIT_CEILING((world.icon_size / max((delay), world.tick_lag) * world.tick_lag) - world.tick_lag, 1))
 
@@ -54,3 +65,68 @@
 		glide_size = movable.glide_size
 
 	return TRUE
+
+/atom/movable/proc/DropInto(atom/_loc)
+	if(!_loc)
+		_loc = _loc
+	if(_loc)
+		_loc.ReceiveDropInto(src)
+	else
+		ForceMove(null)
+
+/atom/movable/proc/Collected(mob/creature/_holder)
+	vis_flags = VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
+	UpdateIcon()
+
+/atom/movable/proc/Dropped(mob/creature/_holder)
+	vis_flags = initial(vis_flags)
+	UpdateIcon()
+
+// TODO: replace this completely with pixel-precise movements (physics? z-depth with shadow?)
+#define THROW_DELAY 1
+/atom/movable/proc/ThrowAt(turf/_target, _max_dist = 5)
+	set waitfor = FALSE
+	if(!isturf(loc))
+		DropInto(loc.loc)
+	if(!isturf(loc))
+		return
+	_target = get_turf(_target)
+	if(!istype(_target))
+		return
+
+	var/turf/orig_x = x
+	var/turf/orig_y = y
+
+	// Step until we hit an obstacle, or otherwise fail to move.
+	var/stepped = 0
+	while(_max_dist)
+		_max_dist--
+		if(loc == _target)
+			break
+		if(!TryMove(get_dir(get_turf(src), _target), _ignore_next_move = TRUE))
+			break
+		stepped++
+		if(DISPOSED(src) || DISPOSED(_target))
+			return
+
+	pixel_x = (orig_x-x) * world.icon_size
+	pixel_y = (orig_y-y) * world.icon_size
+	animate(src, pixel_x = 0, pixel_y = 0, time = stepped * THROW_DELAY)
+#undef THROW_DELAY
+
+/atom/movable/proc/CanBeCollected(mob/_collecting)
+	return !INSTANCE_IS_ABSTRACT(src)
+
+/atom/movable/proc/IsStackable()
+	return FALSE
+
+/atom/movable/proc/CanStackWith(atom/movable/_other)
+	return FALSE
+
+/atom/movable/proc/TryCombine(obj/item/_other)
+	if(!_other.CanStackWith(src) || !CanStackWith(_other))
+		return FALSE
+	return CombineWith(_other)
+
+/atom/movable/proc/CombineWith(obj/item/_other)
+	return FALSE

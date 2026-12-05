@@ -55,7 +55,7 @@
 	return FALSE
 
 /mob/proc/DoSay(_msg)
-	_msg = format_string_for_speech("\The [name]", _msg)
+	_msg = format_string_for_speech("\The [GetVisibleName()]", _msg)
 	next_speech = world.time + 5
 
 	var/scramble_message

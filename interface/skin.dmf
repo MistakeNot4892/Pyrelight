@@ -70,7 +70,7 @@ window "mainwindow"
 		is-default = true
 		saved-params = "zoom;letterbox;zoom-mode"
 		icon-size = 32
-		zoom = 2
+		zoom = 1
 	elem "input"
 		type = INPUT
 		pos = 972,688
