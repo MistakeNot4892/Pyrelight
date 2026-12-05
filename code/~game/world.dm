@@ -4,7 +4,6 @@
 	icon_size = 32
 	view = 7
 	mob = /mob/creature
-	map_format = ISOMETRIC_MAP
 
 /world/New()
 	..()

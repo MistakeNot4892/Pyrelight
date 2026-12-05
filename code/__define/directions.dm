@@ -1,3 +1,6 @@
+
+/* 
+//ISOMETRIC_MAP is buggy and has layering issues. :pensive:
 #define ISO_NORTH     NORTHWEST
 #define ISO_SOUTH     SOUTHEAST 
 #define ISO_WEST      SOUTHWEST
@@ -6,3 +9,13 @@
 #define ISO_NORTHEAST NORTH
 #define ISO_SOUTHEAST EAST
 #define ISO_SOUTHWEST SOUTH
+*/
+
+#define ISO_NORTH     NORTH
+#define ISO_SOUTH     SOUTH 
+#define ISO_WEST      WEST
+#define ISO_EAST      EAST
+#define ISO_NORTHWEST NORTHWEST
+#define ISO_NORTHEAST NORTHEAST
+#define ISO_SOUTHEAST SOUTHEAST
+#define ISO_SOUTHWEST SOUTHWEST
