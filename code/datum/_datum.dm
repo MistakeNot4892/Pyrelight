@@ -33,7 +33,7 @@
 	return __uid
 
 /datum/proc/GetVars()
-	return vars
+	return vars?.Copy() // allows use of Swap() and avoids accidental mutation 
 
 /datum/proc/SetVar(_var_name, _var_value)
 	vars[_var_name] = _var_value

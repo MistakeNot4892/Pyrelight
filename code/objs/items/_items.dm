@@ -51,7 +51,7 @@
 	if(immovable || !istype(over_object, /obj/abstract/inv_slot))
 		return
 	var/obj/abstract/inv_slot/inv = over_object
-	if(inv.holding || !inv.GetHoldingAtom()?.AdjacentTo(src))
+	if(inv.holding || !inv.GetHoldingAtom()?.IsAdjacentTo(src))
 		return
 	inv.AddToInventory(usr, src, inv)
 

@@ -5,8 +5,6 @@
 
 /atom/New()
 	..()
-	if(ispath(inventory))
-		inventory = new inventory(src)
 	sys_atoms.Queue(src, args)
 
 /atom/movable/proc/SetScreenLoc(_tx, _ty, _px, _py)
@@ -22,6 +20,10 @@
 		SetMaterial(material)
 	else if(!istype(material))
 		SetMaterial(null)
+
+	if(ispath(inventory))
+		inventory = new inventory(src)
+
 	return INIT_GOOD
 
 /atom/proc/LateInitialise()
@@ -50,7 +52,7 @@
 	return FALSE // Non-movables can't move!
 
 /atom/proc/LeftClickedOn(mob/_clicker, list/_params)
-	if(AdjacentTo(_clicker))
+	if(IsAdjacentTo(_clicker))
 		InteractedWith(_clicker)
 	else
 		RemoteInteractedWith(_clicker)
@@ -106,7 +108,7 @@
 		return loc
 	return null
 
-/atom/proc/AdjacentTo(atom/_other)
+/atom/proc/IsAdjacentTo(atom/_other)
 	// We are in each other's inventory (or the atom is in our contents)
 	if(loc == _other || _other.loc == src)
 		return TRUE

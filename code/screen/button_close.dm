@@ -10,7 +10,9 @@
 		pixel_x = ((parent.screen_width  - 2) * CELL_SIZE)
 
 /obj/screen/button/close/inventory/OnClick(params)
-	if(!istype(owner, /mob/physical))
+	if(!istype(owner, /mob/physical) || !istype(parent, /obj/screen/inventory))
 		return
 	var/mob/physical/creature = owner
-	creature.HideInventory(creature.inventory)
+	var/obj/screen/inventory/inv_elem = parent
+	if(inv_elem.showing_inv)
+		creature.HideInventory(inv_elem.showing_inv)

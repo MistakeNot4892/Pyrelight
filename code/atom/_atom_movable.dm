@@ -26,6 +26,9 @@
 
 /atom/movable/proc/ForceMove(atom/_loc)
 
+	if(!isnull(_loc) && !istype(_loc))
+		CRASH("Invalid loc passed to ForceMove!")
+
 	if(loc == _loc)
 		return FALSE
 
@@ -51,6 +54,12 @@
 					AM.Crossed(src)
 			if(is_new_area && is_destination_turf)
 				_loc.loc.Entered(src, origin)
+
+	if(inventory)
+		for(var/mob/viewer in inventory.showing_to)
+			if(!inventory.IsAccessible(viewer))
+				viewer.HideInventory(inventory)
+
 	return TRUE
 
 /atom/movable/TryMove(_dir, atom/_mover, _sprinting, _ignore_next_move, _override_delay)
@@ -152,3 +161,11 @@
 
 /atom/movable/proc/GetAmount()
 	return 1
+
+/atom/movable/Move(NewLoc, Dir, step_x, step_y)
+	if(!(. = ..()))
+		return
+	if(inventory)
+		for(var/mob/viewer in inventory.showing_to)
+			if(!inventory.IsAccessible(viewer))
+				viewer.HideInventory(inventory)

@@ -17,6 +17,8 @@
 	return sort_list(keys, _comparator)
 
 /proc/sort_list(var/list/_list, _comparator = /proc/cmp_string_asc)
+	if(!istype(_list, /list) || length(_list) <= 1)
+		return _list
 	for(var/i = 1 to _list.len)
 		for(var/j = i+1 to _list.len)
 			if(call(_comparator)(_list[j], _list[i]) < 0)

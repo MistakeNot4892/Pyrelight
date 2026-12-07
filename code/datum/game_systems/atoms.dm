@@ -17,7 +17,9 @@ var/global/datum/game_system/atoms/sys_atoms = new
 		return
 	atoms_to_initialise[_atom] = _args
 
-/datum/game_system/atoms/Setup()
+/datum/game_system/atoms/Initialise()
+
+	. = ..()
 
 	var/alist/atoms_to_late_init = alist()
 

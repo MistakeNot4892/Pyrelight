@@ -23,23 +23,28 @@
 		LAZYREMOVE(master.inv_boxes, src)
 	return ..()
 
-/obj/abstract/inv_slot/proc/GetHoldingAtom()
-	return master?.owner?.owner
-
 /obj/abstract/inv_slot/proc/TryRemoveFromInv(mob/_user)
 	if(!holding)
 		return FALSE
 	var/mob/owner = GetHoldingAtom()
-	to_chat(_user, "owner is [owner]")
 	if(istype(owner) && owner == _user)
-		to_chat(_user, "hi 3")
 		owner.DropFromInventory(holding)
 		return TRUE
 	return FALSE
 
 /obj/abstract/inv_slot/LeftClickedOn(mob/_clicker, list/_params)
-	if(holding && _params["ctrl"] && holding.IsStackable())
+	if(!holding)
+		return
+	if(_params["ctrl"] && holding.IsStackable())
 		holding.TrySplit(_clicker)
+	else if(_params["shift"])
+		for(var/inv_datum,inv_elem in _clicker.showing_inventories)
+			var/obj/screen/inventory/inv = inv_elem
+			if(inv.showing_inv != master.owner)
+				var/obj/abstract/inv_slot/swap_to = inv.showing_inv.GetFreeInventorySlot()
+				if(swap_to)
+					swap_to.SwapWith(src)
+					return
 
 /obj/abstract/inv_slot/MiddleClickedOn(mob/_clicker, list/_params)
 	TryRemoveFromInv(_clicker)
@@ -58,6 +63,7 @@
 	vis_contents.Cut()
 	if(holding)
 		vis_contents += holding
+	overlays += "box_fade"
 
 /obj/abstract/inv_slot/MouseDrag(over_object, src_location, over_location, src_control, over_control, params)
 	. = ..()
@@ -78,16 +84,20 @@
 				if(DISPOSED(holding) || holding.GetAmount() <= 0)
 					SetHolding(null)
 			else
-				var/other = inv.holding
-				inv.holding = holding
-				holding = other
-				inv.UpdateIcon()
-				UpdateIcon()
+				SwapWith(over_object)
 		else
 			inv.holding = holding
 			holding = null
 			UpdateIcon()
 			inv.UpdateIcon()	
+
+		var/my_atom = GetHoldingAtom()
+		if(holding && holding.loc != my_atom)
+			holding.ForceMove(my_atom)
+		var/other_atom = inv.GetHoldingAtom()
+		if(inv?.holding && inv.holding.loc != other_atom)
+			inv.holding.ForceMove(other_atom)
+
 		return
 
 	if(istype(over_object, /obj/screen) || istype(over_object, /obj/abstract))
@@ -102,7 +112,7 @@
 		return
 
 	var/atom/movable/dropped = holding
-	if(owner.AdjacentTo(target_turf))
+	if(owner.IsAdjacentTo(target_turf))
 		owner.DropFromInventory(dropped)
 		if(dropped.loc != target_turf)
 			dropped.DelayedForceMove(target_turf, _delay = 1)
@@ -128,3 +138,19 @@
 		return FALSE
 
 	return TRUE
+
+/obj/abstract/inv_slot/proc/SwapWith(obj/abstract/inv_slot/_other)
+	var/other = _other.holding
+	_other.holding = holding
+	holding = other
+	var/my_atom = GetHoldingAtom()
+	if(holding && holding.loc != my_atom)
+		holding.ForceMove(my_atom)
+	UpdateIcon()
+	var/other_atom = _other.GetHoldingAtom()
+	if(_other.holding && _other.holding.loc != other_atom)
+		_other.holding.ForceMove(other_atom)
+	_other.UpdateIcon()
+
+/obj/abstract/inv_slot/proc/GetHoldingAtom()
+	return master?.owner?.owner

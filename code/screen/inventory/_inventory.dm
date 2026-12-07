@@ -62,6 +62,9 @@
 		slot.holding = thing
 		slot.UpdateIcon()
 
+/datum/inventory/proc/IsAccessible(mob/_viewer)
+	return owner == _viewer || _viewer.IsAdjacentTo(owner)
+
 /datum/inventory/proc/AddShowing(mob/_viewing)
 	if(_viewing in showing_to)
 		return FALSE

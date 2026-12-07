@@ -4,6 +4,7 @@
 
 /obj/structure/UpdateIcon(_update_overlays, _regenerate_overlays)
 	. = ..()
+	icon_state = initial(icon_state)
 	if(length(inventory?.showing_to))
 		icon_state = "[icon_state]_open"
 
