@@ -1,55 +1,47 @@
-/obj/item/stack
-	abstract_type = /obj/item/stack
-	stackable = TRUE
-	maptext_x = 22
-	maptext_y = -8
-
+/obj/item
 	var/stack_type
-	var/amount = 1
-	var/max_amount = 10
 	var/single_name
 	var/plural_name
+	var/max_amount = 10
+	VAR_PRIVATE/amount = 1
 
-/obj/item/stack/GetName(mob/_viewing, _skip_article = FALSE)
-	if(amount == 1)
-		if(_skip_article)
-			return "[single_name]"
-		return "\a [single_name]"
-	return "\proper [amount] [plural_name]"
+/obj/item/GetAmount()
+	return amount
 
-/obj/item/stack/UpdateIcon(_update_overlays, _regenerate_overlays)
-	. = ..()
-	if(icon_state == "inventory")
-		maptext = STYLE_SMALLFONTS_OUTLINE(amount, 7, COLOR_WHITE, COLOR_BLACK)
-	else
-		maptext = null
-	if(amount > 1)
-		if(amount < max_amount / 2)
-			icon_state = "[icon_state]_x2"
-		else
-			icon_state = "[icon_state]_x3"
+/obj/item/IsStackable()
+	return !isnull(stack_type)
 
-/obj/item/stack/CanStackWith(obj/item/_other)
-	return stack_type && istype(_other, stack_type) // && compare metadata
+/obj/item/CanStackWith(obj/item/_other)
+	return IsStackable() && stack_type && istype(_other, stack_type) // && compare metadata
 
-/obj/item/stack/CombineWith(obj/item/_other)
-	if(!istype(_other, /obj/item/stack))
+/obj/item/TryCombineWithLoc()
+	if(!IsStackable())
+		return
+	for(var/atom/movable/thing in loc)
+		TryCombine(thing)
+		if(GetAmount() <= 0)
+			return
+
+/obj/item/CombineWith(obj/item/_other)
+	if(!IsStackable() || !_other.IsStackable())
+		return
+	if(_other.GetAmount() >= max_amount)
 		return FALSE
-	var/obj/item/stack/stack = _other
-	if(stack.amount >= max_amount)
-		return FALSE
-	var/taken = stack.AddAmount(amount)
+	var/taken = _other.AddAmount(amount)
 	RemoveAmount(taken)
 	return TRUE
 
-/obj/item/stack/proc/RemoveAmount(_amt)
+/obj/item/proc/RemoveAmount(_amt)
+	if(amount < _amt)
+		return FALSE
 	amount = max(0, amount - _amt)
 	if(amount <= 0)
 		DISPOSE(src)
 	else
 		UpdateIcon()
+	return TRUE
 
-/obj/item/stack/proc/AddAmount(_amt)
+/obj/item/proc/AddAmount(_amt)
 	var/max_taken = max_amount - amount
 	if(max_taken <= 0)
 		return 0
@@ -59,9 +51,43 @@
 	UpdateIcon()
 	return _amt
 
-/obj/item/stack/debug
+/obj/item/TrySplit(mob/_splitter)
+	if(!IsStackable() || GetAmount() <= 1)
+		return FALSE
+	var/start_amt = GetAmount()
+	var/start_loc = loc
+	var/amt = 1
+	if(GetAmount() > 2)
+		amt = input(_splitter, "How much would you like to remove from [GetName()]? Enter a number between 1 and [GetAmount()-1]", "Split Stack", round(amount/2)) as num
+		if(GetAmount() != start_amt ||  DISPOSED(src) || DISPOSED(_splitter) || loc != start_loc)
+			return FALSE
+
+	var/obj/item/new_stack = Split(loc, amt)
+	if(ismob(new_stack.loc))
+		new_stack.Collected()
+
+	if(loc.inventory)
+		var/obj/abstract/inv_slot/slot = loc.inventory.GetFreeInventorySlot()
+		if(slot)
+			slot.holding = new_stack
+			new_stack.ForceMove(loc)
+			slot.UpdateIcon()
+
+	return TRUE
+
+/obj/item/Split(atom/_holder, _amt)
+	if(!IsStackable())
+		return
+	if(isnull(_amt))
+		_amt = round(amount/2)
+	if(_amt <= 0)
+		return
+	if(RemoveAmount(_amt))
+		return new stack_type(_holder, null, _amt)
+
+/obj/item/debug_stack
 	name = "mysterious cubelet"
 	single_name = "mysterious cubelet"
 	plural_name = "mysterious cubelets"
 	icon = 'icons/items/cubelet.dmi'
-	stack_type = /obj/item/stack/debug
+	stack_type = /obj/item/debug_stack

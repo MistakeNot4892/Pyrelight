@@ -1,13 +1,10 @@
 /datum/battle_profile
 	var/initiative_score
-	var/mob/creature/combatant
+	var/mob/physical/combatant
 
-/datum/battle_profile/New(mob/creature/_combatant, _init)
+/datum/battle_profile/New(mob/physical/_combatant, _init)
 	combatant = _combatant
 	initiative_score = _init
-
-/datum/battle_profile/GetSortValue()
-	return initiative_score
 
 /datum/battle_profile/proc/TurnStarted(datum/battle/_battle)
 	return

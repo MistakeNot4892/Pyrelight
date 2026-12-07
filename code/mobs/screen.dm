@@ -8,8 +8,16 @@
 	DISPOSE_LIST(hidden_screen_elements)
 
 /mob/proc/RefreshScreenElements()
-	if(client && length(screen_elements))
+	if(client)
 		client.screen = screen_elements
+
+/mob/proc/ToggleScreenElement(obj/screen/_elem)
+	if(!istype(_elem))
+		return
+	if(_elem.IsScreenVisible(src))
+		HideScreenElement(_elem)
+	else
+		ShowScreenElement(_elem)
 
 /mob/proc/HideScreenElement(obj/screen/_elem)
 	LAZYREMOVE(screen_elements, _elem)

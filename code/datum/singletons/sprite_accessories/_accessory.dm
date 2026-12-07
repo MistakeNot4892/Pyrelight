@@ -36,7 +36,7 @@
 /sing/sprite_accessory/proc/GetRandomColour()
 	return pick(suggested_colours)
 
-/proc/iterate_accessory(mob/creature/_critter, _acc_cat, _forward = TRUE)
+/proc/iterate_accessory(mob/physical/_critter, _acc_cat, _forward = TRUE)
 
 	if(!istype(_critter))
 		return
@@ -52,7 +52,7 @@
 		current_color = cc
 		break
 	if(!istype(current_acc))
-		to_chat(_critter, "This mob doesn't have [acc_cat.desc].")
+		to_chat(_critter, STYLE_WARNING("This mob doesn't have [acc_cat.desc]."))
 		return
 
 	var/list/accessories = _critter.bodytype.GetAvailableAccessories(_acc_cat)

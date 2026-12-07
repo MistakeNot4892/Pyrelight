@@ -16,13 +16,13 @@
 /mob/proc/ShowStats(mob/show_to)
 	to_chat(show_to, STYLE_WARNING("This mob doesn't have stats!"))
 
-/mob/proc/PutInInventory(atom/movable/_collecting, _silent, obj/screen/inventory_slot/_slot)
+/mob/proc/PutInInventory(atom/movable/_collecting, _silent, obj/abstract/inv_slot/_slot)
 	return FALSE
 
 /mob/proc/DropFromInventory(atom/movable/_dropping, _silent)
 	return FALSE
 
-/mob/proc/TryToCollect(atom/movable/_thing, obj/screen/inventory_slot/_slot)
+/mob/proc/PickUp(atom/movable/_thing, obj/abstract/inv_slot/_slot)
 	if(!_thing.CanBeCollected(src))
 		to_chat(src, STYLE_NOTICE("\The [_thing.GetName(_skip_article = TRUE)] won't budge!"))
 	else if(!PutInInventory(_thing, _slot = _slot))

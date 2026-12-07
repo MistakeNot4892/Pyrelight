@@ -2,9 +2,12 @@
 	parent_type = /datum
 	show_popup_menus = 0 // So that right-click is passed to Click() properly.
 
-	var/zoom_level = 1
-	var/view_x = 0
-	var/view_y = 0
+	VAR_PRIVATE/performing_inventory_operation
+	VAR_PRIVATE/zoom_level = 1
+	VAR_PRIVATE/view_x = 0
+	VAR_PRIVATE/view_y = 0
+	VAR_PRIVATE/atom/dragging
+
 	var/datum/player_data/player_data
 	var/const/PLAYER_DATA_LOC = "data/player_data/"
 	var/sing/serde_handler/serde_handler = /sing/serde_handler/json
@@ -21,6 +24,7 @@
 
 /client/Del()
 	. = ..()
+	dragging = null
 	global.clients -= src
 	
 /client/proc/GetPlayerDataLocation()
@@ -50,10 +54,23 @@
 	view_y = ceil(text2num(copytext(string,findtext(string,"x")+1,0)) / (world.icon_size * zoom_level))
 	view = "[view_x]x[view_y]"
 	mob?.OnWindowResize()
-	to_chat(mob, "Resized view is: [view]")
 	// Workaround for a strange bug
 	perspective = MOB_PERSPECTIVE
 	eye = mob
 
 /client/proc/ShowMessage(_msg, _msg_type = MESSAGE_VISIBLE)
 	to_chat(src, _msg)
+
+/client/MouseUp(object, location, control, params)
+	. = ..()
+	ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/client, SetMouseDragging), null), 1)
+
+/client/proc/SetMouseDragging(atom/_dragging)
+	if(dragging == _dragging)
+		return FALSE
+	dragging = _dragging
+	mouse_pointer_icon = istype(dragging) ? get_flattened_icon(dragging) : null
+	return TRUE
+
+/client/proc/CanPerformInventoryOperation()
+	return !performing_inventory_operation

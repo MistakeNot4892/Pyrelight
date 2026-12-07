@@ -53,8 +53,6 @@
 		parent.LeftClickedOn(_clicker, _params)
 
 /obj/screen/proc/UpdateMaptext(_label)
-	maptext_width  = (screen_width * CELL_SIZE) - 8
-	maptext_height = (screen_height * CELL_SIZE) - 8
 	maptext = STYLE_SMALLFONTS_OUTLINE(_label, 7, COLOR_WHITE, COLOR_BLACK)
 
 /obj/screen/proc/UpdateScreenBounds(_width, _height)
@@ -62,4 +60,10 @@
 	screen_height = ceil(_height/CELL_SIZE)
 
 /obj/screen/proc/SetUIData(_id, _function)
+	return
+
+/obj/screen/proc/IsScreenVisible(mob/_viewer)
+	return (src in _viewer?.screen_elements)
+
+/obj/screen/ExaminedBy(mob/_user)
 	return

@@ -1,1 +1,1 @@
-#define get_turf(A) get_step(A,0)
+#define GET_TURF(A) get_step(A,0)

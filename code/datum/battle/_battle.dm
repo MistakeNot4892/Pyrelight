@@ -26,13 +26,13 @@
 	if(battle_state != BATTLE_CLEANUP)
 		CleanupBattle()
 
-/datum/battle/proc/AddParticipant(mob/creature/_combatant)
+/datum/battle/proc/AddParticipant(mob/physical/_combatant)
 	for(var/datum/battle_profile/profile as anything in participants)
 		if(profile.combatant == _combatant)
 			return FALSE
 	participants += new /datum/battle_profile(_combatant, _combatant.GetInitiativeScore())
 
-/datum/battle/proc/RemoveParticipant(mob/creature/_combatant)
+/datum/battle/proc/RemoveParticipant(mob/physical/_combatant)
 	for(var/datum/battle_profile/profile as anything in participants)
 		if(profile.combatant == _combatant)
 			DISPOSE(profile)

@@ -41,7 +41,7 @@
 			if(command.CanInvoke(src))
 				command.InvokeCommand(src, jointext(words, " "))
 				return
-		to_chat(src, "Unknown command '[prefix]'. Try /help to see available commands.")
+		to_chat(src, STYLE_WARNING("Unknown command '[prefix]'. Try /help to see available commands."))
 		return
 	DoSay(_msg)
 
@@ -62,7 +62,7 @@
 	if(IsDead())
 		ShowDead(_msg)
 	else
-		for(var/mob/viewer in viewers(world.view, get_turf(src)))
+		for(var/mob/viewer in viewers(world.view, GET_TURF(src)))
 			if(viewer.CheckCanUnderstand(understand_category))
 				viewer.ShowMessage(_msg, MESSAGE_AUDIBLE)
 			else

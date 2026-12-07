@@ -1,9 +1,12 @@
 /atom
+	var/datum/inventory/inventory
 	var/initialised = FALSE
 	var/sing/pronouns/pronouns = /sing/pronouns/neuter
 
 /atom/New()
 	..()
+	if(ispath(inventory))
+		inventory = new inventory(src)
 	sys_atoms.Queue(src, args)
 
 /atom/movable/proc/SetScreenLoc(_tx, _ty, _px, _py)
@@ -47,9 +50,7 @@
 	return FALSE // Non-movables can't move!
 
 /atom/proc/LeftClickedOn(mob/_clicker, list/_params)
-	if(_params["shift"])
-		ExaminedBy(_clicker)
-	else if(AdjacentTo(_clicker))
+	if(AdjacentTo(_clicker))
 		InteractedWith(_clicker)
 	else
 		RemoteInteractedWith(_clicker)
@@ -58,7 +59,8 @@
 	return FALSE
 
 /atom/proc/RightClickedOn(mob/_clicker, list/_params)
-	return FALSE
+	ExaminedBy(_clicker)
+	return TRUE
 
 /atom/proc/GetExaminedStrings(mob/_viewer, _distance)
 	if(_viewer == src)
@@ -69,7 +71,7 @@
 		LAZYADD(., STYLE_NOTICE(desc))
 
 /atom/proc/ExaminedBy(mob/_user)
-	var/list/examined_strings = GetExaminedStrings(_user, get_dist(get_turf(_user), get_turf(src)))
+	var/list/examined_strings = GetExaminedStrings(_user, get_dist(GET_TURF(_user), GET_TURF(src)))
 	to_chat(_user, jointext(examined_strings, "<br/>"))
 
 /atom/proc/InteractedWith(mob/_user)
@@ -82,7 +84,7 @@
 	to_chat(src, _msg)
 
 /atom/proc/ShowNearby(_msg, _msg_type = MESSAGE_VISIBLE)
-	for(var/mob/viewer in viewers(world.view, get_turf(src)))
+	for(var/mob/viewer in viewers(world.view, GET_TURF(src)))
 		viewer.ShowMessage(_msg, _msg_type)
 
 /atom/proc/GetVisibleName()
@@ -108,7 +110,7 @@
 	// We are in each other's inventory (or the atom is in our contents)
 	if(loc == _other || _other.loc == src)
 		return TRUE
-	// Check if our turfs are adjacent (not get_turf() so deeply nested atoms are inaccessible)
+	// Check if our turfs are adjacent (not GET_TURF() so deeply nested atoms are inaccessible)
 	var/turf/my_turf = GetImmediateTurf()
 	var/turf/other_turf = _other.GetImmediateTurf()
 	if(!istype(my_turf) || !istype(other_turf))

@@ -8,4 +8,9 @@
 /obj/screen/button/close/UpdateScreenBounds(_width, _height)
 	if(istype(parent))
 		pixel_x = ((parent.screen_width  - 2) * CELL_SIZE)
-		pixel_y = ((parent.screen_height - 2) * CELL_SIZE)
+
+/obj/screen/button/close/inventory/OnClick(params)
+	if(!istype(owner, /mob/physical))
+		return
+	var/mob/physical/creature = owner
+	creature.HideInventory(creature.inventory)

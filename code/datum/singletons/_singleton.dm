@@ -5,7 +5,7 @@
 /sing/proc/Initialise()
 	return INIT_GOOD
 
-/sing/GetSortValue()
+/sing/proc/GetSortValue()
 	return uid
 
 /sing/proc/Validate()

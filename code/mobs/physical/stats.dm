@@ -27,20 +27,20 @@
 	name = "Spirit"
 	desc = "Connection to and understanding of the deeper nature of the world; your ability to shape and fuel workings."
 
-/mob/creature
+/mob/physical
 	VAR_PRIVATE/list/stat_modifiers
 	VAR_PRIVATE/alist/stat_scores
 
-/mob/creature/proc/CheckStat(sing/mob_stat/_stat, _threshold)
+/mob/physical/proc/CheckStat(sing/mob_stat/_stat, _threshold)
 	return GetStat(_stat) >= _threshold
 
-/mob/creature/proc/GetStat(sing/mob_stat/_stat)
+/mob/physical/proc/GetStat(sing/mob_stat/_stat)
 	_stat = RESOLVE_TO_SINGLETON(_stat)
 	if(isnull(stat_scores))
 		RefreshStats()
 	return stat_scores[_stat] || _stat.default_value
 
-/mob/creature/proc/RefreshStats()
+/mob/physical/proc/RefreshStats()
 	stat_scores = alist()
 	for(var/sing/mob_stat/stat as anything in sys_singletons.GetSingletonsOfType(/sing/mob_stat))
 		stat_scores[stat] = stat.default_value

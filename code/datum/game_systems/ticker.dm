@@ -11,7 +11,7 @@ var/global/datum/game_system/ticker/sys_ticker = new
 	if(running)
 		return FALSE
 	running = TRUE
-	global.ticking_game_systems = sort_list(global.ticking_game_systems, "tick_priority")
+	global.ticking_game_systems = sort_list(global.ticking_game_systems, /proc/cmp_tick_priority_asc)
 	while(running)
 		Tick()
 		sleep(world.tick_lag)

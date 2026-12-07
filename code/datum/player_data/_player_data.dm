@@ -23,13 +23,13 @@
 // Called after pref load on /client
 /datum/player_data/proc/Setup()
 	Validate()
-	if(istype(owner.mob, /mob/creature))
+	if(istype(owner.mob, /mob/physical))
 		ApplyToMob(owner.mob)
 
 /datum/player_data/proc/Validate()
 	return
 
-/datum/player_data/proc/ApplyToMob(mob/creature/_player)
+/datum/player_data/proc/ApplyToMob(mob/physical/_player)
 	_player.name = name
 	_player.desc = brief_desc
 	_player.verbose_desc = verbose_desc

@@ -3,9 +3,6 @@
 	var/__uid
 	var/__serde_payload
 
-/datum/proc/GetSortValue()
-	return "\ref[src]"
-
 /datum/proc/Deserialize()
 	if(!__serde_payload)
 		return

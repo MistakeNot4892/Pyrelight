@@ -1,13 +1,13 @@
-/mob/creature
+/mob/physical
 	color = "#966d4c"
 	var/sing/bodytype/bodytype = /sing/bodytype/androgyne
 	
-/mob/creature/GetBodytype()
+/mob/physical/GetBodytype()
 	if(!istype(bodytype))
 		SetBodytype(bodytype)
 	return bodytype
 
-/mob/creature/proc/SetBodytype(_bodytype, _skip_update = FALSE)
+/mob/physical/proc/SetBodytype(_bodytype, _skip_update = FALSE)
 	var/sing/bodytype/new_bodytype = ispath(_bodytype) ? sys_singletons.GetSingleton(_bodytype) : _bodytype
 	if(!istype(new_bodytype))
 		new_bodytype = sys_singletons.GetSingleton(initial(bodytype) || /sing/bodytype/androgyne)

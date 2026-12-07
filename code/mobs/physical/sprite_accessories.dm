@@ -1,8 +1,8 @@
-/mob/creature
+/mob/physical
 	var/alist/sprite_accessories = alist()
 	var/list/sprite_accessory_order
 
-/mob/creature/proc/GetSpriteAccessoryCategories()
+/mob/physical/proc/GetSpriteAccessoryCategories()
 	if(sprite_accessory_order)
 		return sprite_accessory_order
 	var/static/list/_accessory_order
@@ -14,16 +14,16 @@
 			_accessory_order += cat
 	return _accessory_order
 
-/mob/creature/proc/ClearSpriteAccessories(_skip_update = TRUE)
+/mob/physical/proc/ClearSpriteAccessories(_skip_update = TRUE)
 	sprite_accessories = alist()
 	if(!_skip_update)
 		UpdateOverlays(_regenerate = TRUE)
 
-/mob/creature/proc/SetSpriteAccessory(sing/sprite_accessory/_accessory, _color, _skip_update = FALSE)
+/mob/physical/proc/SetSpriteAccessory(sing/sprite_accessory/_accessory, _color, _skip_update = FALSE)
 	ClearSpriteAccessory(_accessory, _skip_update = TRUE)
 	return AddSpriteAccessory(_accessory, _color, _skip_update = _skip_update)
 
-/mob/creature/proc/ClearSpriteAccessory(sing/sprite_accessory/_accessory, _skip_update = TRUE)
+/mob/physical/proc/ClearSpriteAccessory(sing/sprite_accessory/_accessory, _skip_update = TRUE)
 	if(ispath(_accessory))
 		_accessory = sys_singletons.GetSingleton(_accessory)
 	if(!istype(_accessory) || !_accessory.accessory_category)
@@ -37,7 +37,7 @@
 		return TRUE
 	return FALSE
 
-/mob/creature/proc/AddSpriteAccessory(sing/sprite_accessory/_accessory, _color, _skip_update = FALSE)
+/mob/physical/proc/AddSpriteAccessory(sing/sprite_accessory/_accessory, _color, _skip_update = FALSE)
 	if(ispath(_accessory))
 		_accessory = sys_singletons.GetSingleton(_accessory)
 	if(!istype(_accessory) || !_accessory.accessory_category)

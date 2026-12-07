@@ -3,11 +3,11 @@
 	fps = 60
 	icon_size = 32
 	view = 7
-	mob = /mob/creature
+	mob = /mob/physical
 
 /world/New()
 	..()
-	sort_list(global.all_game_systems)
+	sort_list(global.all_game_systems, /proc/cmp_game_system_asc)
 	var/start_init = world.time
 	for(var/datum/game_system/sys as anything in global.all_game_systems)
 		if(sys.sys_flags & SYSTEM_NO_INIT)

@@ -1,40 +1,79 @@
-/obj/screen/inventory
-	screen_loc = "10:0,10:0"
-	var/obj/screen/header/header
-	var/list/inv_boxes      = list()
-	var/const/INV_ROWS      = 3
-	var/const/INV_COLUMNS   = 6
-	var/const/INV_CELL_SIZE = 32
+// Inventory pattern:
+//   - Atoms have var/datum/inventory/inventory, if set to a path will initialize in New()
+//   - Inventory datum has a master inventory object which creates (and adds to vis contents) a set of inventory slots.
+//   - When a mob views an inventory, a screen element is pulled from a pool on that mob, or created, holding only a header bar (for dragging/closing).
+//   - The screen element is then pointed at the /datum/inventory, which adds the contents of the inv master to the screen elements vis_contents for interaction.
+//   - When a mob ceases to view an inventory, the screen element is clearned and returned to the pool.
 
-/obj/screen/inventory/Dispose()
-	DISPOSE_LIST(inv_boxes)
-	DISPOSE_NULL(header)
-	vis_contents.Cut()
+/datum/inventory
+	var/slots = 18
+	var/atom/owner
+	var/obj/abstract/inventory_master/master
+	var/list/showing_to
+
+/datum/inventory/New(atom/_owner)
+	owner = _owner
+	master = new(null, null, src, slots)
+	..()
+
+/datum/inventory/Dispose()
+	if(owner)
+		if(owner.inventory == src)
+			owner.inventory = null
+		owner = null
+	for(var/mob/physical/viewer in showing_to)
+		viewer.HideInventory(src)
 	return ..()
+	
+/datum/inventory/proc/GetFreeInventorySlot()
+	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)
+		if(!slot.holding)
+			return slot
+	return null
 
-/obj/screen/inventory/SetScreenLoc(_tx, _ty, _px, _py)
-	. = ..()
-	to_world("ough [_tx] [_ty] [_px] [_py] [screen_loc]")
+/datum/inventory/proc/SortInventory()
 
-/obj/screen/inventory/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
+	// Collect list and clear inventory.
+	var/list/all_my_stuff = list()
+	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)
+		if(slot.holding)
+			all_my_stuff += slot.holding
+			slot.holding = null
+			slot.UpdateIcon()
 
-	_width  = INV_COLUMNS * INV_CELL_SIZE
-	_height = 16 + (INV_ROWS * INV_CELL_SIZE)
+	// Merge stacks.
+	for(var/atom/movable/thing in all_my_stuff)
+		if(!thing.IsStackable())
+			continue
+		for(var/atom/movable/other_thing in all_my_stuff)
+			if(other_thing != thing && thing.TryCombine(other_thing) && (DISPOSED(thing) || thing.GetAmount() <= 0))
+				all_my_stuff -= thing
+				break
 
-	. = ..()
+	// Sort the list by name and amount.
+	all_my_stuff = sort_list(all_my_stuff, /proc/cmp_movable_asc)
 
-	var/offset_x = 0
-	var/offset_y = -16
-	for(var/iy in 1 to INV_ROWS)
-		for(var/ix in 1 to INV_COLUMNS)
-			var/obj/screen/inventory_slot/inv = new(null, null, _owner, src, null, INV_CELL_SIZE, INV_CELL_SIZE)
-			inv.pixel_x = offset_x
-			inv.pixel_y = offset_y
-			inv_boxes += inv
-			offset_x += INV_CELL_SIZE
-		offset_x = 0
-		offset_y -= INV_CELL_SIZE
-	vis_contents = inv_boxes
-	header = new(_loc, _mat, _owner, src, "Inventory", _width, _height)
-	header.pixel_y = -80
-	vis_contents += header
+	// Write list back into inventory.
+	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)
+		if(!length(all_my_stuff))
+			break
+		var/thing = all_my_stuff[1]
+		all_my_stuff -= thing
+		slot.holding = thing
+		slot.UpdateIcon()
+
+/datum/inventory/proc/AddShowing(mob/_viewing)
+	if(_viewing in showing_to)
+		return FALSE
+	LAZYADD(showing_to, _viewing)
+	if(length(showing_to) == 1) // First time opening.
+		owner.UpdateIcon()
+	return TRUE
+
+/datum/inventory/proc/RemoveShowing(mob/_viewing)
+	if(!length(showing_to) || !(_viewing in showing_to))
+		return FALSE
+	LAZYREMOVE(showing_to, _viewing)
+	if(!length(showing_to))
+		owner.UpdateIcon()
+	return TRUE

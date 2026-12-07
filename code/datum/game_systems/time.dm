@@ -70,4 +70,4 @@ var/global/datum/game_system/time/sys_time = new
 	set category = "Debug"
 	set src = usr
 
-	to_chat(src, "It is [sys_time.current_hour] on the [sys_time.current_day]\th day of [sys_time.current_season] in the [sys_time.current_year]\th year.")
+	to_chat(src, STYLE_NOTICE("It is [sys_time.current_hour] on the [sys_time.current_day]\th day of [sys_time.current_season] in the [sys_time.current_year]\th year."))

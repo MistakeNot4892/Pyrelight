@@ -37,6 +37,6 @@ var/global/datum/game_system/singletons/sys_singletons = new
 			var/sing/sing = GetSingleton(singtype)
 			if(istype(sing))
 				LAZYADD(ret, sing)
-		ret = sort_list(ret)
+		ret = sort_list(ret, /proc/cmp_singleton_asc)
 		singletons_by_type[_sing] = ret
 	return ret.Copy() // Do not mutate the record

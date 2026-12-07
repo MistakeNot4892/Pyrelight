@@ -2,21 +2,37 @@
 // Otherwise the dragging behavior does not work.
 
 /obj/screen/header
+	maptext_width = 256
+	maptext_height = 16
+	maptext_y = 0
 	var/draggable = TRUE
 	var/const/MIN_DRAG_TIME = 2
 	var/dragging = FALSE
 	var/list/drag_params
 	var/last_drag_x = -1
 	var/last_drag_y = -1
+	var/closable_type = /obj/screen/button/close
+	var/obj/screen/button/close_button
 
 /obj/screen/header/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
 	. = ..()
 	draggable = _draggable
 	if(_closable)
-		vis_contents.Add(new /obj/screen/button/close(null, null, owner, parent))
+		close_button = new closable_type(null, null, owner, parent)
+		vis_contents.Add(close_button)
+
+/obj/screen/header/Dispose()
+	DISPOSE_NULL(close_button)
+	vis_contents.Cut()
+	return ..()
 
 /obj/screen/header/OnClick(params)
 	dragging = 0
+
+/obj/screen/header/UpdateScreenBounds(_width, _height)
+	. = ..()
+	close_button?.UpdateScreenBounds(_width, _height)
+	UpdateOverlays(_regenerate = TRUE)
 
 /obj/screen/header/MouseDown(location, control, params)
 	. = ..()
@@ -40,8 +56,6 @@
 			var/list/current_screen_coords = splittext(parent.screen_loc, ",")
 			var/list/current_screen_x      = splittext(LAZYACCESS(current_screen_coords, 1), ":")
 			var/list/current_screen_y      = splittext(LAZYACCESS(current_screen_coords, 2), ":")
-
-			to_world("[json_encode(current_screen_x)] [json_encode(current_screen_y)]")
 			var/current_x                  = (text2num(LAZYACCESS(current_screen_x, 1)) * world.icon_size) + text2num(LAZYACCESS(current_screen_x, 2))
 			var/current_y                  = (text2num(LAZYACCESS(current_screen_y, 1)) * world.icon_size) + text2num(LAZYACCESS(current_screen_y, 2))
 
@@ -61,21 +75,32 @@
 	dragging = 0
 
 /obj/screen/header/RegenerateOverlays()
-
 	if(!istype(parent))
 		current_underlays = null
 		return
-
 	var/list/segments = list()
 	for(var/cx = 1 to parent.screen_width)
 		for(var/cy = 1 to 2)
-			var/image/segment = image(icon = icon, icon_state = "bar_[get_ui_state_from_dimension(cx, cy, parent.screen_width, parent.screen_height)]")
+			var/image/segment = image(icon = icon, icon_state = "bar_[get_ui_state_from_dimension(cx, cy, parent.screen_width, 2)]")
 			segment.pixel_x = (cx-1) * CELL_SIZE
-			segment.pixel_y = ((parent.screen_height - 3) + cy) * CELL_SIZE
+			segment.pixel_y = (cy-1) * CELL_SIZE
 			segments += segment
 	current_underlays = alist(1 = segments)
 
-/obj/screen/header/UpdateMaptext(_label)
-	..()
-	maptext_y = (screen_height-2) * CELL_SIZE
-	maptext_height = 2 * CELL_SIZE
+
+/obj/screen/header/inventory
+	var/obj/screen/button/sort/sort_button
+	closable_type = /obj/screen/button/close/inventory
+
+/obj/screen/header/inventory/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
+	. = ..()
+	sort_button = new(null, null, owner, parent)
+	vis_contents.Add(sort_button)
+
+/obj/screen/header/inventory/Dispose()
+	DISPOSE_NULL(sort_button)
+	return ..()
+
+/obj/screen/header/inventory/UpdateScreenBounds(_width, _height)
+	. = ..()
+	sort_button?.UpdateScreenBounds(_width, _height)

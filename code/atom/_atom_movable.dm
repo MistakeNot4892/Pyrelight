@@ -3,9 +3,17 @@
 	var/next_move = 0
 
 /atom/movable/Dispose()
+	if(ismob(loc))
+		var/mob/holder = loc
+		holder.DropFromInventory(src, _silent = TRUE)
 	ForceMove(null)
 	return ..()
 
+/atom/movable/Initialise(atom/_loc, _mat)
+	. = ..()
+	if(ismob(loc))
+		Collected(loc)
+	
 /atom/movable/proc/GetMovementDelay(_sprinting)
 	return _sprinting ? 2 : 5 
 
@@ -74,13 +82,16 @@
 	else
 		ForceMove(null)
 
-/atom/movable/proc/Collected(mob/creature/_holder)
+/atom/movable/proc/Collected(mob/physical/_holder)
 	vis_flags = VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
 	UpdateIcon()
 
-/atom/movable/proc/Dropped(mob/creature/_holder)
+/atom/movable/proc/Dropped(mob/physical/_holder)
 	vis_flags = initial(vis_flags)
 	UpdateIcon()
+
+/atom/movable/proc/TryCombineWithLoc()
+	return
 
 // TODO: replace this completely with pixel-precise movements (physics? z-depth with shadow?)
 #define THROW_DELAY 1
@@ -90,7 +101,7 @@
 		DropInto(loc.loc)
 	if(!isturf(loc))
 		return
-	_target = get_turf(_target)
+	_target = GET_TURF(_target)
 	if(!istype(_target))
 		return
 
@@ -103,7 +114,7 @@
 		_max_dist--
 		if(loc == _target)
 			break
-		if(!TryMove(get_dir(get_turf(src), _target), _ignore_next_move = TRUE))
+		if(!TryMove(get_dir(GET_TURF(src), _target), _ignore_next_move = TRUE))
 			break
 		stepped++
 		if(DISPOSED(src) || DISPOSED(_target))
@@ -124,9 +135,20 @@
 	return FALSE
 
 /atom/movable/proc/TryCombine(obj/item/_other)
+	if(!_other.IsStackable() || !IsStackable(_other))
+		return FALSE
 	if(!_other.CanStackWith(src) || !CanStackWith(_other))
 		return FALSE
 	return CombineWith(_other)
 
 /atom/movable/proc/CombineWith(obj/item/_other)
 	return FALSE
+
+/atom/movable/proc/Split(atom/_holder, _amt)
+	return FALSE
+
+/atom/movable/proc/TrySplit(mob/_splitter)
+	return FALSE
+
+/atom/movable/proc/GetAmount()
+	return 1
