@@ -1,6 +1,7 @@
 /atom/movable
 	appearance_flags = LONG_GLIDE
 	var/next_move = 0
+	var/throwing
 
 /atom/movable/Dispose()
 	if(ismob(loc))
@@ -9,11 +10,6 @@
 	ForceMove(null)
 	return ..()
 
-/atom/movable/Initialise(atom/_loc, _mat)
-	. = ..()
-	if(ismob(loc))
-		Collected(loc)
-	
 /atom/movable/proc/GetMovementDelay(_sprinting)
 	return _sprinting ? 2 : 5 
 
@@ -55,6 +51,8 @@
 			if(is_new_area && is_destination_turf)
 				_loc.loc.Entered(src, origin)
 
+	UpdateVisFlags()
+
 	if(inventory)
 		for(var/mob/viewer in inventory.showing_to)
 			if(!inventory.IsAccessible(viewer))
@@ -91,12 +89,16 @@
 	else
 		ForceMove(null)
 
+/atom/movable/proc/UpdateVisFlags()
+	if(isturf(loc))
+		vis_flags = initial(vis_flags)
+	else
+		vis_flags = VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
+
 /atom/movable/proc/Collected(mob/physical/_holder)
-	vis_flags = VIS_INHERIT_ID | VIS_INHERIT_PLANE | VIS_INHERIT_LAYER
 	UpdateIcon()
 
 /atom/movable/proc/Dropped(mob/physical/_holder)
-	vis_flags = initial(vis_flags)
 	UpdateIcon()
 
 /atom/movable/proc/TryCombineWithLoc()
@@ -106,12 +108,15 @@
 #define THROW_DELAY 1
 /atom/movable/proc/ThrowAt(turf/_target, _max_dist = 5)
 	set waitfor = FALSE
+	throwing = TRUE
 	if(!isturf(loc))
 		DropInto(loc.loc)
 	if(!isturf(loc))
+		throwing = FALSE
 		return
 	_target = GET_TURF(_target)
 	if(!istype(_target))
+		throwing = FALSE
 		return
 
 	var/turf/orig_x = x
@@ -127,12 +132,19 @@
 			break
 		stepped++
 		if(DISPOSED(src) || DISPOSED(_target))
+			throwing = FALSE
 			return
 
 	pixel_x = (orig_x-x) * world.icon_size
 	pixel_y = (orig_y-y) * world.icon_size
 	animate(src, pixel_x = 0, pixel_y = 0, time = stepped * THROW_DELAY)
+	ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/atom/movable, EndThrow)), stepped * THROW_DELAY)
+
 #undef THROW_DELAY
+
+/atom/movable/proc/EndThrow()
+	throwing = FALSE
+	TryCombineWithLoc()
 
 /atom/movable/proc/CanBeCollected(mob/_collecting)
 	return !INSTANCE_IS_ABSTRACT(src)
@@ -165,7 +177,11 @@
 /atom/movable/Move(NewLoc, Dir, step_x, step_y)
 	if(!(. = ..()))
 		return
+	UpdateVisFlags()
 	if(inventory)
 		for(var/mob/viewer in inventory.showing_to)
 			if(!inventory.IsAccessible(viewer))
 				viewer.HideInventory(inventory)
+
+/atom/movable/proc/StepDir(_dir)
+	step(src, _dir)

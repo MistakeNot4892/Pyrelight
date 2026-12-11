@@ -6,7 +6,9 @@
 	VAR_PRIVATE/zoom_level = 1
 	VAR_PRIVATE/view_x = 0
 	VAR_PRIVATE/view_y = 0
+
 	VAR_PRIVATE/atom/dragging
+	VAR_PRIVATE/obj/abstract/inv_slot/dragging_slot
 
 	var/datum/player_data/player_data
 	var/const/PLAYER_DATA_LOC = "data/player_data/"
@@ -63,13 +65,18 @@
 
 /client/MouseUp(object, location, control, params)
 	. = ..()
-	ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/client, SetMouseDragging), null), 1)
+	ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/client, SetMouseDragging), null, null), 1)
 
-/client/proc/SetMouseDragging(atom/_dragging)
-	if(dragging == _dragging)
+/client/proc/SetMouseDragging(atom/_dragging, obj/abstract/inv_slot/_slot)
+	if(dragging == _dragging && dragging_slot == _slot)
 		return FALSE
-	dragging = _dragging
-	mouse_pointer_icon = istype(dragging) ? get_flattened_icon(dragging) : null
+	if(dragging_slot != _slot)
+		dragging_slot?.Unlock(mob)
+		dragging_slot = _slot
+		dragging_slot?.Lock(mob)
+	if(dragging != _dragging)
+		dragging = _dragging
+		mouse_pointer_icon = istype(dragging) ? get_flattened_icon(dragging) : null
 	return TRUE
 
 /client/proc/CanPerformInventoryOperation()

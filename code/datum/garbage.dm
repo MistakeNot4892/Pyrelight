@@ -3,3 +3,6 @@
 
 /datum/proc/Dispose()
 	return TRUE
+
+/datum/proc/DisposeSelf()
+	DISPOSE(src)

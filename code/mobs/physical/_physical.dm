@@ -66,7 +66,8 @@
 		to_chat(show_to, STYLE_NOTICE("[stat.name]: [GetStat(stat)]"))
 
 /mob/physical/PutInInventory(atom/movable/_collecting, _silent, obj/abstract/inv_slot/_slot)
-	if(!istype(_collecting))
+
+	if(!istype(_collecting) || _slot.locked)
 		return FALSE
 
 	var/merged_amount = 0
@@ -75,7 +76,7 @@
 		// See if we can merge our stack into an existing stack.
 		if(_collecting.IsStackable())
 			for(var/obj/abstract/inv_slot/inv in inventory?.master?.inv_boxes)
-				if(!inv.holding?.IsStackable())
+				if(!inv.holding?.IsStackable() || inv.locked)
 					continue
 				var/last_amount = _collecting.GetAmount()
 				if(_collecting.TryCombine(inv.holding))

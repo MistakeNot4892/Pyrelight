@@ -47,6 +47,8 @@
 	return
 
 /obj/screen/LeftClickedOn(mob/_clicker, list/_params)
+	if(_clicker.client.dragging)
+		return
 	. = ..()
 	OnClick(_params)
 	if(parent && parent != src)

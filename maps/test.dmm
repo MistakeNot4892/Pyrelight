@@ -8,7 +8,7 @@
 "h" = (/turf/floor/grass,/area)
 "i" = (/obj/item/debug,/turf,/area)
 "j" = (/obj/item/debug_stack,/turf,/area)
-"k" = (/obj/structure/debug,/turf,/area)
+"k" = (/obj/structure/chest,/turf,/area)
 
 (1,1,1) = {"
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

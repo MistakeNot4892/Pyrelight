@@ -15,11 +15,13 @@
 	return IsStackable() && stack_type && istype(_other, stack_type) // && compare metadata
 
 /obj/item/TryCombineWithLoc()
-	if(!IsStackable())
+	if(DISPOSED(src) || GetAmount() <= 0 || !IsStackable() || throwing)
 		return
 	for(var/atom/movable/thing in loc)
+		if(!thing.IsStackable() || thing.throwing)
+			continue
 		TryCombine(thing)
-		if(GetAmount() <= 0)
+		if(DISPOSED(src) || GetAmount() <= 0)
 			return
 
 /obj/item/CombineWith(obj/item/_other)
@@ -86,8 +88,8 @@
 		return new stack_type(_holder, null, _amt)
 
 /obj/item/debug_stack
-	name = "mysterious cubelet"
-	single_name = "mysterious cubelet"
-	plural_name = "mysterious cubelets"
+	name = "cubelet"
+	single_name = "cubelet"
+	plural_name = "cubelets"
 	icon = 'icons/items/cubelet.dmi'
 	stack_type = /obj/item/debug_stack

@@ -8,8 +8,24 @@
 
 /obj/item/Initialise(atom/_loc, _mat, _amt)
 	. = ..()
+
+	if(!simulated)
+		return
+
+	var/update_icon = FALSE
 	if(!isnull(_amt) && IsStackable())
 		amount = _amt
+		update_icon = TRUE
+	else if(amount > 1)
+		update_icon = TRUE
+
+	if(!isturf(loc))
+		UpdateVisFlags()
+		if(ismob(loc))
+			Collected(loc)
+			update_icon = FALSE
+	
+	if(update_icon)
 		UpdateIcon()
 
 /obj/item/UpdateIcon(_update_overlays, _regenerate_overlays)
@@ -40,20 +56,25 @@
 	return !immovable && ..()
 	
 /obj/item/debug
-	name = "mysterious cube"
+	name = "cube"
 
 /obj/item/MouseDrag(over_object, src_location, over_location, src_control, over_control, params)
+	if(!IsAdjacentTo(usr))
+		return FALSE
 	. = ..()
-	usr?.client?.SetMouseDragging(src)
+	usr?.client?.SetMouseDragging(src, null)
 
 /obj/item/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
 	. = ..()
 	if(immovable || !istype(over_object, /obj/abstract/inv_slot))
 		return
 	var/obj/abstract/inv_slot/inv = over_object
-	if(inv.holding || !inv.GetHoldingAtom()?.IsAdjacentTo(src))
+	if(!inv.GetHoldingAtom()?.IsAdjacentTo(src))
 		return
-	inv.AddToInventory(usr, src, inv)
+	var/thing_loc = loc
+	var/thing_appearance = appearance
+	if(inv.TryAcceptObject(usr, src, null))
+		usr?.AnimatePickup(thing_loc, thing_appearance)
 
 /obj/item/GetName(mob/_viewing, _skip_article = FALSE)
 	if(!IsStackable())

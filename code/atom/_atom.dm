@@ -2,6 +2,7 @@
 	var/datum/inventory/inventory
 	var/initialised = FALSE
 	var/sing/pronouns/pronouns = /sing/pronouns/neuter
+	var/simulated = TRUE
 
 /atom/New()
 	..()
@@ -52,6 +53,10 @@
 	return FALSE // Non-movables can't move!
 
 /atom/proc/LeftClickedOn(mob/_clicker, list/_params)
+	
+	if(_clicker.client.dragging)
+		return
+	
 	if(IsAdjacentTo(_clicker))
 		InteractedWith(_clicker)
 	else

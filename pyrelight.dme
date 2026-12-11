@@ -100,6 +100,7 @@
 #include "code\mobs\physical\sprite_accessories.dm"
 #include "code\mobs\physical\stats.dm"
 #include "code\objs\_abstract.dm"
+#include "code\objs\effect.dm"
 #include "code\objs\items\_items.dm"
 #include "code\objs\items\stackable.dm"
 #include "code\objs\structures\_structure.dm"

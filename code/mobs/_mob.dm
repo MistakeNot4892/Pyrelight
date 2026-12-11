@@ -22,9 +22,28 @@
 /mob/proc/DropFromInventory(atom/movable/_dropping, _silent)
 	return FALSE
 
-/mob/proc/PickUp(atom/movable/_thing, obj/abstract/inv_slot/_slot)
+/mob/proc/PickUp(atom/movable/_thing)
+	var/atom/thing_loc   = _thing.loc
+	var/thing_appearance = _thing.appearance
 	if(!_thing.CanBeCollected(src))
 		to_chat(src, STYLE_NOTICE("\The [_thing.GetName(_skip_article = TRUE)] won't budge!"))
-	else if(!PutInInventory(_thing, _slot = _slot))
+	else if(!PutInInventory(_thing))
 		to_chat(src, STYLE_WARNING("Your inventory is full!"))
+	else
+		if(isturf(thing_loc))
+			AnimatePickup(thing_loc, thing_appearance)
+		return TRUE
+	return FALSE
+
+#define FADE_TIME 3
+/mob/proc/AnimatePickup(atom/_thing_loc, _thing_appearance)
+	if(_thing_loc == loc)
+		return FALSE
+	var/obj/abstract/effect/dummy = new(_thing_loc)
+	dummy.appearance = _thing_appearance
+	animate(dummy, alpha = 0, time = FADE_TIME)
+	ADD_TIMER(CALLBACK(dummy, TYPE_PROC_REF(/atom/movable, StepDir), get_dir(dummy, src)), 0)
+	ADD_TIMER(CALLBACK(dummy, TYPE_PROC_REF(/datum, DisposeSelf)), FADE_TIME + 2)
 	return TRUE
+#undef FADE_TIME
+

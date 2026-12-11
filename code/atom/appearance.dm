@@ -24,6 +24,8 @@
 
 /atom/proc/SetOverlay(_overlay_layer, _overlay, _skip_update = FALSE)
 	if(_overlay)
+		if(!islist(_overlay))
+			_overlay = list(_overlay)
 		LAZYSETALIST(current_overlays, _overlay_layer, _overlay)
 	else
 		LAZYREMOVE(current_overlays, _overlay_layer)
