@@ -27,13 +27,12 @@
 	var/thing_appearance = _thing.appearance
 	if(!_thing.CanBeCollected(src))
 		to_chat(src, STYLE_NOTICE("\The [_thing.GetName(_skip_article = TRUE)] won't budge!"))
-	else if(!PutInInventory(_thing))
-		to_chat(src, STYLE_WARNING("Your inventory is full!"))
-	else
-		if(isturf(thing_loc))
-			AnimatePickup(thing_loc, thing_appearance)
-		return TRUE
-	return FALSE
+		return FALSE
+	if(!PutInInventory(_thing))
+		return FALSE
+	if(isturf(thing_loc))
+		AnimatePickup(thing_loc, thing_appearance)
+	return TRUE
 
 #define FADE_TIME 3
 /mob/proc/AnimatePickup(atom/_thing_loc, _thing_appearance)

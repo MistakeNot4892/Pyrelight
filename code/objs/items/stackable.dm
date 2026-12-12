@@ -53,16 +53,18 @@
 	UpdateIcon()
 	return _amt
 
-/obj/item/TrySplit(mob/_splitter)
+/obj/item/TrySplit(mob/_splitter, _force_amt)
 	if(!IsStackable() || GetAmount() <= 1)
-		return FALSE
+		return
 	var/start_amt = GetAmount()
 	var/start_loc = loc
 	var/amt = 1
-	if(GetAmount() > 2)
+	if(!isnull(_force_amt))
+		amt = _force_amt
+	else if(GetAmount() > 2)
 		amt = input(_splitter, "How much would you like to remove from [GetName()]? Enter a number between 1 and [GetAmount()-1]", "Split Stack", round(amount/2)) as num
 		if(GetAmount() != start_amt ||  DISPOSED(src) || DISPOSED(_splitter) || loc != start_loc)
-			return FALSE
+			return
 
 	var/obj/item/new_stack = Split(loc, amt)
 	if(ismob(new_stack.loc))
@@ -74,8 +76,9 @@
 			slot.holding = new_stack
 			new_stack.ForceMove(loc)
 			slot.UpdateIcon()
+			return slot
 
-	return TRUE
+	return new_stack
 
 /obj/item/Split(atom/_holder, _amt)
 	if(!IsStackable())

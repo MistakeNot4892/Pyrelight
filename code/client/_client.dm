@@ -7,8 +7,9 @@
 	VAR_PRIVATE/view_x = 0
 	VAR_PRIVATE/view_y = 0
 
-	VAR_PRIVATE/atom/dragging
-	VAR_PRIVATE/obj/abstract/inv_slot/dragging_slot
+	VAR_PRIVATE/__was_dragging_item = FALSE
+	VAR_PRIVATE/atom/__selected_atom
+	VAR_PRIVATE/obj/abstract/inv_slot/__selected_slot
 
 	var/datum/player_data/player_data
 	var/const/PLAYER_DATA_LOC = "data/player_data/"
@@ -26,7 +27,8 @@
 
 /client/Del()
 	. = ..()
-	dragging = null
+	__selected_atom = null
+	__selected_slot = null
 	global.clients -= src
 	
 /client/proc/GetPlayerDataLocation()
@@ -63,20 +65,25 @@
 /client/proc/ShowMessage(_msg, _msg_type = MESSAGE_VISIBLE)
 	to_chat(src, _msg)
 
+
 /client/MouseUp(object, location, control, params)
 	. = ..()
-	ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/client, SetMouseDragging), null, null), 1)
+	if(__was_dragging_item)
+		ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/client, SetSelectedAtom), null, null), 0)
 
-/client/proc/SetMouseDragging(atom/_dragging, obj/abstract/inv_slot/_slot)
-	if(dragging == _dragging && dragging_slot == _slot)
+/client/proc/SetSelectedAtom(atom/_selected, obj/abstract/inv_slot/_slot, _dragging)
+	if(__selected_atom == _selected && __selected_slot == _slot)
 		return FALSE
-	if(dragging_slot != _slot)
-		dragging_slot?.Unlock(mob)
-		dragging_slot = _slot
-		dragging_slot?.Lock(mob)
-	if(dragging != _dragging)
-		dragging = _dragging
-		mouse_pointer_icon = istype(dragging) ? get_flattened_icon(dragging) : null
+
+	__was_dragging_item = !isnull(_selected) && _dragging
+
+	if(__selected_slot != _slot)
+		__selected_slot?.Unlock(mob)
+		__selected_slot = _slot
+		__selected_slot?.Lock(mob)
+	if(__selected_atom != _selected)
+		__selected_atom = _selected
+		mouse_pointer_icon = istype(__selected_atom) ? get_flattened_icon(__selected_atom) : null
 	return TRUE
 
 /client/proc/CanPerformInventoryOperation()

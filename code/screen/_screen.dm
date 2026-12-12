@@ -47,7 +47,7 @@
 	return
 
 /obj/screen/LeftClickedOn(mob/_clicker, list/_params)
-	if(_clicker.client.dragging)
+	if(_clicker.client.__selected_atom)
 		return
 	. = ..()
 	OnClick(_params)

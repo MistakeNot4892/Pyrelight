@@ -83,9 +83,9 @@
 	if(IsDead())
 		ShowDead(copytext(_msg,1,120))
 	else
-		ShowNearby(copytext(_msg,1,120))
-		ShowNearby("([GetVisibleName()])")
-		ShowNearby("<center><hr></center>")
+		ShowNearby(_msg_3p = copytext(_msg,1,120))
+		ShowNearby(_msg_3p = "([GetVisibleName()])")
+		ShowNearby(_msg_3p = "<center><hr></center>")
 
 /mob/proc/ShowDead(_msg)
 	var/list/notified = list()

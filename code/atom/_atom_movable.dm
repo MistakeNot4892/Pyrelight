@@ -185,3 +185,35 @@
 
 /atom/movable/proc/StepDir(_dir)
 	step(src, _dir)
+
+/atom/movable/proc/AnnounceInventoryChange(mob/_user, atom/_last_loc)
+
+	if(loc == _last_loc)
+		return
+	if(loc == _user)
+		if(istype(_last_loc, /atom/movable))
+			_user.ShowNearby(
+				STYLE_NOTICE("You take [GetName()] from [_last_loc.GetName()]."),
+				STYLE_NOTICE("[_user.GetName(_user)] takes [GetName()] from [_last_loc.GetName()].")
+			)
+		else
+			_user.ShowNearby(
+				STYLE_NOTICE("You pick up [GetName()]."),
+				STYLE_NOTICE("[_user.GetName(_user)] picks up [GetName()].")
+			)
+	else if(_last_loc == _user)
+		if(ismob(loc))
+			_user.ShowNearby(
+				STYLE_NOTICE("You give [GetName()] to [loc.GetName()]."),
+				STYLE_NOTICE("[_user.GetName(_user)] gives [GetName()] to [loc.GetName()].")
+			)
+		else if(istype(loc, /atom/movable))
+			_user.ShowNearby(
+				STYLE_NOTICE("You put [GetName()] into [loc.GetName()]."),
+				STYLE_NOTICE("[_user.GetName(_user)] puts [GetName()] into [loc.GetName()].")
+			)
+		else
+			_user.ShowNearby(
+				STYLE_NOTICE("You drop [GetName()]."),
+				STYLE_NOTICE("[_user.GetName(_user)] drop [GetName()].")
+			)

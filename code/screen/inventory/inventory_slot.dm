@@ -1,3 +1,26 @@
+/*
+	Left-click:
+		In the world, pick up an adjacent item.
+		In an inventory slot, without an item selected, select the item.
+		In an inventory slot, with an item selected, on an empty inventory slot, trahsfer the item to that inventory slot.
+		In an inventory slot, with an item selected, on an occupied inventory slot: swap or combine with the other item.
+		Shift: Quick swap an item into another open inventory.
+
+	Right-click: 
+		For non-stackable items, acts like left-click with the exception of quick swap.
+		For stackable items, splits the stack in half and selects the new stack.
+		Ctrl: Specify an amount instead of splitting by half.
+		Shift: Do not select the new stack after splitting.
+
+	Middle-click:
+		Drops the item from the inventory.
+
+	Click-drag:
+		Onto an empty inventory slot: pick up or transfer the item.
+		Onto an occupied inventory slot, from an inventory slot: swap or combine with the other item.
+		Into the world from an inventory slot: drop or throw the item.
+*/
+
 /obj/abstract/inv_slot
 	name = "inventory slot"
 	icon = 'icons/screen/inventory.dmi'
@@ -33,33 +56,64 @@
 		return TRUE
 	return FALSE
 
+/obj/abstract/inv_slot/RightClickedOn(mob/_clicker, list/_params)
+	if(_clicker.client?.__selected_atom)
+		return ..()
+	if(holding && holding.IsStackable() && holding.GetAmount() > 1)
+
+		var/obj/abstract/inv_slot/new_stack
+		if(_params["ctrl"])
+			Lock(_clicker)
+			new_stack = holding.TrySplit(_clicker)
+			Unlock(_clicker)
+		else
+			new_stack = holding.TrySplit(_clicker, _force_amt = floor(holding.GetAmount() / 2))
+		if(!_params["shift"] && istype(new_stack)) // Shift right-click just splits in place
+			return new_stack.LeftClickedOn(_clicker, _params)
+
+	if(!_params["shift"]) // Shift right-click just splits in place
+		return LeftClickedOn(_clicker, _params)
+
 /obj/abstract/inv_slot/LeftClickedOn(mob/_clicker, list/_params)
 
-	if(!holding || locked)
-		return
+	SHOULD_CALL_PARENT(FALSE)
 
-	if(_clicker.client.dragging)
-		return
+	if(locked || !_clicker.client)
+		return TRUE
+
+	var/quick_swap = !!_params["shift"]
+	if(!holding)
+		if(quick_swap || !_clicker.client.__selected_atom)
+			return FALSE
+		if(TryAcceptObject(_clicker, _clicker.client.__selected_atom, _clicker.client.__selected_slot))
+			_clicker.client.SetSelectedAtom(null, null)
+		return TRUE
 
 	var/my_atom = GetHoldingAtom()
-	if(_params["ctrl"] && holding.IsStackable())
-		Lock(_clicker)
-		holding.TrySplit(_clicker)
-		Unlock(_clicker)
-	else if(_params["shift"])
+	if(quick_swap)
 		for(var/inv_datum in _clicker.showing_inventories)
 			var/datum/inventory/inv = inv_datum
-			if(inv.owner != my_atom)
-				var/obj/abstract/inv_slot/swap_to = inv.GetFreeInventorySlot()
-				if(swap_to)
-					swap_to.SwapWith(src)
-					break
+			if(inv.owner == my_atom)
+				continue
+			var/obj/abstract/inv_slot/swap_to = inv.GetFreeInventorySlot()
+			if(!swap_to)
+				continue
+			swap_to.SwapWith(_clicker, src)
+			return TRUE
+		return FALSE
+	
+	if(_clicker.client.__selected_atom)
+		if(TryAcceptObject(_clicker, _clicker.client.__selected_atom, _clicker.client.__selected_slot))
+			_clicker.client.SetSelectedAtom(null, null)
+	else
+		_clicker.client.SetSelectedAtom(holding, src)
+	return FALSE
 
 /obj/abstract/inv_slot/MiddleClickedOn(mob/_clicker, list/_params)
 	TryRemoveFromInv(_clicker)
 
 /obj/abstract/inv_slot/proc/SetHolding(obj/item/_holding)
-	if(locked || holding == _holding)
+	if(holding == _holding)
 		return FALSE
 	holding = _holding
 	UpdateIcon()
@@ -92,35 +146,42 @@
 		return FALSE
 	. = ..()
 	if(holding)
-		usr?.client?.SetMouseDragging(holding, src)
+		usr?.client?.SetSelectedAtom(holding, src, _dragging = TRUE)
 
 /obj/abstract/inv_slot/proc/TryAcceptObject(mob/_user, atom/movable/_thing, obj/abstract/inv_slot/_slot)
+
 	if(locked)
 		return FALSE
 
 	// Typically dragging an item from the world into an inventory.
 	if(!_slot)
-		if(holding && IsStackable())
-			if(_thing.TryCombine(holding) && (DISPOSED(_thing) || _thing.GetAmount() <= 0))
-				DISPOSE(_thing)
-				return TRUE
+		if(holding && _thing.IsStackable())
+			if(_thing.TryCombine(holding))
+				if(DISPOSED(_thing) || _thing.GetAmount() <= 0)
+					DISPOSE(_thing)
+					return TRUE
+				return FALSE // We still have some amount of the original item left, so this is effectively a failure.
 		else if(AddToInventory(_user, _thing, src))
 			return TRUE
 		return FALSE
 
-	if(holding)
-		if(_thing.TryCombine(holding))
-			if(DISPOSED(_thing) || _thing.GetAmount() <= 0)
-				_slot.SetHolding(null)
-		else
-			_slot.SwapWith(src)
+	if(!holding)
+		_slot.MoveHeldToSlot(_user, src)
+		return TRUE
+
+	if(_thing.TryCombine(holding))
+		if(DISPOSED(_thing) || _thing.GetAmount() <= 0)
+			_slot.SetHolding(null)
 	else
-		_slot.MoveHeldToSlot(src)
+		_slot.SwapWith(_user, src)
+	return TRUE
 
 /obj/abstract/inv_slot/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
-	. = ..()
 	
-	usr?.client?.SetMouseDragging(null, null)
+	if(!(. = ..()))
+		return
+	
+	. = TRUE
 	if(!holding || locked)
 		return
 
@@ -132,31 +193,36 @@
 	if(istype(over_object, /obj/screen) || istype(over_object, /obj/abstract))
 		return
 
-	var/turf/target_turf = GET_TURF(over_object)
-	if(!istype(target_turf))
+	if(istype(over_object, /obj/structure))
+		var/obj/structure/struct = over_object
+		struct.TryAcceptItemSlot(GetHoldingAtom(), src)
 		return
 
-	var/mob/owner = GetHoldingAtom()
-	if(!istype(owner) || owner != usr)
-		return
+	MoveHeldIntoWorld(GetHoldingAtom(), GET_TURF(over_object))
 
+/obj/abstract/inv_slot/proc/MoveHeldIntoWorld(mob/_user, turf/_target)
+	if(!holding || !istype(_user) || !istype(_target) || GetHoldingAtom() != _user)
+		return FALSE
 	var/atom/movable/dropped = holding
-	if(owner.IsAdjacentTo(target_turf))
-		owner.DropFromInventory(dropped)
-		if(dropped.loc != target_turf)
-			dropped.DelayedForceMove(target_turf, _delay = 1)
+	if(_user.IsAdjacentTo(_target))
+		_user.DropFromInventory(dropped)
+		if(dropped.loc != _target)
+			dropped.DelayedForceMove(_target, _delay = 1)
 	else
 		var/thing_name = dropped.GetName()
 		dropped.throwing = TRUE // Prevent stack merges at loc.
-		owner.DropFromInventory(dropped, _silent = TRUE)
-		owner.ShowNearby(STYLE_NOTICE("\The [owner.GetName()] throws [thing_name]!"))
+		_user.DropFromInventory(dropped, _silent = TRUE)
+		_user.ShowNearby(
+			STYLE_NOTICE("You throw [thing_name]!"),
+			STYLE_NOTICE("\The [_user.GetName()] throws [thing_name]!")
+		)
 		if(!DISPOSED(dropped))
-			dropped.ThrowAt(target_turf)
+			dropped.ThrowAt(_target)
+	_user.SetDir(get_dir(_user, _target))
+	return TRUE
 
-	owner.SetDir(get_dir(owner, target_turf))
-
-/obj/abstract/inv_slot/proc/MoveHeldToSlot(obj/abstract/inv_slot/_other)
-	if(locked || _other.locked)
+/obj/abstract/inv_slot/proc/MoveHeldToSlot(mob/_user, obj/abstract/inv_slot/_other, _silent)
+	if(_other.locked)
 		return
 	_other.holding = holding
 	holding = null
@@ -164,7 +230,10 @@
 	_other.UpdateIcon()	
 	var/other_atom = _other.GetHoldingAtom()
 	if(_other.holding && _other.holding.loc != other_atom)
+		var/last_loc = _other.holding.loc
 		_other.holding.ForceMove(other_atom)
+		if(!_silent)
+			_other.holding.AnnounceInventoryChange(_user, last_loc)
 
 /obj/abstract/inv_slot/proc/AddToInventory(mob/_collecting, atom/movable/_thing)
 
@@ -181,12 +250,11 @@
 		return FALSE
 
 	if(!_collecting.PutInInventory(_thing, _slot = src))
-		to_chat(_collecting, STYLE_WARNING("Your inventory is full!"))
 		return FALSE
 
 	return TRUE
 
-/obj/abstract/inv_slot/proc/SwapWith(obj/abstract/inv_slot/_other)
+/obj/abstract/inv_slot/proc/SwapWith(mob/_user, obj/abstract/inv_slot/_other, _silent)
 
 	if(locked || _other.locked)
 		return
@@ -195,15 +263,21 @@
 	_other.holding = holding
 	holding = other
 
-	var/my_atom = GetHoldingAtom()
-	if(holding && holding.loc != my_atom)
-		holding.ForceMove(my_atom)
-	UpdateIcon()
-
 	var/other_atom = _other.GetHoldingAtom()
 	if(_other.holding && _other.holding.loc != other_atom)
+		var/last_loc = _other.holding.loc
 		_other.holding.ForceMove(other_atom)
+		if(!_silent)
+			_other.holding.AnnounceInventoryChange(_user, last_loc)
 	_other.UpdateIcon()
+
+	var/my_atom = GetHoldingAtom()
+	if(holding && holding.loc != my_atom)
+		var/last_loc = holding.loc
+		holding.ForceMove(my_atom)
+		if(!_silent)
+			holding.AnnounceInventoryChange(_user, last_loc)
+	UpdateIcon()
 
 /obj/abstract/inv_slot/proc/GetHoldingAtom()
 	return master?.owner?.owner

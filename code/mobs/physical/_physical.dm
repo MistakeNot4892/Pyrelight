@@ -67,7 +67,7 @@
 
 /mob/physical/PutInInventory(atom/movable/_collecting, _silent, obj/abstract/inv_slot/_slot)
 
-	if(!istype(_collecting) || _slot.locked)
+	if(!istype(_collecting) || _slot?.locked)
 		return FALSE
 
 	var/merged_amount = 0
@@ -93,34 +93,40 @@
 
 	if(istype(_collecting) && (DISPOSED(_collecting) || _collecting.GetAmount() <= 0))
 		if(!_silent)
-			ShowNearby(STYLE_NOTICE("\The [GetName()] picks up [original_name]."))
+			ShowNearby(
+				STYLE_NOTICE("You pick up [original_name]."),
+				STYLE_NOTICE("\The [GetName()] picks up [original_name].")
+			)
 		return TRUE
 
 	if(merged_amount > 0 && !_silent && istype(_collecting, /obj/item))
 		var/obj/item/collected = _collecting
 		to_chat(src, STYLE_NOTICE("You combine [merged_amount] [merged_amount == 1 ? collected.single_name : collected.plural_name] into existing stacks."))
 
-	if(!_slot || _slot.holding)
+	if((!_slot || _slot.holding) && !_silent)
+		to_chat(src, STYLE_WARNING("Your inventory is full!"))
 		return FALSE
 
 	. = TRUE
+	var/last_loc = _collecting.loc
 	_slot.SetHolding(_collecting)
 	_collecting.ForceMove(src)
-	if(!_silent)
-		ShowNearby(STYLE_NOTICE("\The [GetName()] picks up [original_name]."))
 	_collecting.Collected(src)
+	if(!_silent)
+		_slot.holding.AnnounceInventoryChange(src, last_loc)
 
 /mob/physical/DropFromInventory(atom/movable/_dropping, _silent)
+	
 	if(!istype(_dropping))
 		return FALSE
+
 	for(var/obj/abstract/inv_slot/inv in inventory?.master?.inv_boxes)
 		if(inv.holding == _dropping)
-			. = TRUE
 			inv.SetHolding(null)
-			_dropping.DropInto(loc)
-			break
+			. = TRUE
 	if(.)
-		if(!_silent)
-			ShowNearby(STYLE_NOTICE("\The [GetName()] drops [_dropping.GetName()]."))
+		_dropping.DropInto(loc)
 		_dropping.Dropped(src)
+		if(!_silent)
+			_dropping.AnnounceInventoryChange(src, src)
 		_dropping.TryCombineWithLoc()

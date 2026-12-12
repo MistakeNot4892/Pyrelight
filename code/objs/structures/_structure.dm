@@ -8,12 +8,22 @@
 	if(length(inventory?.showing_to))
 		icon_state = "[icon_state]_open"
 
-/obj/structure/LeftClickedOn(mob/_clicker, list/_params)
-	if(_clicker.client.dragging)
+/obj/structure/InteractedWith(mob/_clicker, list/_params)
+	if((. = ..()))
 		return
-	. = ..()
 	if(inventory)
 		_clicker.ShowInventory(inventory)
+		return TRUE
+	return FALSE
+
+/obj/structure/TryAcceptItemSlot(mob/_user, obj/abstract/inv_slot/_slot)
+	if(inventory && _slot)
+		if(inventory == _slot.master.owner || !_user.IsAdjacentTo(src))
+			return FALSE
+		var/obj/abstract/inv_slot/swap_to = inventory.GetFreeInventorySlot()
+		swap_to?.SwapWith(_user, _slot)
+		return TRUE
+	return ..()
 
 /datum/inventory/chest
 	slots = 36

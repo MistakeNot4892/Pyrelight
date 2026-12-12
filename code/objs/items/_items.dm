@@ -59,13 +59,13 @@
 	name = "cube"
 
 /obj/item/MouseDrag(over_object, src_location, over_location, src_control, over_control, params)
-	if(!IsAdjacentTo(usr))
-		return FALSE
 	. = ..()
-	usr?.client?.SetMouseDragging(src, null)
+	if(IsAdjacentTo(usr))
+		usr?.client?.SetSelectedAtom(src, null, _dragging = TRUE)
 
 /obj/item/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
-	. = ..()
+	if(!(. = ..()))
+		return
 	if(immovable || !istype(over_object, /obj/abstract/inv_slot))
 		return
 	var/obj/abstract/inv_slot/inv = over_object

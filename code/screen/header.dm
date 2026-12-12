@@ -41,8 +41,10 @@
 		drag_params = params2list(params)
 
 /obj/screen/header/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
-	. = ..()
-	if(draggable && parent && islist(drag_params) && (world.time - dragging) > MIN_DRAG_TIME)
+
+	SHOULD_CALL_PARENT(FALSE)
+
+	if(!usr?.client?.__was_dragging_item && draggable && parent && islist(drag_params) && (world.time - dragging) > MIN_DRAG_TIME)
 
 		try
 
@@ -73,6 +75,7 @@
 			; // We don't really care if this throws an error, there's a lot that could break in there and none of it is function-critical.
 
 	dragging = 0
+	return TRUE
 
 /obj/screen/header/RegenerateOverlays()
 	if(!istype(parent))

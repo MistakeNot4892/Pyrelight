@@ -33,6 +33,10 @@
 
 /datum/inventory/proc/SortInventory()
 
+	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)
+		if(slot.locked)
+			return // No sorting while the inventory is locked.
+
 	// Collect list and clear inventory.
 	var/list/all_my_stuff = list()
 	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)

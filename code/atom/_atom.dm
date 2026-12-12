@@ -52,15 +52,24 @@
 /atom/proc/TryMove(_dir, atom/_mover, _sprinting, _ignore_next_move, _override_delay)
 	return FALSE // Non-movables can't move!
 
+/atom/proc/TryAcceptItemSlot(mob/_user, obj/abstract/inv_slot/_slot)
+	if(_slot?.MoveHeldIntoWorld(_user, GET_TURF(src)))
+		_user.client?.SetSelectedAtom(null, null)
+
+// Returns true if the click was 'handled' downstream.
 /atom/proc/LeftClickedOn(mob/_clicker, list/_params)
-	
-	if(_clicker.client.dragging)
-		return
+
+	SHOULD_CALL_PARENT(TRUE)
+	if(_clicker.client?.__selected_slot)
+		if(!isnull(z)) // Indicates the atom is on a turf, so we have clicked in the game world.
+			TryAcceptItemSlot(_clicker, _clicker.client.__selected_slot)
+		return TRUE
 	
 	if(IsAdjacentTo(_clicker))
 		InteractedWith(_clicker)
 	else
 		RemoteInteractedWith(_clicker)
+	return TRUE
 
 /atom/proc/MiddleClickedOn(mob/_clicker, list/_params)
 	return FALSE
@@ -81,6 +90,7 @@
 	var/list/examined_strings = GetExaminedStrings(_user, get_dist(GET_TURF(_user), GET_TURF(src)))
 	to_chat(_user, jointext(examined_strings, "<br/>"))
 
+// Returns TRUE if interaction was 'handled' downstream.
 /atom/proc/InteractedWith(mob/_user)
 	return FALSE
 
@@ -90,9 +100,14 @@
 /atom/proc/ShowMessage(_msg, _msg_type = MESSAGE_VISIBLE)
 	to_chat(src, _msg)
 
-/atom/proc/ShowNearby(_msg, _msg_type = MESSAGE_VISIBLE)
-	for(var/mob/viewer in viewers(world.view, GET_TURF(src)))
-		viewer.ShowMessage(_msg, _msg_type)
+/atom/proc/ShowNearby(_msg_1p, _msg_3p, _msg_type = MESSAGE_VISIBLE)
+	_msg_1p ||= _msg_3p
+	ShowMessage(_msg_1p, _msg_type)
+	if(_msg_3p)
+		for(var/mob/viewer in viewers(world.view, GET_TURF(src)))
+			if(viewer == src)
+				continue
+			viewer.ShowMessage(_msg_3p, _msg_type)
 
 /atom/proc/GetVisibleName()
 	return name
@@ -136,3 +151,9 @@
 		if(INSTANCE_IS_ABSTRACT(thing))
 			continue
 		LAZYADD(., thing)
+
+/atom/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
+	SHOULD_CALL_PARENT(TRUE)
+	..()
+	. = !isnull(over_object) && usr?.client?.__was_dragging_item
+	usr?.client?.SetSelectedAtom(null, null)
