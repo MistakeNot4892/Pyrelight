@@ -157,3 +157,6 @@
 	..()
 	. = !isnull(over_object) && usr?.client?.__was_dragging_item
 	usr?.client?.SetSelectedAtom(null, null)
+
+/atom/proc/IsStackable()
+	return FALSE

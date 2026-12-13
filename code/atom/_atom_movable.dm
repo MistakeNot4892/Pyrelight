@@ -149,9 +149,6 @@
 /atom/movable/proc/CanBeCollected(mob/_collecting)
 	return !INSTANCE_IS_ABSTRACT(src)
 
-/atom/movable/proc/IsStackable()
-	return FALSE
-
 /atom/movable/proc/CanStackWith(atom/movable/_other)
 	return FALSE
 

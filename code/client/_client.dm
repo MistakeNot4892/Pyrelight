@@ -8,6 +8,7 @@
 	VAR_PRIVATE/view_y = 0
 
 	VAR_PRIVATE/__was_dragging_item = FALSE
+	VAR_PRIVATE/list/__selected_slots
 	VAR_PRIVATE/atom/__selected_atom
 	VAR_PRIVATE/obj/abstract/inv_slot/__selected_slot
 
@@ -76,6 +77,7 @@
 		return FALSE
 
 	__was_dragging_item = !isnull(_selected) && _dragging
+	__selected_slots = null
 
 	if(__selected_slot != _slot)
 		__selected_slot?.Unlock(mob)

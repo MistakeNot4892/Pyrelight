@@ -1,24 +1,24 @@
 /*
-	Left-click:
-		In the world, pick up an adjacent item.
-		In an inventory slot, without an item selected, select the item.
-		In an inventory slot, with an item selected, on an empty inventory slot, trahsfer the item to that inventory slot.
-		In an inventory slot, with an item selected, on an occupied inventory slot: swap or combine with the other item.
-		Shift: Quick swap an item into another open inventory.
+    Left-click:
+        In the world, pick up an adjacent item.
+        Without an item selected, on an occupied inventory slot: select the item.
+        With an item selected, on an empty inventory slot: transfer the item to that inventory slot.
+        With an item selected, on an occupied inventory slot: swap or combine with the other item.
+        Holding shift: Quick swap an item into another open inventory.
 
-	Right-click: 
-		For non-stackable items, acts like left-click with the exception of quick swap.
-		For stackable items, splits the stack in half and selects the new stack.
-		Ctrl: Specify an amount instead of splitting by half.
-		Shift: Do not select the new stack after splitting.
+    Right-click: 
+        For non-stackable items, acts like left-click with the exception of quick swap.
+        For stackable items in inventory, splits the stack in half and selects the new stack.
+        Holding ctrl: Specify an amount instead of splitting by half.
+        Holding shift: Do not select the new stack after splitting.
 
-	Middle-click:
-		Drops the item from the inventory.
+    Middle-click:
+        On an occupied inventory slot: drops the item from the inventory.
 
-	Click-drag:
-		Onto an empty inventory slot: pick up or transfer the item.
-		Onto an occupied inventory slot, from an inventory slot: swap or combine with the other item.
-		Into the world from an inventory slot: drop or throw the item.
+    Click-drag:
+        Onto an empty inventory slot, from an occupied inventory slot: pick up or transfer the item.
+        Onto an occupied inventory slot, from an occupied inventory slot: swap or combine with the other item.
+        Into the world from an occupied inventory slot: drop or throw the item.
 */
 
 /obj/abstract/inv_slot
@@ -142,11 +142,28 @@
 	SetOverlay(1, fade)
 
 /obj/abstract/inv_slot/MouseDrag(over_object, src_location, over_location, src_control, over_control, params)
-	if(locked)
+	if(!usr.client)
 		return FALSE
+
 	. = ..()
-	if(holding)
-		usr?.client?.SetSelectedAtom(holding, src, _dragging = TRUE)
+
+	if(!holding && usr.client.__selected_atom?.IsStackable() && istype(over_object, /obj/abstract/inv_slot))
+		if(!locked)
+			LAZYDISTINCTADD(usr.client.__selected_slots, src)
+			Lock(usr)
+		var/obj/abstract/inv_slot/slot = over_object
+		if(slot == src || slot.holding || slot.master != master)
+			return
+		if(slot in usr.client.__selected_slots)
+			LAZYREMOVE(usr.client.__selected_slots, slot)
+			slot.Unlock(usr)
+		else if(istype(slot, /obj/abstract/inv_slot) && !slot.locked)
+			LAZYADD(usr.client.__selected_slots, slot)
+			slot.Lock(usr)
+		return
+
+	if(!locked && holding)
+		usr.client.SetSelectedAtom(holding, src, _dragging = TRUE)
 
 /obj/abstract/inv_slot/proc/TryAcceptObject(mob/_user, atom/movable/_thing, obj/abstract/inv_slot/_slot)
 
@@ -178,11 +195,24 @@
 
 /obj/abstract/inv_slot/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
 	
+	if(length(usr.client?.__selected_slots))
+		for(var/obj/abstract/inv_slot/slot in usr.client.__selected_slots)
+			slot.Unlock(usr)
+		usr.client.SetSelectedAtom(null, null)
+		return
+
+	if(!holding)
+		return
+
 	if(!(. = ..()))
 		return
 	
 	. = TRUE
-	if(!holding || locked)
+
+	if(!holding)
+		return
+
+	if(locked)
 		return
 
 	if(istype(over_object, /obj/abstract/inv_slot))
