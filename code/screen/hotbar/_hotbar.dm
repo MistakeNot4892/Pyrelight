@@ -17,7 +17,7 @@
 	var/offset = (HOTBAR_BOX_SIZE / 2) -((HOTBAR_BOXES * HOTBAR_BOX_SIZE) / 2)
 	for(var/i = 1 to HOTBAR_BOXES)
 		var/index = i % 10
-		var/obj/screen/hotbar_cell/bar_box = new(null, null, _owner, src, "<center>[index]</center>", HOTBAR_BOX_SIZE, HOTBAR_BOX_SIZE, index)
+		var/obj/screen/button/hotbar_cell/bar_box = new(null, null, _owner, src, "<center>[index]</center>", HOTBAR_BOX_SIZE, HOTBAR_BOX_SIZE, index)
 		bar_box.pixel_x = offset
 		offset += HOTBAR_BOX_SIZE
 		hotbar_boxes += bar_box

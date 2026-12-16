@@ -56,7 +56,7 @@
 	if(inventory)
 		for(var/mob/viewer in inventory.showing_to)
 			if(!inventory.IsAccessible(viewer))
-				viewer.HideInventory(inventory)
+				viewer.HideInterface(inventory)
 
 	return TRUE
 
@@ -146,30 +146,8 @@
 	throwing = FALSE
 	TryCombineWithLoc()
 
-/atom/movable/proc/CanBeCollected(mob/_collecting)
+/atom/movable/CanBeCollected(mob/_collecting)
 	return !INSTANCE_IS_ABSTRACT(src)
-
-/atom/movable/proc/CanStackWith(atom/movable/_other)
-	return FALSE
-
-/atom/movable/proc/TryCombine(obj/item/_other)
-	if(!_other.IsStackable() || !IsStackable(_other))
-		return FALSE
-	if(!_other.CanStackWith(src) || !CanStackWith(_other))
-		return FALSE
-	return CombineWith(_other)
-
-/atom/movable/proc/CombineWith(obj/item/_other)
-	return FALSE
-
-/atom/movable/proc/Split(atom/_holder, _amt)
-	return FALSE
-
-/atom/movable/proc/TrySplit(mob/_splitter)
-	return FALSE
-
-/atom/movable/proc/GetAmount()
-	return 1
 
 /atom/movable/Move(NewLoc, Dir, step_x, step_y)
 	if(!(. = ..()))
@@ -178,7 +156,7 @@
 	if(inventory)
 		for(var/mob/viewer in inventory.showing_to)
 			if(!inventory.IsAccessible(viewer))
-				viewer.HideInventory(inventory)
+				viewer.HideInterface(inventory)
 
 /atom/movable/proc/StepDir(_dir)
 	step(src, _dir)

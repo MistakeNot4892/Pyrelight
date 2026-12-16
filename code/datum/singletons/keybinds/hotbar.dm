@@ -6,7 +6,7 @@
 	if(!istype(_invoker, /mob/physical))
 		return
 	var/mob/physical/hotbar_owner = _invoker
-	for(var/obj/screen/hotbar_cell/hotbar in hotbar_owner.hotbar?.hotbar_boxes)
+	for(var/obj/screen/button/hotbar_cell/hotbar in hotbar_owner.hotbar?.hotbar_boxes)
 		if(hotbar.index == hotbar_index)
 			hotbar.LeftClickedOn(_invoker)
 			return

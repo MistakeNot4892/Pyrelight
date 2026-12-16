@@ -2,11 +2,14 @@
 	var/stack_type
 	var/single_name
 	var/plural_name
-	var/max_amount = 10
-	VAR_PRIVATE/amount = 1
+	VAR_PRIVATE/__max_amount = 10
+	VAR_PRIVATE/__amount = 1
 
 /obj/item/GetAmount()
-	return amount
+	return __amount
+
+/obj/item/GetMaxAmount()
+	return __max_amount
 
 /obj/item/IsStackable()
 	return !isnull(stack_type)
@@ -27,31 +30,38 @@
 /obj/item/CombineWith(obj/item/_other)
 	if(!IsStackable() || !_other.IsStackable())
 		return
-	if(_other.GetAmount() >= max_amount)
+	if(_other.GetAmount() >= _other.GetMaxAmount())
 		return FALSE
-	var/taken = _other.AddAmount(amount)
+	var/taken = _other.AddAmount(__amount)
 	RemoveAmount(taken)
 	return TRUE
 
-/obj/item/proc/RemoveAmount(_amt)
-	if(amount < _amt)
+/obj/item/RemoveAmount(_amt)
+	if(__amount < _amt)
 		return FALSE
-	amount = max(0, amount - _amt)
-	if(amount <= 0)
+	__amount = max(0, __amount - _amt)
+	if(__amount <= 0)
 		DISPOSE(src)
 	else
 		UpdateIcon()
 	return TRUE
 
-/obj/item/proc/AddAmount(_amt)
-	var/max_taken = max_amount - amount
+/obj/item/AddAmount(_amt)
+	var/max_taken = __max_amount - __amount
 	if(max_taken <= 0)
 		return 0
 	if(_amt > max_taken)
 		_amt = max_taken
-	amount += _amt
+	__amount += _amt
 	UpdateIcon()
 	return _amt
+
+/obj/item/TransferTo(mob/_splitter, atom/_other, _amt)
+	if(!IsStackable() || !_other.IsStackable() || _other.GetAmount() + _amt >= _other.GetMaxAmount() || GetAmount() <= _amt)
+		return FALSE
+	_other.AddAmount(_amt)
+	RemoveAmount(_amt)
+	return TRUE
 
 /obj/item/TrySplit(mob/_splitter, _force_amt)
 	if(!IsStackable() || GetAmount() <= 1)
@@ -62,7 +72,7 @@
 	if(!isnull(_force_amt))
 		amt = _force_amt
 	else if(GetAmount() > 2)
-		amt = input(_splitter, "How much would you like to remove from [GetName()]? Enter a number between 1 and [GetAmount()-1]", "Split Stack", round(amount/2)) as num
+		amt = input(_splitter, "How much would you like to remove from [GetName()]? Enter a number between 1 and [GetAmount()-1]", "Split Stack", round(__amount/2)) as num
 		if(GetAmount() != start_amt ||  DISPOSED(src) || DISPOSED(_splitter) || loc != start_loc)
 			return
 
@@ -84,7 +94,7 @@
 	if(!IsStackable())
 		return
 	if(isnull(_amt))
-		_amt = round(amount/2)
+		_amt = round(__amount/2)
 	if(_amt <= 0)
 		return
 	if(RemoveAmount(_amt))

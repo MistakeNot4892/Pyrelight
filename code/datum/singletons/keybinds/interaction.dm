@@ -8,10 +8,10 @@
 	if(!istype(_invoker, /mob/physical))
 		return
 	var/mob/physical/creature = _invoker
-	if(creature.inventory in creature.showing_inventories)
-		creature.HideInventory(creature.inventory)
+	if(creature.inventory in creature.showing_interfaces)
+		creature.HideInterface(creature.inventory)
 	else
-		creature.ShowInventory(creature.inventory)
+		creature.ShowInterface(creature.inventory)
 
 /sing/keybind/interact
 	name = "Interact"

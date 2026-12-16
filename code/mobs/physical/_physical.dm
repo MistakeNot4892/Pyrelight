@@ -75,11 +75,11 @@
 	if(isnull(_slot))
 		// See if we can merge our stack into an existing stack.
 		if(_collecting.IsStackable())
-			for(var/obj/abstract/inv_slot/inv in inventory?.master?.inv_boxes)
-				if(!inv.holding?.IsStackable() || inv.locked)
+			for(var/obj/abstract/inv_slot/inv_slot in inventory?.master?.inv_boxes)
+				if(!inv_slot.holding?.IsStackable() || inv_slot.locked)
 					continue
 				var/last_amount = _collecting.GetAmount()
-				if(_collecting.TryCombine(inv.holding))
+				if(_collecting.TryCombine(inv_slot.holding))
 					merged_amount += (last_amount - _collecting.GetAmount())
 					// We have managed to get all our crap into the slot, hurrah
 					if(DISPOSED(_collecting) || _collecting.GetAmount() <= 0)
@@ -120,9 +120,9 @@
 	if(!istype(_dropping))
 		return FALSE
 
-	for(var/obj/abstract/inv_slot/inv in inventory?.master?.inv_boxes)
-		if(inv.holding == _dropping)
-			inv.SetHolding(null)
+	for(var/obj/abstract/inv_slot/inv_slot in inventory?.master?.inv_boxes)
+		if(inv_slot.holding == _dropping)
+			inv_slot.SetHolding(null)
 			. = TRUE
 	if(.)
 		_dropping.DropInto(loc)

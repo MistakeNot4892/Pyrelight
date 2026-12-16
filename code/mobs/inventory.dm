@@ -1,30 +1,30 @@
-// Inventories are a bit fiddly, refer to code/screen/inventory/_inventory.dm
-/datum/inventory/mob
+// Inventories are a bit fiddly, refer to code/datums/interface/inventory.dm
+/datum/interface/inventory/mob
 
 /mob
-	inventory = /datum/inventory/mob
-	var/alist/showing_inventories
+	inventory = /datum/interface/inventory/mob
+	var/alist/showing_interfaces
 	var/list/inventory_screen_elems
 
 /mob/Move(NewLoc, Dir, step_x, step_y)
 	if(!(. = ..()))
 		return
-	for(var/datum/inventory/inv in showing_inventories)
-		if(!inv.IsAccessible(src))
-			HideInventory(inv)
+	for(var/datum/interface/interface in showing_interfaces)
+		if(!interface.IsAccessible(src))
+			HideInterface(interface)
 
 /mob/ForceMove(atom/_loc)
 	if(!(. = ..()))
 		return
-	for(var/datum/inventory/inv in showing_inventories)
-		if(!inv.IsAccessible(src))
-			HideInventory(inv)
+	for(var/datum/interface/interface in showing_interfaces)
+		if(!interface.IsAccessible(src))
+			HideInterface(interface)
 
-/mob/proc/ShowInventory(datum/inventory/_inv)
-	var/obj/screen/inventory/inv_elem = LAZYACCESS(showing_inventories, _inv)
+/mob/proc/ShowInterface(datum/interface/_int)
+	var/obj/screen/interface/inv_elem = LAZYACCESS(showing_interfaces, _int)
 	if(inv_elem)
 		return FALSE
-	if(!_inv.IsAccessible(src))
+	if(!_int.IsAccessible(src))
 		return FALSE
 	// Take from pool or create a new one.
 	if(length(inventory_screen_elems))
@@ -32,20 +32,20 @@
 		LAZYREMOVE(inventory_screen_elems, inv_elem)
 	else
 		inv_elem = new(null, null, src)
-	inv_elem.header.UpdateMaptext(capitalise(_inv.owner.GetName(src)))
-	_inv.AddShowing(src)
-	LAZYINITALIST(showing_inventories)
-	showing_inventories[_inv] = inv_elem
-	inv_elem.ShowInventory(_inv)
+	inv_elem.header.UpdateMaptext(capitalise(_int.owner.GetName(src)))
+	_int.AddShowing(src)
+	LAZYINITALIST(showing_interfaces)
+	showing_interfaces[_int] = inv_elem
+	inv_elem.SetInterface(_int)
 	LAZYDISTINCTADD(screen_elements, inv_elem)
 	RefreshScreenElements()
 
-/mob/proc/HideInventory(datum/inventory/_inv)
-	var/obj/screen/inventory/inv_elem = LAZYACCESS(showing_inventories, _inv)
+/mob/proc/HideInterface(datum/interface/_int)
+	var/obj/screen/interface/inv_elem = LAZYACCESS(showing_interfaces, _int)
 	if(!inv_elem)
 		return FALSE
-	_inv.RemoveShowing(src)
-	LAZYREMOVE(showing_inventories, _inv)
+	_int.RemoveShowing(src)
+	LAZYREMOVE(showing_interfaces, _int)
 	LAZYREMOVE(screen_elements, inv_elem)
 	inv_elem.ReturnToPool()
 	RefreshScreenElements()

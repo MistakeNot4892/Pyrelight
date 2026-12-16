@@ -25,6 +25,6 @@
 	. = ..()
 	icon_state = icon_down
 
-/obj/screen/button/MouseUp(location, control, params)
+/obj/screen/button/ClientMouseUp(location, control, params)
 	. = ..()
 	icon_state = icon_idle

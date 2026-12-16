@@ -12,7 +12,7 @@
 	if((. = ..()))
 		return
 	if(inventory)
-		_clicker.ShowInventory(inventory)
+		_clicker.ShowInterface(inventory)
 		return TRUE
 	return FALSE
 
@@ -25,10 +25,10 @@
 		return TRUE
 	return ..()
 
-/datum/inventory/chest
+/datum/interface/inventory/chest
 	slots = 36
 
 /obj/structure/chest
 	name = "plain chest"
-	inventory = /datum/inventory/chest
+	inventory = /datum/interface/inventory/chest
 	icon = 'icons/structures/chest.dmi'

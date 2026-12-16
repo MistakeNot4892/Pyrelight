@@ -1,5 +1,5 @@
 /atom
-	var/datum/inventory/inventory
+	var/datum/interface/inventory/inventory
 	var/initialised = FALSE
 	var/sing/pronouns/pronouns = /sing/pronouns/neuter
 	var/simulated = TRUE
@@ -159,4 +159,41 @@
 	usr?.client?.SetSelectedAtom(null, null)
 
 /atom/proc/IsStackable()
+	return FALSE
+
+/atom/proc/GetAmount()
+	return 1
+
+/atom/proc/GetMaxAmount()
+	return 1
+
+/atom/proc/Split(atom/_holder, _amt)
+	return FALSE
+
+/atom/proc/CanBeCollected(mob/_collecting)
+	return FALSE
+
+/atom/proc/CanStackWith(atom/movable/_other)
+	return FALSE
+
+/atom/proc/TryCombine(obj/item/_other)
+	if(!_other.IsStackable() || !IsStackable(_other))
+		return FALSE
+	if(!_other.CanStackWith(src) || !CanStackWith(_other))
+		return FALSE
+	return CombineWith(_other)
+
+/atom/proc/CombineWith(obj/item/_other)
+	return FALSE
+
+/atom/proc/TrySplit(mob/_splitter)
+	return FALSE
+
+/atom/proc/TransferTo(mob/_splitter, atom/_other)
+	return FALSE
+
+/atom/proc/RemoveAmount(_amt)
+	return FALSE
+
+/atom/proc/AddAmount(_amt)
 	return FALSE

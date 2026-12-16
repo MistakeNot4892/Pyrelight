@@ -28,8 +28,7 @@
 
 /client/Del()
 	. = ..()
-	__selected_atom = null
-	__selected_slot = null
+	SetSelectedAtom(null, null)
 	global.clients -= src
 	
 /client/proc/GetPlayerDataLocation()
@@ -71,13 +70,19 @@
 	. = ..()
 	if(__was_dragging_item)
 		ADD_TIMER(CALLBACK(src, TYPE_PROC_REF(/client, SetSelectedAtom), null, null), 0)
+	for(var/obj/screen/elem in (mob.screen_elements | mob.hidden_screen_elements))
+		elem.ClientMouseUp(location, control, params)
 
 /client/proc/SetSelectedAtom(atom/_selected, obj/abstract/inv_slot/_slot, _dragging)
 	if(__selected_atom == _selected && __selected_slot == _slot)
 		return FALSE
 
 	__was_dragging_item = !isnull(_selected) && _dragging
-	__selected_slots = null
+
+	if(__selected_slots)
+		for(var/obj/abstract/inv_slot/slot in __selected_slots)
+			slot.Unlock(mob)
+		__selected_slots = null
 
 	if(__selected_slot != _slot)
 		__selected_slot?.Unlock(mob)

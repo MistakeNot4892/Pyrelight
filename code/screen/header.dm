@@ -91,19 +91,20 @@
 	current_underlays = alist(1 = segments)
 
 
-/obj/screen/header/inventory
+/obj/screen/header/interface
 	var/obj/screen/button/sort/sort_button
-	closable_type = /obj/screen/button/close/inventory
+	closable_type = /obj/screen/button/close/interface
 
-/obj/screen/header/inventory/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE)
+/obj/screen/header/interface/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0, _draggable = TRUE, _closable = TRUE, _sortable = TRUE)
 	. = ..()
-	sort_button = new(null, null, owner, parent)
+	if(_sortable)
+		sort_button = new(null, null, owner, parent)
 	vis_contents.Add(sort_button)
 
-/obj/screen/header/inventory/Dispose()
+/obj/screen/header/interface/Dispose()
 	DISPOSE_NULL(sort_button)
 	return ..()
 
-/obj/screen/header/inventory/UpdateScreenBounds(_width, _height)
+/obj/screen/header/interface/UpdateScreenBounds(_width, _height)
 	. = ..()
 	sort_button?.UpdateScreenBounds(_width, _height)

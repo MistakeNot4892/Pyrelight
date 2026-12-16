@@ -57,8 +57,16 @@
 	return FALSE
 
 /obj/abstract/inv_slot/RightClickedOn(mob/_clicker, list/_params)
+
+	to_world("augh 1")
+	if(length(_clicker?.client?.__selected_slots))
+		to_world("augh 2")
+		_clicker.client.SetSelectedAtom(null, null)
+		return
+
 	if(_clicker.client?.__selected_atom)
 		return ..()
+
 	if(holding && holding.IsStackable() && holding.GetAmount() > 1)
 
 		var/obj/abstract/inv_slot/new_stack
@@ -91,11 +99,10 @@
 
 	var/my_atom = GetHoldingAtom()
 	if(quick_swap)
-		for(var/inv_datum in _clicker.showing_inventories)
-			var/datum/inventory/inv = inv_datum
-			if(inv.owner == my_atom)
+		for(var/datum/interface/inventory/interface in _clicker.showing_interfaces)
+			if(interface.owner == my_atom)
 				continue
-			var/obj/abstract/inv_slot/swap_to = inv.GetFreeInventorySlot()
+			var/obj/abstract/inv_slot/swap_to = interface.GetFreeInventorySlot()
 			if(!swap_to)
 				continue
 			swap_to.SwapWith(_clicker, src)
@@ -154,10 +161,7 @@
 		var/obj/abstract/inv_slot/slot = over_object
 		if(slot == src || slot.holding || slot.master != master)
 			return
-		if(slot in usr.client.__selected_slots)
-			LAZYREMOVE(usr.client.__selected_slots, slot)
-			slot.Unlock(usr)
-		else if(istype(slot, /obj/abstract/inv_slot) && !slot.locked)
+		if(istype(slot, /obj/abstract/inv_slot) && !slot.locked)
 			LAZYADD(usr.client.__selected_slots, slot)
 			slot.Lock(usr)
 		return
@@ -193,11 +197,58 @@
 		_slot.SwapWith(_user, src)
 	return TRUE
 
+/atom/proc/DistributeBetweenSlots(mob/_user, list/_splitting_to, obj/abstract/inv_slot/_slot)
+
+	if(!IsStackable() || GetAmount() <= 1 || DISPOSED(src))
+		return FALSE
+
+	var/list/empty_valid_slots = list()
+	for(var/obj/abstract/inv_slot/slot in _splitting_to)
+		if(!slot.holding)
+			slot.Unlock(_user)
+			LAZYDISTINCTADD(empty_valid_slots, slot)
+
+	if(!length(_splitting_to))
+		return FALSE
+
+	var/amount_to_split = GetAmount()
+	var/amount_of_slots = length(empty_valid_slots)
+	var/amount_per_slot = floor(amount_to_split / amount_of_slots)
+	var/amount_bonus    = amount_to_split % amount_of_slots
+
+	var/obj/abstract/inv_slot/first_slot = empty_valid_slots[1]
+	first_slot.SetHolding(src)
+	_slot.Unlock(_user)
+	_slot.SetHolding(null)
+
+	if(length(empty_valid_slots) <= 1)
+		return TRUE
+
+	if(amount_per_slot > 0)
+		for(var/obj/abstract/inv_slot/slot in empty_valid_slots)
+			if(slot == first_slot)
+				continue
+			var/atom/movable/new_stack = Split(loc, amount_per_slot)
+			slot.SetHolding(new_stack)
+
+	if(amount_bonus)
+		for(var/obj/abstract/inv_slot/slot in empty_valid_slots)
+			if(slot.holding)
+				if(slot.holding != src && TransferTo(_user, slot.holding, 1))
+					amount_bonus--
+			else
+				var/atom/movable/new_stack = Split(loc, 1)
+				slot.SetHolding(new_stack)
+				amount_bonus--
+			if(amount_bonus <= 0 || GetAmount() <= 1)
+				break
+	return TRUE
+
 /obj/abstract/inv_slot/MouseDrop(over_object, src_location, over_location, src_control, over_control, params)
 	
 	if(length(usr.client?.__selected_slots))
-		for(var/obj/abstract/inv_slot/slot in usr.client.__selected_slots)
-			slot.Unlock(usr)
+		if(usr.client.__selected_slot && usr.client.__selected_atom)
+			usr.client.__selected_atom.DistributeBetweenSlots(usr, usr.client.__selected_slots, usr.client.__selected_slot)
 		usr.client.SetSelectedAtom(null, null)
 		return
 
@@ -216,8 +267,8 @@
 		return
 
 	if(istype(over_object, /obj/abstract/inv_slot))
-		var/obj/abstract/inv_slot/inv = over_object
-		inv.TryAcceptObject(usr, holding, src)
+		var/obj/abstract/inv_slot/inv_slot = over_object
+		inv_slot.TryAcceptObject(usr, holding, src)
 		return
 
 	if(istype(over_object, /obj/screen) || istype(over_object, /obj/abstract))

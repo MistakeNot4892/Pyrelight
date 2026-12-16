@@ -1,37 +1,39 @@
 // Inventory pattern:
-//   - Atoms have var/datum/inventory/inventory, if set to a path will initialize in New()
+//   - Atoms have var/datum/interface/inventory/inventory, if set to a path will initialize in New()
 //   - Inventory datum has a master inventory object which creates (and adds to vis contents) a set of inventory slots.
 //   - When a mob views an inventory, a screen element is pulled from a pool on that mob, or created, holding only a header bar (for dragging/closing).
-//   - The screen element is then pointed at the /datum/inventory, which adds the contents of the inv master to the screen elements vis_contents for interaction.
+//   - The screen element is then pointed at the /datum/interface/inventory, which adds the contents of the inv master to the screen elements vis_contents for interaction.
 //   - When a mob ceases to view an inventory, the screen element is clearned and returned to the pool.
 
-/datum/inventory
+/datum/interface/inventory
+	sortable = TRUE
 	var/slots = 18
-	var/atom/owner
 	var/obj/abstract/inventory_master/master
-	var/list/showing_to
 
-/datum/inventory/New(atom/_owner)
-	owner = _owner
+/datum/interface/inventory/New(atom/_owner)
 	master = new(null, null, src, slots)
 	..()
 
-/datum/inventory/Dispose()
-	if(owner)
-		if(owner.inventory == src)
-			owner.inventory = null
-		owner = null
-	for(var/mob/physical/viewer in showing_to)
-		viewer.HideInventory(src)
+/datum/interface/inventory/Dispose()
+	DISPOSE(master)
 	return ..()
-	
-/datum/inventory/proc/GetFreeInventorySlot()
+
+/datum/interface/inventory/GetInterfaceWidth()
+	return min(master.INV_COLUMNS, length(master.inv_boxes)) * master.INV_CELL_SIZE
+
+/datum/interface/inventory/GetInterfaceHeight()
+	return ceil(length(master.inv_boxes) / master.INV_COLUMNS) * master.INV_CELL_SIZE
+
+/datum/interface/inventory/GetVisibleElements()
+	return master
+
+/datum/interface/inventory/proc/GetFreeInventorySlot()
 	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)
 		if(!slot.holding)
 			return slot
 	return null
 
-/datum/inventory/proc/SortInventory()
+/datum/interface/inventory/SortInterface()
 
 	for(var/obj/abstract/inv_slot/slot in master.inv_boxes)
 		if(slot.locked)
@@ -65,22 +67,3 @@
 		all_my_stuff -= thing
 		slot.holding = thing
 		slot.UpdateIcon()
-
-/datum/inventory/proc/IsAccessible(mob/_viewer)
-	return owner == _viewer || _viewer.IsAdjacentTo(owner)
-
-/datum/inventory/proc/AddShowing(mob/_viewing)
-	if(_viewing in showing_to)
-		return FALSE
-	LAZYADD(showing_to, _viewing)
-	if(length(showing_to) == 1) // First time opening.
-		owner.UpdateIcon()
-	return TRUE
-
-/datum/inventory/proc/RemoveShowing(mob/_viewing)
-	if(!length(showing_to) || !(_viewing in showing_to))
-		return FALSE
-	LAZYREMOVE(showing_to, _viewing)
-	if(!length(showing_to))
-		owner.UpdateIcon()
-	return TRUE

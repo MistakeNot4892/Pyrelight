@@ -14,9 +14,9 @@
 
 	var/update_icon = FALSE
 	if(!isnull(_amt) && IsStackable())
-		amount = _amt
+		__amount = _amt
 		update_icon = TRUE
-	else if(amount > 1)
+	else if(__amount > 1)
 		update_icon = TRUE
 
 	if(!isturf(loc))
@@ -38,12 +38,13 @@
 	if(!IsStackable())
 		return
 
+	var/amt = GetAmount()
 	if(icon_state == "inventory")
-		maptext = STYLE_SMALLFONTS_OUTLINE(amount, 7, COLOR_WHITE, COLOR_BLACK)
+		maptext = STYLE_SMALLFONTS_OUTLINE(amt, 7, COLOR_WHITE, COLOR_BLACK)
 	else
 		maptext = null
-	if(amount > 1)
-		if(amount < max_amount / 2)
+	if(amt > 1)
+		if(amt < GetMaxAmount() / 2)
 			icon_state = "[icon_state]_x2"
 		else
 			icon_state = "[icon_state]_x3"
@@ -68,19 +69,19 @@
 		return
 	if(immovable || !istype(over_object, /obj/abstract/inv_slot))
 		return
-	var/obj/abstract/inv_slot/inv = over_object
-	if(!inv.GetHoldingAtom()?.IsAdjacentTo(src))
+	var/obj/abstract/inv_slot/inv_slot = over_object
+	if(!inv_slot.GetHoldingAtom()?.IsAdjacentTo(src))
 		return
 	var/thing_loc = loc
 	var/thing_appearance = appearance
-	if(inv.TryAcceptObject(usr, src, null))
+	if(inv_slot.TryAcceptObject(usr, src, null))
 		usr?.AnimatePickup(thing_loc, thing_appearance)
 
 /obj/item/GetName(mob/_viewing, _skip_article = FALSE)
 	if(!IsStackable())
 		return ..()
-	if(amount == 1)
+	if(__amount == 1)
 		if(_skip_article)
 			return "[single_name]"
 		return "\a [single_name]"
-	return "\proper [amount] [plural_name]"
+	return "\proper [__amount] [plural_name]"
