@@ -6,10 +6,7 @@
 	if(!istype(_invoker, /mob/physical))
 		return
 	var/mob/physical/hotbar_owner = _invoker
-	for(var/obj/screen/button/hotbar_cell/hotbar in hotbar_owner.hotbar?.hotbar_boxes)
-		if(hotbar.index == hotbar_index)
-			hotbar.LeftClickedOn(_invoker)
-			return
+	hotbar_owner.hotbar?.InvokeHotbarCell(hotbar_index, _invoker)
 
 /sing/keybind/hotbar/one
 	name = "Hotbar 1"

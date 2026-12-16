@@ -2,7 +2,8 @@
 /mob/physical
 	color = "#966d4c"
 	var/verbose_desc
-	var/obj/screen/hotbar/hotbar
+	var/obj/screen/bar/abilities/hotbar
+	var/obj/screen/bar/menu/menu
 
 /mob/physical/GetExaminedStrings(mob/_viewer, _distance)
 	. = ..()
@@ -13,7 +14,12 @@
 
 /mob/physical/Initialise(atom/_loc, _mat)
 	hotbar = new(null, null, src)
-	LAZYDISTINCTADD(screen_elements, hotbar)
+	hotbar.SetHotbarAbility(/sing/ability/debug1, 2)
+	hotbar.SetHotbarAbility(/sing/ability/debug2, 5)
+	hotbar.SetHotbarAbility(/sing/ability/debug3, 8)
+	LAZYADD(screen_elements, hotbar)
+	menu = new(null, null, src)
+	LAZYADD(screen_elements, menu)
 	. = ..()
 
 /mob/physical/Dispose()

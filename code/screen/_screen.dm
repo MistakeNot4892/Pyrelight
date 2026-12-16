@@ -36,12 +36,15 @@
 	var/obj/screen/parent
 	var/list/children
 
-	var/const/SIGNAL_CLOSE   = 1
-	var/const/SIGNAL_SORT    = 2
-	var/const/SIGNAL_LEFT    = 3
-	var/const/SIGNAL_RIGHT   = 4
-	var/const/SIGNAL_CONFIRM = 5
-	var/const/SIGNAL_HOTBAR  = 6
+	var/const/SIGNAL_CLOSE            = 1
+	var/const/SIGNAL_SORT             = 2
+	var/const/SIGNAL_LEFT             = 3
+	var/const/SIGNAL_RIGHT            = 4
+	var/const/SIGNAL_CONFIRM          = 5
+	var/const/SIGNAL_HOTBAR           = 6
+	var/const/SIGNAL_TOGGLE_INTERFACE = 7
+
+	var/const/INTERFACE_INVENTORY = 1
 
 /obj/screen/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
 	. = ..(_loc, _mat)
@@ -65,7 +68,7 @@
 		parent.LeftClickedOn(_clicker, _params)
 
 /obj/screen/proc/UpdateMaptext(_label)
-	maptext = STYLE_SMALLFONTS_OUTLINE(_label, 7, COLOR_WHITE, COLOR_BLACK)
+	maptext = isnull(_label) ? null : STYLE_SMALLFONTS_OUTLINE(_label, 7, COLOR_WHITE, COLOR_BLACK)
 
 /obj/screen/proc/UpdateScreenBounds(_width, _height)
 	screen_width  = ceil(_width/CELL_SIZE)
@@ -85,10 +88,22 @@
 	__signal_value = _value
 
 /obj/screen/proc/ReceiveSignal(obj/screen/_origin, _key, _value)
-	if(_key == SIGNAL_CLOSE)
-		if(_value == /obj/screen/button/close::ON_CLOSE_GENERAL)
-			owner?.HideScreenElement(src)
-		return
+	switch(_key)
+		if(SIGNAL_CLOSE)
+			if(_value == /obj/screen/button/close::ON_CLOSE_GENERAL)
+				owner?.HideScreenElement(src)
+			return
+		if(SIGNAL_TOGGLE_INTERFACE)
+			var/interface
+			switch(_value)
+				if(INTERFACE_INVENTORY)
+					interface = owner?.inventory
+			if(interface && owner)
+				if(interface in owner.showing_interfaces)
+					owner.HideInterface(interface)
+				else
+					owner.ShowInterface(interface)
+			return
 	parent?.ReceiveSignal(_origin, _key, _value)
 
 /obj/screen/proc/SendSignal()

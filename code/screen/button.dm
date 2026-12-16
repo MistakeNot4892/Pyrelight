@@ -1,5 +1,9 @@
 /obj/screen/button
 	icon = 'icons/screen/buttons.dmi'
+	maptext_y = -4
+	maptext_x = 0
+	maptext_width  = 32
+	maptext_height = 16
 	var/icon_idle
 	var/icon_over
 	var/icon_down

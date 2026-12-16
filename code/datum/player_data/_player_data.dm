@@ -7,6 +7,8 @@
 	var/bodytype = /sing/bodytype/androgyne::uid
 	var/fps = 60 // Note that isometric requires 40 until jitter is fixed in BYOND
 	var/alist/sprite_accessories
+	var/alist/hotbar_order
+	VAR_PRIVATE/tmp/__updating_hotbar_order = FALSE
 
 /datum/player_data/New(client/_owner)
 	owner = _owner
@@ -52,3 +54,19 @@
 	.[nameof(/datum/player_data::body_color)]         = body_color
 	.[nameof(/datum/player_data::bodytype)]           = bodytype
 	.[nameof(/datum/player_data::fps)]                = fps
+	.[nameof(/datum/player_data::hotbar_order)]       = hotbar_order
+
+/datum/player_data/proc/UpdateHotbarOrder(alist/_hotbar_abilities)
+	set waitfor = FALSE
+	if(__updating_hotbar_order)
+		return
+	__updating_hotbar_order = TRUE
+	sleep(1) // Give it a moment for any additional updates in the prior tick to finish.
+	hotbar_order = alist()
+	for(var/key,elem in _hotbar_abilities)
+		var/obj/screen/button/hotbar_cell/cell = elem
+		if(istype(cell) && cell.ability?.uid)
+			hotbar_order[key] = cell.ability.uid
+	__updating_hotbar_order = FALSE
+
+	to_world("serializing hotbar order: [json_encode(hotbar_order)]")
