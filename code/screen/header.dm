@@ -90,7 +90,6 @@
 			segments += segment
 	current_underlays = alist(1 = segments)
 
-
 /obj/screen/header/interface
 	var/obj/screen/button/sort/sort_button
 	closable_type = /obj/screen/button/close/interface

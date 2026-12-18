@@ -27,9 +27,11 @@
 	global.clients += src
 
 /client/Del()
-	. = ..()
+	SavePrefs()
 	SetSelectedAtom(null, null)
 	global.clients -= src
+	. = ..()
+	DISPOSE_NULL(player_data)
 	
 /client/proc/GetPlayerDataLocation()
 	return "[PLAYER_DATA_LOC][ckey || "default"].json"
@@ -43,7 +45,6 @@
 		player_data.Deserialize()
 	else
 		player_data.CreateNewPlayer()
-		SavePrefs()
 
 	if(sys_players.initialised)
 		player_data.Setup()

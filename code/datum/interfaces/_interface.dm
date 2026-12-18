@@ -9,6 +9,9 @@
 	owner = _owner
 	..()
 
+/datum/interface/proc/GetInterfaceTitle()
+	return capitalise(owner?.GetName(_skip_article = TRUE))
+
 /datum/interface/proc/IsAccessible(mob/_viewer)
 	return owner == _viewer || _viewer.IsAdjacentTo(owner)
 

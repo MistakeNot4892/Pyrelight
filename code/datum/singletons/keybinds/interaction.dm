@@ -1,17 +1,36 @@
-/sing/keybind/inventory
+/sing/keybind/interface
+	abstract_type = /sing/keybind/interface
+
+/sing/keybind/interface/proc/GetInterface(mob/_invoker)
+	return
+
+/sing/keybind/interface/InvokeBind(mob/_invoker, _key_state, _key_down_at, _ctrl_down, _alt_down, _shift_down)
+	. = ..()
+	if(!istype(_invoker))
+		return
+	var/datum/interface/interface = GetInterface(_invoker)
+	if(!istype(interface))
+		return
+	if(interface in _invoker.showing_interfaces)
+		_invoker.HideInterface(interface)
+	else
+		_invoker.ShowInterface(interface)
+
+/sing/keybind/interface/inventory
 	name = "Inventory"
 	desc = "Opens or closes your personal inventory."
 	associated_keys = list("I")
 
-/sing/keybind/inventory/InvokeBind(mob/_invoker, _key_state, _key_down_at, _ctrl_down, _alt_down, _shift_down)
-	. = ..()
-	if(!istype(_invoker, /mob/physical))
-		return
-	var/mob/physical/creature = _invoker
-	if(creature.inventory in creature.showing_interfaces)
-		creature.HideInterface(creature.inventory)
-	else
-		creature.ShowInterface(creature.inventory)
+/sing/keybind/interface/inventory/GetInterface(mob/_invoker)
+	return _invoker.inventory
+
+/sing/keybind/interface/skill_list
+	name = "Skill List"
+	desc = "Opens or closes your personal skill list."
+	associated_keys = list("P")
+
+/sing/keybind/interface/skill_list/GetInterface(mob/_invoker)
+	return _invoker.skill_list
 
 /sing/keybind/interact
 	name = "Interact"

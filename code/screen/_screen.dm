@@ -45,6 +45,7 @@
 	var/const/SIGNAL_TOGGLE_INTERFACE = 7
 
 	var/const/INTERFACE_INVENTORY = 1
+	var/const/INTERFACE_SKILLS    = 2
 
 /obj/screen/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
 	. = ..(_loc, _mat)
@@ -98,6 +99,8 @@
 			switch(_value)
 				if(INTERFACE_INVENTORY)
 					interface = owner?.inventory
+				if(INTERFACE_SKILLS)
+					interface = owner?.skill_list
 			if(interface && owner)
 				if(interface in owner.showing_interfaces)
 					owner.HideInterface(interface)

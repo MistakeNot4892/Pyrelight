@@ -2,6 +2,12 @@
 	icon = 'icons/mobs/template.dmi'
 	icon_state = "empty"
 	pronouns = /sing/pronouns/plural
+	var/datum/interface/skill_list/skill_list
+
+/mob/Initialise(atom/_loc, _mat)
+	. = ..()
+	if(ispath(skill_list))
+		skill_list = new skill_list(src)
 
 /mob/Login()
 	. = ..()
@@ -46,3 +52,5 @@
 	return TRUE
 #undef FADE_TIME
 
+/mob/proc/SetHotbar(alist/_hotbar)
+	return

@@ -11,12 +11,16 @@
 	catch(var/exception/_error)
 		to_log("Got exception during Deserialize(): [_error]")
 
-/datum/proc/PreloadFromSerdePayload()
+/datum/proc/GetSkippedSerdeVars()
 	var/static/list/skip_serde = list(
 		nameof(/datum::type) // type cannot be set post-creation (afaik)
 	)
+	return skip_serde
+
+/datum/proc/PreloadFromSerdePayload()
+	var/skip = GetSkippedSerdeVars()
 	for(var/varname in __serde_payload)
-		if(varname in skip_serde)
+		if(varname in skip)
 			continue
 		if(varname in vars)
 			vars[varname] = __serde_payload[varname]

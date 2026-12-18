@@ -1,1 +1,1 @@
-#define RESOLVE_TO_SINGLETON(S) (ispath(S, /sing) ? sys_singletons.GetSingleton(S) : (istype(S, /sing) ? S : null))
+#define RESOLVE_TO_SINGLETON(S) (istext(S) ? sys_singletons.GetSingletonByUid(S) : (ispath(S, /sing) ? sys_singletons.GetSingleton(S) : (istype(S, /sing) ? S : null)))

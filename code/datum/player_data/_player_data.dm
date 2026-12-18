@@ -21,6 +21,11 @@
 	bodytype = pick(/sing/bodytype/androgyne::uid, /sing/bodytype/masculine::uid, /sing/bodytype/feminine::uid)
 	var/sing/bodytype/body = sys_singletons.GetSingletonByUid(bodytype)
 	sprite_accessories = body.GetDefaultSpriteAccessories()
+	hotbar_order = alist(
+		1 = /sing/ability/debug1::uid,
+		2 = /sing/ability/debug2::uid,
+		3 = /sing/ability/debug3::uid
+	)
 
 // Called after pref load on /client
 /datum/player_data/proc/Setup()
@@ -44,9 +49,11 @@
 		if(istype(acc)) 
 			_player.AddSpriteAccessory(acc, sprite_accessories[sprite_acc], _skip_update = TRUE)
 	_player.UpdateOverlays(_regenerate = TRUE)
+	_player.SetHotbar(hotbar_order)
 
 /datum/player_data/Serialize()
 	. = ..()
+
 	.[nameof(/datum/player_data::name)]               = name
 	.[nameof(/datum/player_data::brief_desc)]         = brief_desc
 	.[nameof(/datum/player_data::verbose_desc)]       = verbose_desc
@@ -54,7 +61,20 @@
 	.[nameof(/datum/player_data::body_color)]         = body_color
 	.[nameof(/datum/player_data::bodytype)]           = bodytype
 	.[nameof(/datum/player_data::fps)]                = fps
-	.[nameof(/datum/player_data::hotbar_order)]       = hotbar_order
+
+	// alist() serde is weird and inconsistent and deserializing seems to produce a list() at times.
+	var/list/_hotbar = list()
+	for(var/key,elem in hotbar_order)
+		_hotbar[elem] = key
+	.[nameof(/datum/player_data::hotbar_order)] = _hotbar
+
+/datum/player_data/Deserialize()
+	. = ..()
+	if(islist(hotbar_order))
+		var/list/_hotbar = hotbar_order
+		hotbar_order = alist()
+		for(var/elem in _hotbar)
+			hotbar_order[_hotbar[elem]] = elem
 
 /datum/player_data/proc/UpdateHotbarOrder(alist/_hotbar_abilities)
 	set waitfor = FALSE
@@ -68,5 +88,3 @@
 		if(istype(cell) && cell.ability?.uid)
 			hotbar_order[key] = cell.ability.uid
 	__updating_hotbar_order = FALSE
-
-	to_world("serializing hotbar order: [json_encode(hotbar_order)]")

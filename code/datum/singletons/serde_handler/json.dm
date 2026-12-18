@@ -8,6 +8,11 @@
 
 /sing/serde_handler/json/SaveData(list/_data, _save_location)
 	try
+		if(fexists(_save_location))
+			if(fexists("[_save_location].backup"))
+				fdel("[_save_location].backup")
+			fcopy(_save_location, "[_save_location].backup")
+			fdel(_save_location)
 		text2file(json_encode(_data), _save_location)
 	catch(var/exception/_error)
 		. = list()

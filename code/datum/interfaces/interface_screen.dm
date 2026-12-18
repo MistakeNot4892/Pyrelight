@@ -30,7 +30,9 @@
 	var/newHeight = showing_interface.GetInterfaceHeight()
 	var/newWidth  = showing_interface.GetInterfaceWidth()
 	UpdateScreenBounds(newWidth, newHeight)
-	header?.UpdateScreenBounds(newWidth, newHeight)
+	if(header)
+		header.UpdateScreenBounds(newWidth, newHeight)
+		header.UpdateMaptext(showing_interface.GetInterfaceTitle())
 	var/elems = showing_interface.GetVisibleElements()
 	if(elems)
 		vis_contents += elems
@@ -40,7 +42,7 @@
 // Update elems, reset vis_contents()
 /obj/screen/interface/Initialise(atom/_loc, _mat, mob/_owner, obj/screen/_parent, _label, _width = 0, _height = 0)
 	. = ..()
-	header = new(_loc, _mat, _owner, src, "Inventory", _width, _height)
+	header = new(_loc, _mat, _owner, src, "", _width, _height)
 	vis_contents += header
 
 /obj/screen/interface/ReceiveSignal(obj/screen/_origin, _key, _value)

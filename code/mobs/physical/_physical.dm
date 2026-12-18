@@ -1,6 +1,8 @@
 // Physical as opposed to virtual or unsimulated (observers, listeners, etc)
 /mob/physical
 	color = "#966d4c"
+	skill_list = /datum/interface/skill_list
+
 	var/verbose_desc
 	var/obj/screen/bar/abilities/hotbar
 	var/obj/screen/bar/menu/menu
@@ -14,9 +16,6 @@
 
 /mob/physical/Initialise(atom/_loc, _mat)
 	hotbar = new(null, null, src)
-	hotbar.SetHotbarAbility(/sing/ability/debug1, 2)
-	hotbar.SetHotbarAbility(/sing/ability/debug2, 5)
-	hotbar.SetHotbarAbility(/sing/ability/debug3, 8)
 	LAZYADD(screen_elements, hotbar)
 	menu = new(null, null, src)
 	LAZYADD(screen_elements, menu)
@@ -136,3 +135,15 @@
 		if(!_silent)
 			_dropping.AnnounceInventoryChange(src, src)
 		_dropping.TryCombineWithLoc()
+
+/mob/physical/proc/CanUseAbility(sing/ability/_ability)
+	return istype(_ability) // TODO
+
+/mob/physical/SetHotbar(alist/_hotbar)
+	for(var/key,elem in hotbar.__cells)
+		var/obj/screen/button/hotbar_cell/cell = elem
+		var/sing/ability/ability = RESOLVE_TO_SINGLETON(_hotbar[key])
+		if((key in _hotbar) && CanUseAbility(ability))
+			cell.SetAbility(ability)
+		else
+			cell.SetAbility(null)
